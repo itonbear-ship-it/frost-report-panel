@@ -1709,6 +1709,18 @@ function uA({ y: e, snap: t, ids: n }) {
     o = t.中心总览[0],
     a = ho(o.统计月) || 0;
   Sn(Number.isInteger(a) && a >= 0 && a <= 12, "统计月有误");
+  if(e===2027){
+    const keys=new Set();
+    for(const row of t.经营总表){
+      const id=Nn(row.客户编号);
+      Sn(id&&!keys.has(id),"客户编号缺失或重复，请在核对编号后刷新");
+      keys.add(id);
+      const parts=Nn(row.账本明细).split("␟");
+      Sn(parts.length===19,"客户账正在同步，待编号和账本逐行匹配后再刷新");
+      const name=Nn(row.客户名称);
+      Sn((!name||name==="∅")?(parts[0]==="∅"||parts[0]===""):name===parts[0].trim(),"客户名称与账本关联正在更新，请稍后刷新");
+    }
+  }
   let u = t.经营总表.filter(($) => Nn($.客户名称) && Nn($.客户名称) !== "∅");
   (Sn(u.length > 0, "具名记录未能读取，请核查底表可见范围"),
     Sn(
