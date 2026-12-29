@@ -3697,7 +3697,7 @@ function gA(e, t = Ht === 5) {
     d = document.createElement("div");
   ((d.className = "detailBackdrop"),
     (d.id = "monthDetails"),
-    (d.innerHTML = `<div class="detailCard" role="dialog" aria-modal="true"><div class="flex"><h2 title="${Dn(r.name)}">${Dn(r.name)}</h2><a class="ledgerLink" href="#" data-table="${Dn(a)}">${t ? "飞书市场任务" : rn === 2027 ? "打开对应手工账" : "查看历史账本"} ↗</a><button class="close" data-close="true" aria-label="关闭">\xD7</button></div><div class="subline">${[rn + " 年", r.region, r.country, r.owner, r.kind, r.level ? "等级 " + r.level : "", r.year ? "首单 " + r.year + " 年" : ""].filter(Boolean).map(Dn).join("　\xB7　")}　　 年度目标　${rn===2027?precise(r.target):Pt(r.target)} 万元${t ? "" : "　　 累计净成交　" + Pt(r.actual) + " 万元"}</div>${
+    (d.innerHTML = `<div class="detailCard" role="dialog" aria-modal="true"><div class="flex"><h2 title="${Dn(r.name)}">${Dn(r.name)}</h2><a class="ledgerLink" href="#" data-table="${Dn(a)}">${t ? "飞书市场任务" : rn === 2027 ? "打开对应手工账" : "查看历史账本"} ↗</a><button class="close" data-close="true" aria-label="关闭">\xD7</button></div><div class="subline">${[rn + " 年", r.region, r.country, r.owner, r.kind, r.level ? "等级 " + r.level : "", r.year ? "首单 " + r.year + " 年" : ""].filter(Boolean).map(Dn).join("　\xB7　")}　　 年度目标　${rn===2027?precise(r.target):Pt(r.target)} 万元${t ? "" : "　　 累计净成交　" + (rn===2027?precise(currentNet(r)):Pt(r.actual)) + " 万元"}</div>${
       !t && (r.key || r.type || r.source || r.format)
         ? '<div class="profileFacts">' +
           [
@@ -4878,6 +4878,7 @@ function wA(e, t, n) {feeSerial++;feeWaiting=false;
     Xt("monthDetails")?.remove(),
     (Xt("shell").hidden = !1),
     (Xt("gate").hidden = !0),
+    requestAnimationFrame(()=>{document.documentElement.classList.add("reportReady")}),
     El());
 }
 function ox() {
