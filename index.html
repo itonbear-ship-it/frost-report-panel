@@ -199,6 +199,16 @@ nav .on:after{background:linear-gradient(90deg,#45baff,#b4f4ff,#51beff)}
 .monthstrip .on .mbar i,.fill{background:linear-gradient(90deg,color-mix(in srgb,var(--clr,#77dcff) 60%,#18384f),var(--clr,#8be8ff))}
 .monthstrip .on .mname,.mFilters .sumTag strong,.wLegend .key,.mSide .mMeta button{color:#9ce9ff}
 .graph text{fill:#b3c0cd}.graph .chosen{stroke:#1b1e23;fill:white}
+.graph .lineValue{fill:#e5fbff;stroke:#151b22;stroke-width:3.8px;font-weight:650}
+.graph .refValue{fill:#a8cbf4;font-size:13px;font-weight:500}
+.graph .tickMonth{fill:#cedae7}
+.graph .seriesLine{filter:drop-shadow(0 1px 2px #33a8e447)}
+.graph svg[data-line="actual"] .hit{cursor:pointer}
+.trendKeys .key{position:relative;display:inline-flex;align-items:center}
+.trendKeys .lineKey::before{width:21px;height:2px;background:#8feaff}
+.trendKeys .lineKey::after{content:"";position:absolute;left:6px;width:5px;height:5px;background:#142435;border:2px solid #8feaff;border-radius:50%}
+.trendKeys .barKey::before{width:10px;height:12px;border-radius:2px 2px 0 0;background:linear-gradient(#639bde,#32537b)}
+.spark{overflow:hidden}
 #mtable th,th{background:#bacde009;color:#c3cfdb}
 #mtable td,td{border-top-color:#c1d5e515}
 #mtable tr:hover td{background:#85deff0f}
@@ -312,4 +322,4 @@ body.mobile #view .row{min-width:0}
 <header><div class="brand"><img class="honeybee" alt="" src="honeybee.png" width="62" height="60"><img class="wordmark" alt="CuteBee" src="wordmark.png" width="135" height="40"><span>B2B业务中心</span></div>
 <nav id="tabs"></nav><div class="actions"><div id="years" class="controls"></div><button class="icon" id="play" aria-label="暂停轮播"></button><button class="icon" id="full" title="全屏" aria-label="切换全屏"><svg viewBox="0 0 20 20"><path d="M1 8V1H8V3H3V8ZM12 1H19V8H17V3H12ZM1 12H3V17H8V19H1ZM17 12H19V19H12V17H17Z"/></svg></button></div></header>
 <main id="view"></main><footer><div class="flex"><div class="status" id="asof"></div><a href="#" id="openbase" >经营总表 ↗</a></div><div class="flex"><span id="notice"></span><div class="progress"><i id="progress"></i></div><span class="counter" id="counter"></span></div></footer></div></div><div id="tip"></div>
-<script src="./dashboard.js?rev=live5" defer></script></body></html>
+<script src="./dashboard.js?rev=series6" defer></script></body></html>
