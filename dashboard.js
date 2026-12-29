@@ -1596,6 +1596,7 @@ async function Ase(e,t,trace,fields) {
     if(opts.pageSize===100)throw err;
     opts.pageSize=100;return read("小页重试",()=>e.getRecordsByPage(opts))
   });
+  if(t==="经营总表"&&trace)trace.waitMain=false;
   let list=[first],tokens=new Set(),p=first,total=Number(p?.total);
   for(;;){
     Sn(p&&Array.isArray(p.records)&&Number(p.total)===total,t+"行数在读取中变更");
@@ -1691,6 +1692,7 @@ async function aA(e, t = () => {},trace) {
   status(trace?.rollover?"第 "+(xA+1)+" 轮完整复核 · 等待飞书返回明细…":"正在读取底表首批记录与编号清单…");
   // Optional account evidence uses the same permission scope and never supplies
   // sales figures. An inaccessible table must not turn a sales tag into proof.
+  if(trace)trace.waitMain=true;
   const proofs=hasProof?a(proofTable).catch(()=>{ensureCurrent(trace);o[proofTable]=null;}):null;
   await Promise.all([a("经营总表"),Promise.all(baseTables.map(s=>a(s))).then(()=>a("中心总览")),proofs]);
   Sn(o.中心总览.length===1,"中心总览应为一条年度记录");
@@ -5252,7 +5254,7 @@ async function d0(e,why="手动") {
   let show=()=>{
     if(!trace.end&&!trace.cancelled&&!panelClosed){
       if(!Sd&&Xt("shell").hidden){
-        const h=Xt("hint"),old=h.textContent.split("　· 已等 ")[0];
+        const h=Xt("hint"),old=trace.waitMain&&trace.softWait?(trace.rollover?"第 "+(xA+1)+" 轮 · ":"")+"首批仍在等待飞书返回，已保留原请求":h.textContent.split("　· 已等 ")[0];
         h.textContent=old+"　· 已等 "+Math.floor((performance.now()-trace.start)/1000)+" 秒";
       }
       trace.pulse=setTimeout(show,1000)
@@ -5263,7 +5265,14 @@ async function d0(e,why="手动") {
   let n;const guard=new Promise((res,fail)=>{
     const tick=()=>{
       if(trace.cancelled||trace.end||panelClosed)return;
-      const stamp=performance.now(),left=Math.min(90000-(stamp-trace.start),45000-(stamp-trace.progress));
+      const stamp=performance.now(),idle=stamp-trace.progress,total=stamp-trace.start;
+      // Only the initial main page has a grace window. Never start a second
+      // batch just because this first page hasn't resolved at the warning.
+      if(trace.waitMain&&idle>=45000&&!trace.softWait&&idle<75000&&total<90000){
+        trace.softWait=true;meter.mark(trace,"首批仍在等待 · 保留当前请求");
+      }
+      const wait=trace.waitMain&&trace.softWait?75000:45000;
+      const left=Math.min(90000-total,wait-idle);
       if(left<=0){trace.cancelled=true;fail(new Error("服务未返回，请稍后重新读取"));return}
       n=setTimeout(tick,Math.ceil(left));
     };tick()
