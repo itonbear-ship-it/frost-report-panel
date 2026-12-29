@@ -1533,7 +1533,7 @@ const meter=(()=>{
  let seq=0,active,ui,unit;
  function paint(){
    if(!ui?.open)return;
-   ui.querySelector("pre").textContent="本窗口 "+key+"　脚本请求 "+info[2]+"–"+info[3]+" ms　开始执行 "+boot+" ms\n时间从插件导航开始算，单位毫秒。并行阶段有重叠。\n"+
+   ui.querySelector("pre").textContent="本窗口 "+key+"　脚本请求 "+(info[3]?info[2]+"–"+info[3]+" ms":"未取得资源计时")+"　开始执行 "+boot+" ms\n时间从插件导航开始算，单位毫秒。并行阶段有重叠。\n"+
     [...runs].reverse().map(x=>"第 "+x.no+" 轮 · "+x.reason+"　起点 "+x.start+"　"+(x.end?x.result+" "+(x.end-x.start)+" ms":"读取中")+"\n"+
     x.steps.map(([tag,a,b,err])=>tag.padEnd(12)+"　"+a+" → "+(b==null?"…":b+"　用时 "+(b-a))+(err?"　未完成":"")).join("\n")+"\n"+
     x.notes.map(([t,e])=>t+" "+e).join("　")).join("\n\n")
@@ -1542,7 +1542,7 @@ const meter=(()=>{
    const x={no:++seq,reason,start:now(),steps:[],notes:[]};active=x;
    if(runs.length>4)runs.splice(1,1);runs.push(x);out("start",x.no,reason);paint();return x;
  }
- function mark(x,v){if(!x)return;x.notes.push([now(),v]);out("tick",x.no,v);paint()}
+ function mark(x,v){if(!x||x.notes.length>=90)return;x.notes.push([now(),v]);out("tick",x.no,v);paint()}
  function finish(x,v){x.result=v;x.end=now();out("end",x);paint()}
  function step(x,name){
   if(!x)return ()=>{};
@@ -1562,7 +1562,7 @@ const meter=(()=>{
  return {begin,mark,finish,read,step,attach,note:v=>mark(active,v),key};
 })();
 
-async function Ase(e,t,trace) {
+async function Ase(e,t,trace,fields) {
  let ip=0,rp=0;
  const read=(k,fn)=>meter.read(trace,t+" · "+k,fn);
 
@@ -1606,7 +1606,7 @@ async function Ase(e,t,trace) {
   }
   return list
  };
- let [n,o,records]=await Promise.all([read("字段",()=>e.getFieldMetaList()),ids(),pages()]);
+ let [n,o,records]=await Promise.all([fields||read("字段",()=>e.getFieldMetaList()),ids(),pages()]);
  ensureCurrent(trace);
  const r=new Map(n.map(f=>[f.id,f.name])),a=new Map();let d;
  for(let f of records){
@@ -1683,9 +1683,12 @@ async function aA(e, t = () => {},trace) {
   // Start independent base calls together so the SDK can batch them. Only the
   // annual record determines which historical/current extension is applicable.
   const chosen=!!r.历史调节!==!!r.市场任务?(r.历史调节?"历史调节":"市场任务"):null;
-  const baseTables=["经营总表",...Ise.filter(s=>s!=="经营总表")];
+  const baseTables=Ise.filter(s=>s!=="经营总表"&&s!=="中心总览");
   if(chosen)baseTables.push(chosen);
-  await Promise.all(baseTables.map(s=>a(s)));
+  // The annual rollup depends on the ledgers. Ask for it while the remaining
+  // main pages are being checked, after the first batch has warmed its inputs.
+  status(trace?.rollover?"第 "+(xA+1)+" 轮完整复核 · 等待飞书返回明细…":"正在读取底表首批记录与编号清单…");
+  await Promise.all([a("经营总表"),Promise.all(baseTables.map(s=>a(s))).then(()=>a("中心总览"))]);
   Sn(o.中心总览.length===1,"中心总览应为一条年度记录");
   const u=Number(Nn(o.中心总览[0].经营年度).match(/202[67]/)?.[0]);
   Sn([2026,2027].includes(u),"请从 2026 或 2027 年经营管理多维表格内打开");
@@ -1713,12 +1716,12 @@ async function aA(e, t = () => {},trace) {
     }
   }
   ensureCurrent(trace);
-  const jobs=[...new Set(o.业绩跟踪.map(s=>r[Nn(s.业务员)]).filter(id=>id&&!cx.has(id)))];
+  const jobs=[...new Set([...o.业绩跟踪.map(s=>r[Nn(s.业务员)]),...o.经营总表.map(x=>r[Nn(x.业务员)]),...Object.keys(r).filter(k=>k.startsWith("历史归属")).map(k=>r[k])].filter(id=>id&&!cx.has(id)))];
   let index=0;async function watch(){while(index<jobs.length&&!trace?.cancelled&&!panelClosed){let id=jobs[index++];try{const table=await e.getTableById(id);if(!trace?.cancelled&&!panelClosed)t(table,id)}catch{}}}
   if(jobs.length)Promise.all([watch(),watch()]).catch(()=>{});
   return info;
 }
-let panelClosed=false, readingTrace, lastVerified=-Infinity;
+let panelClosed=false, readingTrace, lastVerified=-Infinity, pulse;
 function ensureCurrent(trace){
  if(trace&&(trace.cancelled||panelClosed))throw Error("过期读取已停止")
 }
@@ -1899,6 +1902,7 @@ function uA({ y: e, snap: t, ids: n }) {
     })),
     f = (t.历史调节 || []).map(($) => ({
       owner: Nn($.业务员).replace("中国区待定", "中国区待分"),
+      kind:Nn($.客户属性),target:Yt($,"年度目标"),actual:Yt($,"年度实绩"),noMonth:Yt($,"未拆额"),noTarget:Yt($,"未拆目标"),
       region: Nn($.区域),
       t: Ba((M) => Yt($, M + "月目标")),
       a: Ba((M) => Yt($, M + "月实绩")),
@@ -2181,6 +2185,19 @@ function uA({ y: e, snap: t, ids: n }) {
         "客户成交户数尚未同步，请稍后刷新",
       ));
   }
+  if(r){
+    for(const row of f){
+      oo(row.target,(Rn(row.t)||0)+(row.noTarget||0),"历史调节分月目标");
+      oo(row.actual,(Rn(row.a)||0)+(row.noMonth||0),"历史调节分月实绩");
+    }
+    oo(Rn(f,c=>c.actual),F.adjust,"历史调节全年实绩");
+    oo(Rn(f,c=>c.noMonth),F.unphased,"历史未拆实绩");
+    for(const region of v){
+      const cs=s.filter(c=>c.region===region.name),notes=f.filter(c=>c.region===region.name);
+      oo((Rn(cs,c=>c.target)||0)+(Rn(notes,c=>c.target)||0),region.target,"区域具名及调节目标");
+      oo((Rn(cs,c=>c.actual)||0)+(Rn(notes,c=>c.actual)||0),region.actual,"区域具名及调节实绩");
+    }
+  }
   let E = new Set(s.map(($) => $.key).filter(Boolean));
   return (
     E.size && Sn(E.size === s.length, "客户编号存在空值或重复，请检查经营总表"),
@@ -2213,7 +2230,7 @@ const pane=(title,sub,html,cls="")=>'<section class="box dpanel '+cls+'"><div cl
 const badge=(text,active)=>'<span class="dtag '+(active?'active':'')+'">'+Dn(text)+'</span>';
 const isPending=n=>/待分|待交接|未分配/.test(n);
 const hasPost=c=>c.posted?.some(Boolean);
-const currentNet=c=>rn===2026||hasPost(c)?c.actual:null;
+const currentNet=c=>hasPost(c)?c.actual:null;
 const cGroup=(rows,fn)=>{let m=new Map;for(let c of rows){let k=fn(c)||"未分类";if(!m.has(k))m.set(k,[]);m.get(k).push(c)}return [...m]};
 const feeLink=value=>{
  let links=[];
@@ -2246,7 +2263,7 @@ async function fetchExpenses(base,info,listen){
     if(!ln||!["费用类型","费用金额","所属月份"].every(n=>fields.some(f=>f.name===n))){meta.status="缺必要字段";continue}
     meta.types=(fields.find(x=>x.name==="费用类型")?.property?.options||[]).map(o=>o.name);const linkTarget=ln.property?.tableId||ln.property?.table_id||ln.property?.linkedTableId;
     if(linkTarget&&linkTarget!==ids[owner]){meta.status="关联表不符";continue}
-    const rows=await Ase(table,name), work=rows.filter(r=>["费用金额","费用类型","所属月份","客户关联","明细","备注","币种"].some(k=>Nn(r[k]))||r._links?.length);
+    const rows=await Ase(table,name,undefined,fields), work=rows.filter(r=>["费用金额","费用类型","所属月份","客户关联","明细","备注","币种"].some(k=>Nn(r[k]))||r._links?.length);
     let map=new Map(),ledgerOk=false;
     try {
       if(!ids[owner])throw Error();
@@ -2254,7 +2271,7 @@ async function fetchExpenses(base,info,listen){
       const columns=await ledger.getFieldMetaList();
       meta.button=columns.some(x=>x.name==="费用发生");
       meta.linked=!!linkTarget||columns.some(x=>(x.property?.tableId||x.property?.table_id)===ids[name]);
-      if(work.length){const personal=await Ase(ledger,owner);map=new Map(personal.map(r=>[r._rid,r]));}
+      if(work.length){const personal=await Ase(ledger,owner,undefined,columns);map=new Map(personal.map(r=>[r._rid,r]));}
       ledgerOk=true;
     }catch{}
     meta.count=work.length;
@@ -2262,7 +2279,7 @@ async function fetchExpenses(base,info,listen){
     for(let r of work){
       const linked=r._links||[], customer=linked.length===1?map.get(linked[0]):null;
       const custName=Nn(customer?.客户名称), key=Nn(customer?.客户编号), type=Nn(r.费用类型)||"未填写类型", amount=ho(r.费用金额);
-      const match=/^(?:2027[年\/-])?0?([1-9]|1[0-2])月?$/.exec(Nn(r.所属月份));
+      const match=new RegExp("^(?:"+rn+"[年/-])?0?([1-9]|1[0-2])月?$").exec(Nn(r.所属月份));
       const month=match?+match[1]:0, rawCur=Nn(r.币种||r.货币||r.费用币种).toUpperCase();
       let currency=({人民币:"CNY",美元:"USD",欧元:"EUR",港币:"HKD",英镑:"GBP",RMB:"CNY"})[rawCur]||rawCur||"币种待核";
       const valid=!!month&&Je(amount)&&currency!=="币种待核";
@@ -2283,21 +2300,23 @@ function classifyExpense(type){
  if(["客诉/质量赔偿","客诉赔偿","质量赔偿","质量问题赔偿","赔偿贴补","贴补"].includes(type))return "被动";
  return "未归类";
 }
-function drillButton(scope,value,label){return rn===2027?dBtn(scope,value,label,'route'):Dn(label)}
+function drillButton(scope,value,label){return dBtn(scope,value,label,'route')}
 function bookTable(rows){
  return wi(["客户","负责人","大区","国家 / 地区","类型","业态","拆解目标","已填净额","达成率"],rows.map(c=>[
  dBtn('profile',c.key,c.name),Dn(c.owner),Dn(c.region),Dn(c.country||"待补"),Dn(c.type||"未分类"),Dn(c.format||"未分类"),precise(c.target),precise(currentNet(c)),Vn(rr(currentNet(c),c.target))]),["20%","10%","7%","10%","13%","14%","9%","9%","8%"]);
 }
 function annualDrill(d){
  let {zone,rep,search}=dashState,q=d.customers.filter(c=>(!zone||c.region===zone)&&(!rep||c.owner===rep)),m=d.pool.filter(x=>!zone||x.region===zone),posted=q.filter(hasPost);
+ const owners=distinct([...d.people.filter(p=>p.region===zone).map(p=>p.name),...q.map(c=>c.owner)]);
+ const hist=rn===2026, adjustments=d.adjust.filter(x=>(!zone||x.region===zone)&&(!rep||x.owner===rep));
  let body=rep?bookTable(q.filter(c=>[c.key,c.name,c.country].join(' ').toLowerCase().includes(search.toLowerCase()))):
- wi(["负责人 / 待交接账","具名户数","已填户数","客户年目标","已填净额","年达成率","目标余额","查看"],d.people.filter(p=>p.region===zone||q.some(c=>c.owner===p.name)).map(p=>{
+ wi(["负责人 / 待交接账","具名户数","已填户数","客户年目标","已填净额","年达成率","目标余额","查看"],owners.map(name=>{const p={name};
  let rows=q.filter(c=>c.owner===p.name),a=sumKnown(rows,currentNet),g=sumKnown(rows,c=>c.target);
  return [dBtn('rep',p.name,p.name,'route'),rows.length,rows.filter(hasPost).length,precise(g),precise(a),Vn(rr(a,g)),precise(Jw(g,a)),dBtn('rep',p.name,'查看客户 ↗')]}));
  let total=Sr(q,'target'),net=sumKnown(q,currentNet);
  return '<div class="dbar">'+dBtn('back','all',vA[0][ni])+' › '+(zone?dBtn("zone",zone,zone+"团队"):"全部大区")+(rep?' › <strong>'+Dn(rep)+'</strong>':'')+'<span class="spacer"></span>'+(rep?'<input id="annual-search" placeholder="查客户、编号、国家" value="'+Dn(search)+'" aria-label="查客户">':'')+dBtn("back",rep&&zone?"team":"all","← 返回")+'</div>'+
- Cl([["具名客户",q.length,"户","已填 "+posted.length+" 户"],["到户拆解",total,"万元",rep?"按客户所在大区归集":"另有市场任务 "+precise(Sr(m,"target"))+" 万元"],["已填净成交",net,"万元","未填不计作零"],["到户年达成率",rr(net,total),"%","净成交 ÷ 到户拆解目标"]])+
- pane(rep?'客户明细':'区域团队',rep?'点客户看逐月目标与实绩':'按客户大区，含跨区负责人 · 点姓名看客户',body,'dlist');
+ Cl([["具名客户",q.length,"户","已填 "+posted.length+" 户"],["到户拆解",total,"万元",hist?"调节目标另列 "+precise(sumKnown(adjustments,x=>x.target)):rep?"按客户所在大区归集":"另有市场任务 "+precise(Sr(m,"target"))+" 万元"],["已填净成交",net,"万元",hist?"另有实绩调节 "+precise(sumKnown(adjustments,x=>x.actual)):"未填不计作零"],["到户年达成率",rr(net,total),"%","净成交 ÷ 到户拆解目标"]])+
+ pane(rep?'客户明细':'区域团队',hist?'历史归属 · 按客户大区，仅列具名，调节不分摊到户':rep?'点客户看逐月目标与实绩':'按客户大区，含跨区负责人 · 点姓名看客户',body,'dlist');
 }
 function currentPlan(d){
  const c=d.center;
@@ -2340,7 +2359,7 @@ function feeView(d){
  let ledger=wi(["客户","负责人","大区","实际类型","分类","月份","原币金额","明细 / 待核原因"],show.map((x,i)=>[
  dBtn("feeCust",x.key,x.customer),Dn(x.owner),Dn(x.region),dBtn("feeType",x.type,x.type),x.group,x.month?x.month+" 月":"待核",x.currency==="币种待核"?precise(x.amount)+" · 待核":Je(x.amount)?formatMoney([x.currency,x.amount]):"待填",dBtn('feeDetail',x.id,(!x.matched?"核对客户 · ":"")+(!x.month?"核对月份 · ":"")+(x.currency==="币种待核"?"缺币种 · ":"")+(x.detail||"查看记录 ↗"))]),["20%","10%","8%","15%","8%","7%","14%","18%"]);
  const unread=coverage.filter(x=>x.count===null).length;
- return bar+(unread?'<div class="dnote">有 '+unread+' 人未能读取，以下只统计可见记录。请点右上角检查覆盖情况。</div>':'')+cards+charts+pane("客户费用台账　<span class='tiny'>1–"+month+" 月及月份待核</span>",show.length+" 笔 · 金额按原币单位，未标币种仅列原值 · 当年未归类 "+year.filter(x=>x.group==="未归类").length+" 笔",show.length?ledger:blank('本筛选范围暂无费用记录。空白行、未配置和未填报均不作零费用。'),'dlist');
+ return bar+(rn===2026&&!coverage.some(x=>x.count!=null)?'<div class="dnote">2026 年费用明细未接入或不可见 · 未填不等于零，未沿用其他年度费用。</div>':unread?'<div class="dnote">有 '+unread+' 人未能读取，以下只统计可见记录。请点右上角检查覆盖情况。</div>':'')+cards+charts+pane("客户费用台账　<span class='tiny'>1–"+month+" 月及月份待核</span>",show.length+" 笔 · 金额按原币单位，未标币种仅列原值 · 当年未归类 "+year.filter(x=>x.group==="未归类").length+" 笔",show.length?ledger:blank('本筛选范围暂无费用记录。空白行、未配置和未填报均不作零费用。'),'dlist');
 }
 function showExpenseInfo(d,id){
  let x=d.fees.entries.find(r=>r.id===id),list=d.fees.coverage;
@@ -2374,6 +2393,10 @@ function contextView(z){
  return '<div class="dnote">外部资料查阅于 2026-12-29。行业统计仅反映所列样本，书立细分规模待核。网页仅证明页面所示，客户类型、业态、供货、营收、市场份额及动销均需独立核实。</div><div class="dgrid reading">'+pane("行业与品类","不同地区、单位与样本不直接加总",stories(contextRefs))+pane("竞品与公开页面","产品展示记录 · 未作为客户档案依据",stories(rivals))+'</div>';
 }
 function comparable(list){
+ if(rn===2026){
+   const known=list.filter(c=>Je(currentNet(c))),matched=known.filter(c=>Je(c.prior));
+   return {delta:sumKnown(matched,c=>c.actual-c.prior),n:matched.length,submitted:known.length}
+ }
  let delta=0,n=0,submitted=0;
  for(let c of list)c.monthly.a.forEach((a,i)=>{if(Je(a)){submitted++;if(Je(c.monthly.p[i])){delta+=a-c.monthly.p[i];n++}}});
  return {delta:n?+delta.toFixed(6):null,n,submitted};
@@ -2394,26 +2417,34 @@ function marketView(d){
  const bar='<div class="dbar">'+dSelect("market",d.regions.map(x=>x.name),z,"大区")+d.regions.map(x=>dBtn("market",x.name,x.name,x.name===z?'active':'')).join('')+dBtn('market','','全球',!z?'active':'')+'<span class="spacer"></span>'+(ni===0?dSelect("groupType",["原标签","归并类型"],state.groupType,"类型口径",false):"")+(ni===2?dSelect("trend",["增量市场","存量持平","减量市场","待核"],state.trend,"净变化"):"")+badge(all.filter(hasPost).length+' / '+all.length+' 户已填',true)+'</div>';
  if(ni===3)return bar+contextView(z);
  const total=sumKnown(all,currentNet),growth=comparable(all),newRows=all.filter(c=>c.kind==="增量"),oldRows=all.filter(c=>c.kind==="存量");
- const cards=Cl([["已填客户净额",total,"万元","截至 "+(d.center.month||"—")+" 月 · 不含未填"],["存量客户净额",sumKnown(oldRows,currentNet),"万元",oldRows.length+" 户存量档案"],["增量客户净额",sumKnown(newRows,currentNet),"万元",newRows.length+" 户增量档案"],["可比净增减",growth.delta,"万元",growth.n+" / "+growth.submitted+" 个已报客户月有同期数"]]);
+ const cards=Cl([["已填客户净额",total,"万元","截至 "+(d.center.month||"—")+" 月 · 不含未填"],["存量客户净额",sumKnown(oldRows,currentNet),"万元",oldRows.length+" 户存量档案"],["增量客户净额",sumKnown(newRows,currentNet),"万元",newRows.length+" 户增量档案"],["可比净增减",growth.delta,"万元",growth.n+" / "+growth.submitted+(rn===2026?" 户有两年实绩":" 个已报客户月有同期数")]]);
  const fn={type:c=>state.groupType==='归并类型'?typeBucket(c.type):c.type||'未分类',format:c=>c.format||'未分类',country:c=>c.country||'待分国家',region:c=>c.region,kind:c=>c.kind||'待核',new:c=>c.region,old:c=>c.region};
  if(state.dim){
  let rows=all.filter(c=>fn[state.dim](c)===state.value&&(state.dim!=='new'||c.kind==='增量')&&(state.dim!=='old'||c.kind==='存量'));
  return bar+cards+pane(dBtn("clearDim","","← 返回")+'　'+Dn(state.value)+'　'+({type:"类型",format:"业态",country:"市场",region:"大区",old:"存量",new:"增量",kind:"客户属性"}[state.dim]),rows.length+" 户 · 点客户查看逐月明细",bookTable(rows),'dlist')
  }
  const structures=(field,label)=>wi([label,"户数","已填","到户目标","净成交","增量客净额","可比增减"],cGroup(all,fn[field]).sort((a,b)=>a[0].localeCompare(b[0],"zh-CN")).map(([k,list])=>[dBtn(field,k,k),list.length,list.filter(hasPost).length,precise(sumKnown(list,c=>c.target)),precise(sumKnown(list,currentNet)),precise(sumKnown(list.filter(c=>c.kind==="增量"),currentNet)),precise(comparable(list).delta)]),['29%','8%','8%','15%','12%','15%','13%']);
- let body=ni===0?'<div class="dgrid">'+pane("客户类型","组合单列，点类型查原标签",structures("type","类型"))+pane("客户业态","多业态以标签组合计一次",structures("format","业态"))+'</div>':'';
- if(ni===1){
+ let body=ni===0?'<div class="dgrid">'+pane("客户类型","组合单列，点类型查原标签",structures("type","类型"))+pane("客户业态",all.some(c=>c.format)?"多业态以标签组合计一次":"业态未填，原账待补",structures("format","业态"))+'</div>':'';
+ if(ni===1&&rn===2026){
+  const rows=d.regions.filter(r=>!z||r.name===z).map(r=>{
+   const group=all.filter(c=>c.region===r.name),notes=d.adjust.filter(c=>c.region===r.name);
+   const old=group.filter(c=>c.kind==="存量"),fresh=group.filter(c=>c.kind==="增量");
+   return [dBtn("region",r.name,r.name),dBtn("old",r.name,old.length+" 户"),precise(sumKnown(old,currentNet)),dBtn("new",r.name,fresh.length+" 户"),precise(sumKnown(fresh,currentNet)),group.length-old.length-fresh.length,precise(sumKnown(group,currentNet)),precise(sumKnown(notes,j=>j.actual)),precise(r.actual)]
+  });
+  body='<div class="dstack">'+pane("分大区看存量与增量","历史口径 · 点户数查看原有客户",wi(["大区","存量","存量净额","增量","增量净额","属性待核","具名净额","实绩调节","区域实绩"],rows))+pane("历史调节明细","未拆部分已包含在年度金额中，不分摊到户",wi(["大区","历史负责人","属性","目标调节","实绩调节","其中未拆目标","其中未拆实绩"],d.adjust.filter(a=>!z||a.region===z).map(a=>[Dn(a.region),Dn(a.owner),Dn(a.kind||'待核'),precise(a.target),precise(a.actual),precise(a.noTarget),precise(a.noMonth)])))+'</div>';
+ }
+ if(ni===1&&rn===2027){
   let rows=d.regions.filter(r=>!z||r.name===z).map(r=>{let list=all.filter(c=>c.region===r.name),old=list.filter(c=>c.kind==="存量"),fresh=list.filter(c=>c.kind==="增量"),jobs=pool.filter(j=>j.region===r.name);return [dBtn('region',r.name,r.name),dBtn("old",r.name,old.length+" 户"),precise(sumKnown(old,currentNet)),dBtn("new",r.name,fresh.length+" 户"),precise(sumKnown(fresh,currentNet)),list.length-old.length-fresh.length,precise(Sr(list,'target')),precise(Sr(jobs.filter(j=>j.kind==='增量'),'target')),precise(Sr(jobs.filter(j=>j.kind!=='增量'),'target')),precise(comparable(list).delta)]});
   body='<div class="dstack">'+pane("分大区看存量与增量","按客户属性分组，点户数查客户",wi(["大区","存量","存量净额","增量","增量净额","属性待核","到户目标","开发任务","其他市场任务","可比增减"],rows))+pane("未分摊到客户的市场任务","点市场查逐月任务 · 不计入个人业绩",wi(["大区","市场","属性","全年任务","截至统计月目标"],pool.map(j=>[Dn(j.region),dBtn("job",d.pool.indexOf(j),j.name),Dn(j.kind),Je(j.target)?precise(j.target):"未填",precise(sumKnown(j.t.slice(0,d.center.month)))])))+'</div>';
  }
  if(ni===2){
   let groups=cGroup(all,fn.country).map(([k,rows])=>{
-    const g=comparable(rows),status=!g.n||g.n!==g.submitted?"待核":g.delta>0?"增量市场":g.delta<0?"减量市场":"存量持平";
+    const g=comparable(rows),status=!g.n||(rn===2027&&g.n!==g.submitted)?"待核":g.delta>0?"增量市场":g.delta<0?"减量市场":"存量持平";
     return [status,dBtn("country",k,k),Dn(distinct(rows.map(x=>x.region)).join(' / ')),rows.filter(hasPost).length+" / "+rows.length,precise(Sr(rows,"target")),precise(sumKnown(rows,currentNet)),precise(sumKnown(rows.filter(c=>c.kind==="存量"),currentNet)),precise(sumKnown(rows.filter(c=>c.kind==="增量"),currentNet)),g.n+' / '+g.submitted,precise(g.delta)]
   }).filter(x=>!state.trend||state.trend===x[0]).sort((a,b)=>a[0].localeCompare(b[0],"zh-CN")||a[1].localeCompare(b[1],"zh-CN"));
-  body=pane("全球市场变化","按已填客户同月净额差分增、平、减 · 缺同期列待核，仅反映内部样本",wi(["判定","国家 / 地区","大区","已填 / 总户","到户目标","净成交","存量净额","增量净额","可比 / 已报月","可比净增减"],groups),'dlist');
+  body=pane("全球市场变化",rn===2026?"按两年均有记录的具名样本分增、平、减 · 不代表全市场":"按已填客户同月净额差分增、平、减 · 缺同期列待核，仅反映内部样本",wi(["判定","国家 / 地区","大区","已填 / 总户","到户目标","净成交","存量净额","增量净额",rn===2026?"可比 / 已报户":"可比 / 已报月","可比净增减"],groups),'dlist');
  }
- return bar+cards+body+'<div class="dnote">万元 · 本年与上年均有金额的同客同月才计净增减。未填不推为流失。连锁标签未证明直供。分类取飞书原账，空白不作零。</div>';
+ return bar+cards+body+(rn===2026?'<div class="dnote">万元 · 2026 具名历史原账，剔除调节额。仅同户两年均有数值时对比全年净额，缺上年分月明细。空白未按零计算。</div>':'<div class="dnote">万元 · 本年与上年均有金额的同客同月才计净增减。未填不推为流失。连锁标签未证明直供。分类取飞书原账，空白不作零。</div>');
 }
 let feeSerial=0, feeWaiting=false;
 async function loadFees(data){
@@ -2432,7 +2463,7 @@ function feePage(d){
  return feeView(d)
 }
 function reviewContent(d){
- if(rn===2027){
+ {
   if(nr===0&&(dashState.zone||dashState.rep))return annualDrill(d);
   if(nr===1)return marketView(d);
   if(nr===2&&ni===2)return feePage(d)
@@ -2455,7 +2486,7 @@ function reviewEvents(el){
  El();return true;
 }
 document.addEventListener('click',ev=>{
- if(rn!==2027)return;
+
  let btn=ev.target.closest('button[data-review]');
  if(!btn&&!ev.target.closest('a,button,input,select')){
    btn=ev.target.closest('tr,.regionHit')?.querySelector('button.route');
@@ -2483,7 +2514,7 @@ var Bo = {},
   wl = "#8bc8ff",
   Zl = "#d3f4ff";
 var Wu = [Jn, qr, wl, Zl],
-  Pse = ["经营概览", "客户与市场", "出货与对账", "月度达成"],
+  Pse = ["经营概览", "客户与市场", "出货与费用", "月度达成"],
   Dse = matchMedia("(prefers-reduced-motion:reduce)").matches,
   $p = 0,
   rn = 2027,
@@ -2993,7 +3024,7 @@ function Tse(e) {
         "</div>",
       qr,
       n
-        ? "点大区看团队，点负责人看客户。按拆解目标计算。"
+        ? "点大区看团队，点负责人看客户。"
         : "右侧为各区域目标占中心年度目标的比例。",
     ),
     v = lr(
@@ -3008,7 +3039,7 @@ function Tse(e) {
                   a
                     .slice(k, k + 5)
                     .map((C, F) => [
-                      rn===2027?drillButton("rep",C.name,C.name):Fp(bd*10+F+k+1,C.name),
+                      drillButton("rep",C.name,C.name),
                       Pt(C.target),
                       Pt(C.actual),
                       qs(Vn(C.rate), C.rate >= 100 ? Jn : Zl),
@@ -3192,7 +3223,7 @@ function _se(e) {
       ),
       Zl,
       rn === 2027
-        ? "不含待分国家，详见国家前十。"
+        ? "不含待分国家，详见全球市场变化。"
         : "只计具名客户，不含未分配调节额。",
     );
   return p + Xs(h, v, "1.32fr 1fr") + Xs(w, S, "1.32fr 1fr");
@@ -3270,7 +3301,7 @@ function Bse(e) {
       Zl,
     ),
     w = lr(
-      rn===2027?"月度出货明细":"月度出货核对",
+      "月度出货明细",
       Gs(["上半年", "下半年"], "half", o0 ? 0 : 1),
       u.length
         ? wi(
@@ -3299,7 +3330,7 @@ function Bse(e) {
       qr,
       "金额为万元，销量为万件，件均价为元。渠道与部门为两个统计口径，不可相加。",
     );
-  return h+Xs(g(!0),g(!1),"1fr 1fr")+(rn===2027?w:Xs(x,w,"1fr 1.36fr"));
+  return h+Xs(g(!0),g(!1),"1fr 1fr")+w;
 }
 var a0 = [0, 3, 1, 2],
   cA = ["中心", "区域", "业务员", "国家", "客户", "市场任务"],
@@ -3781,13 +3812,13 @@ function gA(e, t = Ht === 5) {
         t
           ? [
               p + 1 + " 月",
-              rn===2027?(Je(f.t)?precise(f.t):"未填"):Gt(f.t),
+              Je(f.t)?precise(f.t):"未填",
               Vn(rr(f.t, n.months[p].target)),
               Vn(rr(f.t, r.target)),
             ]
           : [
               p + 1 + " 月",
-              rn===2027?(Je(f.t)?precise(f.t):"未填"):Gt(f.t),
+              Je(f.t)?precise(f.t):"未填",
               Gt(f.a),
               u0(f.rate),
               mA(f.diff),
@@ -3909,8 +3940,8 @@ document.addEventListener(
 );
 var vA = [
     ["全年总览", "区域差额", "团队贡献"],
-    ["客户总览", "存量与增量", "客户前十", "国家前十"],
-    ["出货对账", "量价与同比"],
+    ["客户结构","存量与增量","全球市场变化","市场大盘与竞品"],
+    ["出货概览","量价与同比","费用支持"],
     ["当月明细", "逐月对照"],
   ],
   ni = 0,
@@ -3949,7 +3980,7 @@ function Vse(e) {
   ][nr];
   return (
     '<div class="reportTabs">' +
-    (rn===2027&&nr===1?["客户结构","存量与增量","全球市场变化","市场大盘与竞品"]:rn===2027&&nr===2?["出货概览","量价与同比","费用支持"]:vA[nr])
+    (nr===1?["客户结构","存量与增量","全球市场变化","市场大盘与竞品"]:nr===2?["出货概览","量价与同比","费用支持"]:vA[nr])
       .map(
         (n, r) =>
           '<button data-subview="' +
@@ -3962,7 +3993,7 @@ function Vse(e) {
       )
       .join("") +
     '</div><div class="reportStamp">' +
-    (rn===2027&&nr===2?(ni===2?"费用按原币展示 · 金额单位为元或原币基本单位":"出货按财务已报月份统计"):t) +
+    (nr===2?(ni===2?"费用按原币展示 · 金额单位为元或原币基本单位":"出货按财务已报月份统计"):t) +
     "</div>"
   );
 }
@@ -3984,7 +4015,7 @@ function Wse(e, t) {
     h = Us(e.pool, (E) => E.target),
     g = Cl([
       [
-        t ? "到户目标合计" : rn===2027?"大区实际拆解":"大区年度目标",
+        t ? (o?"团队目标含调节":"到户目标合计") : rn===2027?"大区实际拆解":"大区年度目标",
         Sr(a, "target"),
         "万元",
         t && !o ? "市场任务另列　" + Pt(h) : "总览下达　" + Pt(n.assigned??n.target),
@@ -4729,7 +4760,7 @@ function Zse(e) {
 function Kse(e) {
   let t = e.dataset,
     n = Bo[rn];
-  if(nr===2&&t.subview==="2"&&rn===2027){delete n.fees;delete n.feeError;}
+  if(nr===2&&t.subview==="2"&&!feeWaiting){delete n.fees;delete n.feeError;}
   if (t.subview !== void 0)
     return (xl(), (ni = +t.subview), (Ip = yl = 0), El(), !0);
   if (t.rankby !== void 0 || t.rankother !== void 0)
@@ -4817,7 +4848,7 @@ function El() {
   ((Xt("tabs").innerHTML = a0
     .map(
       (n, r) =>
-        `<button class="${nr === n ? "on" : ""}" data-page="${n}"><i>0${r + 1}</i>${n===2&&rn===2027?"出货与费用":Pse[n]}</button>`,
+        `<button class="${nr === n ? "on" : ""}" data-page="${n}"><i>0${r + 1}</i>${n===2?"出货与费用":Pse[n]}</button>`,
     )
     .join("")),
     (Xt("years").innerHTML =
@@ -4828,7 +4859,7 @@ function El() {
     Xt("view").classList.toggle("monthly", nr === 3 && !ni),
     Xt("view").classList.toggle("analytical", !!ni),
     (l0.length = 0),
-    (Xt("view").classList.toggle("review",rn===2027&&(nr===1||nr===2&&ni===2||nr===0&&!!(dashState.zone||dashState.rep)))),
+    (Xt("view").classList.toggle("review",(nr===1||nr===2&&ni===2||nr===0&&!!(dashState.zone||dashState.rep)))),
     (Xt("view").innerHTML=reviewContent(e)),
     nr === 3 && !ni && s0(),
     (Xt("tip").style.display = "none"),
@@ -4843,11 +4874,11 @@ function El() {
           : nr === 1
             ? "客户按编号统计，累计净额为正计成交"
             : "金额单位 \xB7 万元"));
-  if(rn===2027){
-    if(nr===0)Xt("notice").textContent="万元 · 归属以飞书核对记录为准，刷新不直连小满";
+  {
+    if(nr===0)Xt("notice").textContent=rn===2026?"历史归属 · 调节额另列 · 万元":"万元 · 归属以飞书核对记录为准，刷新不直连小满";
     if(nr===1)Xt("notice").textContent=ni===3?"外部行业资料 · 见来源及期间":"金额单位 · 万元";
     if(nr===2)Xt("notice").textContent=ni===2?"原币分列 · 未填不计零":"按已出表月份显示";
-    if(nr===2&&ni===2)Xt("asof").textContent="2027 年费用 · "+(e.fees?"读取于 "+e.fees.time:"按需读取");
+    if(nr===2&&ni===2)Xt("asof").textContent=rn+" 年费用 · "+(e.fees?"读取于 "+e.fees.time:"按需读取");
     if(nr!==2&&new Date().getFullYear()<rn)Xt("asof").textContent="预填待核 · "+Xt("asof").textContent;
   }
   let t = Xt("view");
@@ -4999,7 +5030,7 @@ function ix(e) {
     (Xt("tip").style.display = "none"),
     (Xt("hint").textContent = e));
 }
-function Dp(e) {if(nr===2&&ni===2&&Bo[rn]?.fees){Xt("asof").textContent="2027 年费用 · 读取于 "+Bo[rn].fees.time;return;}
+function Dp(e) {if(nr===2&&ni===2&&Bo[rn]?.fees){Xt("asof").textContent=rn+" 年费用 · 读取于 "+Bo[rn].fees.time;return;}
   if (!Bo[rn]) return;
   let t = Bo[rn],
     n =
@@ -5085,6 +5116,10 @@ document.addEventListener("fullscreenerror", () => {
     document.body.append(e),
     setTimeout(() => e.remove(), 5e3));
 });
+function armRefresh(){
+  clearTimeout(pulse);
+  if(!panelClosed&&!document.hidden)pulse=setTimeout(()=>{if(!ax&&!document.hidden&&!panelClosed)d0(false,"定时")},30000);
+}
 function $d(e = 1500,why="变更") {
   (clearTimeout(sx),
     (sx = setTimeout(() => {
@@ -5112,8 +5147,19 @@ async function d0(e,why="手动") {
     return;
   }
   if(panelClosed)return;
-  if((why==="返回"||why==="定时")&&performance.now()-lastVerified<12000)return;
+  if((why==="返回"||why==="定时")&&performance.now()-lastVerified<12000){armRefresh();return}
   clearTimeout(sx);ax=true;readingTrace=meter.begin(why);const trace=readingTrace;
+  clearTimeout(pulse);
+  let show=()=>{
+    if(!trace.end&&!trace.cancelled&&!panelClosed){
+      if(!Sd&&Xt("shell").hidden){
+        const h=Xt("hint"),old=h.textContent.split("　· 已等 ")[0];
+        h.textContent=old+"　· 已等 "+Math.floor((performance.now()-trace.start)/1000)+" 秒";
+      }
+      trace.pulse=setTimeout(show,1000)
+    }
+  };
+  trace.pulse=setTimeout(show,2000);
   trace.rollover=xA>0;trace.progress=trace.start;
   let n;const guard=new Promise((res,fail)=>{
     const tick=()=>{
@@ -5151,7 +5197,7 @@ async function d0(e,why="手动") {
       meter.finish(trace,"交互中");$d(3e3);
       return;
     }
-    if(Sd&&ux===u&&!e&&r.y===2027&&nr===2&&ni===2&&!feeWaiting)loadFees(Bo[rn]);
+    if(Sd&&ux===u&&!e&&nr===2&&ni===2&&!feeWaiting)loadFees(Bo[rn]);
     const painted=meter.step(trace,"更新界面");(!Sd || ux !== u || e ? wA(r.y, o, s) : Dp("已核对 " + s),
       (xA = 0),
       EA(),
@@ -5172,7 +5218,12 @@ async function d0(e,why="手动") {
       EA(),
       ++xA <= 2 && (lx=false,$d(2600,"重试")));
   } finally {
-    ((ax = !1), lx && ((lx = !1), $d(1500,"排队补读")));
+    clearTimeout(trace.pulse);
+    ax=false;
+    if(!panelClosed){
+      if(lx){lx=false;$d(1500,"排队补读")}
+      if(!xA)armRefresh();
+    }
   }
 }
 document.addEventListener(
@@ -5216,19 +5267,22 @@ if (!CA)
     ix(
       "请在飞书多维表格的自定义插件内打开。单独打开这个文件不会显示任何业务数据。",
     ));
-else {
-  meter.attach();tce();
-  let e = setInterval(() => {
-    if(!document.hidden&&!ax&&!xA&&performance.now()-lastVerified>=24000)d0(!1,"定时");else if(ax)meter.note("跳过定时");
-  }, 3e4);
+else if(!document.documentElement.hasAttribute("data-reading-mounted")) {
+  document.documentElement.setAttribute("data-reading-mounted","");meter.attach();tce();
   (document.addEventListener("visibilitychange", () => {
-    if(!document.hidden&&!ax&&!xA)$d(300,"返回");
+    if(document.hidden){clearTimeout(pulse);return}
+    if(ax||panelClosed)return;
+    if(xA&&xA<=2){$d(300,"重试");return}
+    if(!xA){
+      if(performance.now()-lastVerified>=12000)$d(300,"返回");
+      else armRefresh()
+    }
   }),
     window.addEventListener(
       "pagehide",
       () => {
         panelClosed=true;if(readingTrace)readingTrace.cancelled=true;
-        (clearInterval(e), clearTimeout(sx));
+        (clearTimeout(pulse),clearTimeout(readingTrace?.pulse),clearTimeout(sx));
         for (let t of cx.values()) for (let n of t) n();
       },
       { once: !0 },
