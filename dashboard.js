@@ -2085,7 +2085,7 @@ function uA({ y: e, snap: t, ids: n }) {
 }
 // Management views use the current Base and inherit the viewer's existing access.
 // Never cache business records outside the plugin, or send them to the static host.
-const dashState = {zone:"", rep:"", search:"", market:"", dim:"", value:"", trend:"", fee:{month:0,region:"",owner:"",customer:"",type:"",currency:"",entry:""}};
+const dashState = {zone:"", rep:"", search:"", market:"", groupType:"原标签", dim:"", value:"", trend:"", fee:{month:0,region:"",owner:"",customer:"",type:"",currency:"",entry:""}};
 const option=(v,label,sel)=>'<option value="'+Dn(v)+'"'+(String(v)===String(sel)?' selected':'')+'>'+Dn(label)+'</option>';
 const distinct=x=>[...new Set(x.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
 const sumKnown=(items,fn=x=>x)=>{let a=items.map(fn).filter(Je);return a.length?a.reduce((x,y)=>x+(+y),0):null};
@@ -2237,41 +2237,58 @@ function showExpenseInfo(d,id){
 const refLink=(url,title)=>'<a target="_blank" rel="noopener noreferrer" href="'+Dn(url)+'">'+Dn(title)+' ↗</a>';
 const regionalTrends="https://www.circana.com/post/circana-reveals-regional-toy-market-dynamics-across-europe-the-americas-and-asia-pacific";
 const contextRefs=[
- ["全球","1,230 亿美元","2025 年全球玩具销售额，增长 8%。2026 年上半年监测市场销售额增长 14%，两组样本不同。","Circana · 2026 年 6 月","https://www.circana.com/post/global-toy-market-hits-123b-as-play-expands-across-ages-and-markets"],
- ["欧洲","约 240 美元","2025 年 10 岁以下儿童人均年玩具支出。书店与礼赠渠道可跟踪家庭客群的套装转化。","Circana · 2026 年 8 月",regionalTrends],
- ["美洲","43 亿美元","2025 年美国拼搭类玩具监测零售额，增长 15%。美国数据不外推整个美洲。","美国玩具协会 / Circana","https://www.toyassociation.org/ta/toys/research-and-data/data/us-sales-data.aspx"],
- ["亚太","拼搭类销售额居首","澳大利亚玩具市场，Circana 2026 年 8 月报告。建议分别观察模型店与书店的补货表现。","Circana · 2026 年 8 月",regionalTrends],
- ["中国","1,035.3 亿元","2025 年国内玩具零售额（不含潮玩），增长 5.8%。渠道比较需区分潮玩与传统玩具。","中国玩协 · 2026 白皮书","https://www.toy-cta.org/detail?id=37582"]
+ ["全球","1,230 亿美元","2025 年全球玩具销售额同比增长 8%。只作行业规模参照。","Circana · 2026-06-08","https://www.circana.com/post/global-toy-market-hits-123b-as-play-expands-across-ages-and-markets"],
+ ["全球","同比增长 14%","2026 年 1–6 月，Circana 跟踪的 14 个市场玩具销售额。与全球全年统计的范围、期间不同。","Circana · 2026-08-10",regionalTrends],
+ ["欧洲","约 240 美元","2025 年欧洲每名 10 岁以下儿童的年度玩具支出。报告欧洲范围为比、法、德、意、荷、西、英七国。","Circana · 2026-08-10",regionalTrends],
+ ["美洲","43 亿美元","2025 年美国拼搭类玩具零售跟踪金额，同比增长 15%。数据来自美国覆盖约 68% 玩具市场的监测体系，不能外推美洲。","美国玩具协会 / Circana · 2025 全年","https://www.toyassociation.org/ta/toys/research-and-data/data/us-sales-data.aspx"],
+ ["亚太","澳大利亚拼搭类居首","截至 2026 年 6 月的 12 个月，澳大利亚玩具零售跟踪按销售额划分的大类。只反映该国品类排序。","Circana · 2026-08-10",regionalTrends],
+ ["中国","1,035.3 亿元","2025 年中国国内玩具零售额（不含潮玩）同比增长 5.8%。仅限该白皮书统计口径。","中国玩协 · 2026-03-26 白皮书","https://www.toy-cta.org/detail?id=37582"]
 ];
 const rivals=[
- ["Rolife","TGB07 书店","以经典书店场景和文学题材切入书架陈列。","比较书店渠道样品点亮、题材陈列和套装转化。","https://www.rolifeonline.com/products/rolife-bookstore-book-nook-tgb07"],
- ["Tonecheer","智能书立系列","以传感互动增加拼装后的体验。","比较互动演示、门店试用、装配反馈和售后成本。","https://tonecheer.net/collections/book-nooks"]
+ ["全球","Rolife · TGB07","品牌页介绍文学书店主题的立体书立。","Rolife 商品页","https://www.rolifeonline.com/products/rolife-bookstore-book-nook-tgb07"],
+ ["全球","Tonecheer · 智能书立","系列页描述传感互动功能，实际体验及故障率待核。","Tonecheer 系列页","https://tonecheer.net/collections/book-nooks"],
+ ["欧洲","德国 · Thalia","页面列出 Robotime 的 Sunshine Town 拼装书立。线下门店陈列待核。","Thalia 德国商品页","https://www.thalia.de/shop/home/artikeldetails/A1068313919"],
+ ["美洲","美国 · Barnes &amp; Noble","页面列出 ROBOTIME LLC 的 Garden House 书立。未据此认定采购方或供货关系。","Barnes & Noble 美国商品页","https://www.barnesandnoble.com/w/diy-book-nook-of-garden-house-robotime-llc/1145596095?ean=6946785119145"],
+ ["亚太","澳大利亚 · Dymocks","页面列出 Robotime-Rolife 的 Sunshine Town，标在文具类别。此为该商品的网页分类。","Dymocks 澳大利亚商品页","https://www.dymocks.com.au/diy-booknook-sunshine-town-bookends-6946785117714"],
+ ["中国","广州 · 万菱购","若态科技的店铺介绍提及广州万菱广场及拼装玩具。当前门店运营与书立在售情况待核。","万菱购店铺自述","https://www.wlgou.com/store/192/about.html"]
 ];
 function contextView(z){
- const list=contextRefs.filter(x=>!z||x[0]==="全球"||x[0]===z);
- return '<div class="dgrid reading">'+pane("市场大盘","历史公开资料 · 不代表本公司收入或书立市场规模",list.map(([a,b,c,l,url])=>'<div class="story"><b>'+a+'　'+b+'</b><p>'+c+'</p>'+refLink(url,l)+'</div>').join(''))+pane("竞品与渠道观察","品牌官网产品信息 · 无可核实区域销量",rivals.map(([a,b,c,l,url])=>'<div class="story"><b>'+a+'　'+b+'</b><p>'+c+'</p><p>跟踪建议　'+l+'</p>'+refLink(url,'产品来源')+'</div>').join('')+'<div class="story"><b>区域复核</b><p>所选范围　'+Dn(z||"全球")+'。在客户结构与全球市场变化页比较业态、客户类型与可比净增减。竞品公开商品页不能证明当地铺货、销量或份额。</p>'+refLink(regionalTrends,"区域市场报告")+'</div>')+'</div>';
+ const sample=arr=>arr.filter(x=>!z||x[0]==="全球"||x[0]===z);
+ const stories=arr=>sample(arr).map(([a,b,c,l,url])=>'<div class="story"><b>'+a+'　'+b+'</b><p>'+c+'</p>'+refLink(url,l)+'</div>').join('');
+ return '<div class="dnote">外部资料查阅于 2026-12-29。行业统计仅反映所列样本，书立细分规模待核。网页仅证明页面所示，客户类型、业态、供货、营收、市场份额及动销均需独立核实。</div><div class="dgrid reading">'+pane("行业与品类","不同地区、单位与样本不直接加总",stories(contextRefs))+pane("竞品与公开页面","产品展示记录 · 未作为客户档案依据",stories(rivals))+'</div>';
 }
 function comparable(list){
  let delta=0,n=0,submitted=0;
  for(let c of list)c.monthly.a.forEach((a,i)=>{if(Je(a)){submitted++;if(Je(c.monthly.p[i])){delta+=a-c.monthly.p[i];n++}}});
  return {delta:n?+delta.toFixed(6):null,n,submitted};
 }
+function typeBucket(type){
+ if(!type)return "未分类";
+ if(/[+、,，/]/.test(type))return "多类型组合";
+ if(type.includes("分销商"))return "分销商";
+ if(type.includes("连锁"))return "连锁标签（供货方式待核）";
+ if(type.includes("经销商"))return "经销商";
+ if(type.includes("电商"))return "电商";
+ if(type.includes("零售"))return "其他零售";
+ if(type.includes("贸易商"))return "贸易商";
+ return type;
+}
 function marketView(d){
  const state=dashState,z=state.market,all=d.customers.filter(c=>!z||c.region===z),pool=d.pool.filter(c=>!z||c.region===z);
- const bar='<div class="dbar">'+dSelect("market",d.regions.map(x=>x.name),z,"大区")+d.regions.map(x=>dBtn("market",x.name,x.name,x.name===z?'active':'')).join('')+dBtn('market','','全球',!z?'active':'')+'<span class="spacer"></span>'+(ni===2?dSelect("trend",["增量市场","存量持平","减量市场","待核"],state.trend,"净变化"):"")+badge(all.filter(hasPost).length+' / '+all.length+' 户已填',true)+'</div>';
+ const bar='<div class="dbar">'+dSelect("market",d.regions.map(x=>x.name),z,"大区")+d.regions.map(x=>dBtn("market",x.name,x.name,x.name===z?'active':'')).join('')+dBtn('market','','全球',!z?'active':'')+'<span class="spacer"></span>'+(ni===0?dSelect("groupType",["原标签","归并类型"],state.groupType,"类型口径",false):"")+(ni===2?dSelect("trend",["增量市场","存量持平","减量市场","待核"],state.trend,"净变化"):"")+badge(all.filter(hasPost).length+' / '+all.length+' 户已填',true)+'</div>';
  if(ni===3)return bar+contextView(z);
  const total=sumKnown(all,currentNet),growth=comparable(all),newRows=all.filter(c=>c.kind==="增量"),oldRows=all.filter(c=>c.kind==="存量");
  const cards=Cl([["已填客户净额",total,"万元","截至 "+(d.center.month||"—")+" 月 · 不含未填"],["存量客户净额",sumKnown(oldRows,currentNet),"万元",oldRows.length+" 户存量档案"],["增量客户净额",sumKnown(newRows,currentNet),"万元",newRows.length+" 户增量档案"],["可比净增减",growth.delta,"万元",growth.n+" / "+growth.submitted+" 个已报客户月有同期数"]]);
- const fn={type:c=>c.type||'未分类',format:c=>c.format||'未分类',country:c=>c.country||'待分国家',region:c=>c.region,kind:c=>c.kind||'待核',new:c=>c.region,old:c=>c.region};
+ const fn={type:c=>state.groupType==='归并类型'?typeBucket(c.type):c.type||'未分类',format:c=>c.format||'未分类',country:c=>c.country||'待分国家',region:c=>c.region,kind:c=>c.kind||'待核',new:c=>c.region,old:c=>c.region};
  if(state.dim){
  let rows=all.filter(c=>fn[state.dim](c)===state.value&&(state.dim!=='new'||c.kind==='增量')&&(state.dim!=='old'||c.kind==='存量'));
  return bar+cards+pane(dBtn("clearDim","","← 返回")+'　'+Dn(state.value)+'　'+({type:"类型",format:"业态",country:"市场",region:"大区",old:"存量",new:"增量",kind:"客户属性"}[state.dim]),rows.length+" 户 · 点客户查看逐月明细",bookTable(rows),'dlist')
  }
  const structures=(field,label)=>wi([label,"户数","已填","到户目标","净成交","增量客净额","可比增减"],cGroup(all,fn[field]).sort((a,b)=>a[0].localeCompare(b[0],"zh-CN")).map(([k,list])=>[dBtn(field,k,k),list.length,list.filter(hasPost).length,precise(sumKnown(list,c=>c.target)),precise(sumKnown(list,currentNet)),precise(sumKnown(list.filter(c=>c.kind==="增量"),currentNet)),precise(comparable(list).delta)]),['29%','8%','8%','15%','12%','15%','13%']);
- let body=ni===0?'<div class="dgrid">'+pane("客户类型","保留连锁店、分销商等原标签",structures("type","类型"))+pane("客户业态","多业态以标签组合计一次",structures("format","业态"))+'</div>':'';
+ let body=ni===0?'<div class="dgrid">'+pane("客户类型","组合单列，点类型查原标签",structures("type","类型"))+pane("客户业态","多业态以标签组合计一次",structures("format","业态"))+'</div>':'';
  if(ni===1){
   let rows=d.regions.filter(r=>!z||r.name===z).map(r=>{let list=all.filter(c=>c.region===r.name),old=list.filter(c=>c.kind==="存量"),fresh=list.filter(c=>c.kind==="增量"),jobs=pool.filter(j=>j.region===r.name);return [dBtn('region',r.name,r.name),dBtn("old",r.name,old.length+" 户"),precise(sumKnown(old,currentNet)),dBtn("new",r.name,fresh.length+" 户"),precise(sumKnown(fresh,currentNet)),list.length-old.length-fresh.length,precise(Sr(list,'target')),precise(Sr(jobs.filter(j=>j.kind==='增量'),'target')),precise(Sr(jobs.filter(j=>j.kind!=='增量'),'target')),precise(comparable(list).delta)]});
-  body='<div class="dstack">'+pane("分大区看存量与增量","按客户属性分组，点户数查客户",wi(["大区","存量","存量净额","增量","增量净额","属性待核","到户目标","开发任务","其他市场任务","可比增减"],rows))+pane("未分摊到客户的市场任务","按市场单列 · 不计入个人业绩",wi(["大区","市场","属性","全年任务","截至统计月目标"],pool.filter(j=>j.target>0).map(j=>[Dn(j.region),Dn(j.name),Dn(j.kind),precise(j.target),precise(sumKnown(j.t.slice(0,d.center.month)))])))+'</div>';
+  body='<div class="dstack">'+pane("分大区看存量与增量","按客户属性分组，点户数查客户",wi(["大区","存量","存量净额","增量","增量净额","属性待核","到户目标","开发任务","其他市场任务","可比增减"],rows))+pane("未分摊到客户的市场任务","点市场查逐月任务 · 不计入个人业绩",wi(["大区","市场","属性","全年任务","截至统计月目标"],pool.map(j=>[Dn(j.region),dBtn("job",d.pool.indexOf(j),j.name),Dn(j.kind),Je(j.target)?precise(j.target):"未填",precise(sumKnown(j.t.slice(0,d.center.month)))])))+'</div>';
  }
  if(ni===2){
   let groups=cGroup(all,fn.country).map(([k,rows])=>{
@@ -2280,7 +2297,7 @@ function marketView(d){
   }).filter(x=>!state.trend||state.trend===x[0]).sort((a,b)=>a[0].localeCompare(b[0],"zh-CN")||a[1].localeCompare(b[1],"zh-CN"));
   body=pane("全球市场变化","按已填客户同月净额差分增、平、减 · 缺同期列待核，仅反映内部样本",wi(["判定","国家 / 地区","大区","已填 / 总户","到户目标","净成交","存量净额","增量净额","可比 / 已报月","可比净增减"],groups),'dlist');
  }
- return bar+cards+body+'<div class="dnote">万元 · 本年与上年均有金额的同客同月才计净增减。未填不推为流失。连锁标签未证明直供。点标签查看客户。</div>';
+ return bar+cards+body+'<div class="dnote">万元 · 本年与上年均有金额的同客同月才计净增减。未填不推为流失。连锁标签未证明直供。分类取飞书原账，空白不作零。</div>';
 }
 let feeSerial=0, feeWaiting=false;
 async function loadFees(data){
@@ -2309,6 +2326,7 @@ function reviewContent(d){
 function reviewEvents(el){
  let {review:k,val:v}=el.dataset,d=Bo[rn],s=dashState;
  if(k===undefined)return false;xl();
+ if(k==="job"){const j=d.pool[+v];if(j)gA({src:{...j,monthly:{t:j.t,p:Array(12).fill(null),a:Array(12).fill(null)}}},true);return true}
  if(k==='profile'){let c=d.customers.find(r=>r.key===v);if(c)gA({src:c},false);return true}
  if(k==='coverage'||k==='feeDetail'){showExpenseInfo(d,k==='coverage'?null:v);return true}
  if(k==='zone'||k==='back'){if(k==='zone'||v==='all')s.zone=k==='zone'?v:"";s.rep=s.search=""}
@@ -3647,13 +3665,13 @@ function gA(e, t = Ht === 5) {
         t
           ? [
               p + 1 + " 月",
-              Gt(f.t),
+              rn===2027?(Je(f.t)?precise(f.t):"未填"):Gt(f.t),
               Vn(rr(f.t, n.months[p].target)),
               Vn(rr(f.t, r.target)),
             ]
           : [
               p + 1 + " 月",
-              Gt(f.t),
+              rn===2027?(Je(f.t)?precise(f.t):"未填"):Gt(f.t),
               Gt(f.a),
               u0(f.rate),
               mA(f.diff),
@@ -3667,7 +3685,7 @@ function gA(e, t = Ht === 5) {
     d = document.createElement("div");
   ((d.className = "detailBackdrop"),
     (d.id = "monthDetails"),
-    (d.innerHTML = `<div class="detailCard" role="dialog" aria-modal="true"><div class="flex"><h2 title="${Dn(r.name)}">${Dn(r.name)}</h2><a class="ledgerLink" href="#" data-table="${Dn(a)}">${t ? "飞书市场任务" : rn === 2027 ? "打开对应手工账" : "查看历史账本"} ↗</a><button class="close" data-close="true" aria-label="关闭">\xD7</button></div><div class="subline">${[rn + " 年", r.region, r.country, r.owner, r.kind, r.level ? "等级 " + r.level : "", r.year ? "首单 " + r.year + " 年" : ""].filter(Boolean).map(Dn).join("　\xB7　")}　　 年度目标　${Pt(r.target)} 万元${t ? "" : "　　 累计净成交　" + Pt(r.actual) + " 万元"}</div>${
+    (d.innerHTML = `<div class="detailCard" role="dialog" aria-modal="true"><div class="flex"><h2 title="${Dn(r.name)}">${Dn(r.name)}</h2><a class="ledgerLink" href="#" data-table="${Dn(a)}">${t ? "飞书市场任务" : rn === 2027 ? "打开对应手工账" : "查看历史账本"} ↗</a><button class="close" data-close="true" aria-label="关闭">\xD7</button></div><div class="subline">${[rn + " 年", r.region, r.country, r.owner, r.kind, r.level ? "等级 " + r.level : "", r.year ? "首单 " + r.year + " 年" : ""].filter(Boolean).map(Dn).join("　\xB7　")}　　 年度目标　${rn===2027?precise(r.target):Pt(r.target)} 万元${t ? "" : "　　 累计净成交　" + Pt(r.actual) + " 万元"}</div>${
       !t && (r.key || r.type || r.source || r.format)
         ? '<div class="profileFacts">' +
           [
@@ -3689,7 +3707,7 @@ function gA(e, t = Ht === 5) {
             .join("") +
           "</div>"
         : ""
-    }${s}<div class="mMeta">${t ? "按市场任务原始分月金额展示。" : "金额为万元。未填报的月份留空，负数为净冲销。"}　按 Esc 返回</div></div>`),
+    }${s}<div class="mMeta">${rn===2027 ? "万元 · 目标未填不计入合计，0 表示数值零。净成交未填显示横线。" : t ? "按市场任务原始分月金额展示。" : "金额为万元。未填报的月份留空，负数为净冲销。"}　按 Esc 返回</div></div>`),
     Xt("stage").appendChild(d),
     d.querySelectorAll("tbody tr")[Mp() - 1].classList.add("current"),
     d.querySelector(".close").focus());
