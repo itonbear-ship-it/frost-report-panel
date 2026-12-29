@@ -1496,4 +1496,3592 @@ react-dom/cjs/react-dom.production.min.js:
 
 @babel/runtime/helpers/esm/regenerator.js:
   (*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE *)
-*/hf();var _a=class extends qI{getPersonalBaseToken(){return hu(this,null,function*(){throw new Se})}setData(e,t){return hu(this,null,function*(){throw new Se})}getData(e){return hu(this,null,function*(){throw new Se})}navigateToExtension(e){return hu(this,null,function*(){throw new Se})}getShortcutLogById(e){return hu(this,null,function*(){throw new Se})}transformShortcutExecuteResult(e){return hu(this,null,function*(){throw new Se})}getShortcutExecuteParam(e){return hu(this,null,function*(){throw new Se})}};ka([ke()],_a.prototype,"getPersonalBaseToken",1),ka([ke()],_a.prototype,"setData",1),ka([ke()],_a.prototype,"getData",1),ka([ke()],_a.prototype,"navigateToExtension",1),ka([ke()],_a.prototype,"getShortcutLogById",1),ka([ke()],_a.prototype,"transformShortcutExecuteResult",1),ka([ke()],_a.prototype,"getShortcutExecuteParam",1);hf();var vd=class extends UI{setHostContainerSize(e){throw new Se}closeHostContainer(){throw new Se}};ka([ke()],vd.prototype,"setHostContainerSize",1),ka([ke()],vd.prototype,"closeHostContainer",1);var YI=class extends $O{constructor(e){super(e),this.client=e}genBitable(e){return new Eue(this.client,e)}},Eue=class{constructor(e,t){this.ui=new vd(e).withContext([t]),this.bridge=new _a(e).withContext([t]),this.base=new yg(e,t).withContext([t]),this.dashboard=new kp(this.base,e).withContext([t])}};var yd=UC();SO(yd);var Jg=new yg(yd).withContext([]),XI=new _a(yd).withContext([]),ZI=new vd(yd).withContext([]),Cue=new YI(yd).withContext([]),kue=new dg(Jg).withContext([]),KI=new kp(Jg,yd).withContext([]);kue.setClientVersion("1.0.1-alpha.251113-1");var Sue=class{constructor(){this.base=Jg,this.bridge=XI,this.ui=ZI,this.dashboard=KI}},Hs=new Sue;Hh();hf();var eA=Object.defineProperty,JI=Object.getOwnPropertySymbols,$ue=Object.prototype.hasOwnProperty,Oue=Object.prototype.propertyIsEnumerable,QI=(e,t,n)=>t in e?eA(e,t,{enumerable:!0,configurable:!0,writable:!0,value:n}):e[t]=n,vl=(e,t)=>{for(var n in t||(t={}))$ue.call(t,n)&&QI(e,n,t[n]);if(JI)for(var n of JI(t))Oue.call(t,n)&&QI(e,n,t[n]);return e},Fue=(e,t)=>{for(var n in t)eA(e,n,{get:t[n],enumerable:!0})},Iue=(e=>(e.Small="small",e.Medium="medium",e.Large="large",e))(Iue||{}),Aue=(e=>(e.CALCULATING="calculating",e.COMPLETED="completed",e))(Aue||{}),tA=(e=>(e.Text="text",e.Url="url",e.Mention="mention",e))(tA||{}),Mue=(e=>(e[e.User=0]="User",e[e.Doc=1]="Doc",e[e.Folder=2]="Folder",e[e.Sheet=3]="Sheet",e[e.SheetDoc=4]="SheetDoc",e[e.Chat=5]="Chat",e[e.Bitable=8]="Bitable",e[e.Mindnote=11]="Mindnote",e[e.Box=12]="Box",e[e.Slide=15]="Slide",e[e.Wiki=16]="Wiki",e[e.Docx=22]="Docx",e[e.Slides=30]="Slides",e[e.Bitable_Ind=108]="Bitable_Ind",e))(Mue||{}),Pue=(e=>(e.TableAdd="TableAdd",e.TableDelete="TableDelete",e.SelectionChange="SelectionChange",e.PermissionChange="PermissionChange",e.UploadStatusChange="UploadStatusChange",e))(Pue||{});var Due=(e=>(e.FieldAdd="FieldAdd",e.FieldDelete="FieldDelete",e.FieldModify="FieldModify",e.RecordAdd="RecordAdd",e.RecordModify="RecordModify",e.RecordDelete="RecordDelete",e))(Due||{}),Nue=(e=>(e.DataChange="DataChange",e.ThemeChange="ThemeChange",e))(Nue||{}),Rue=(e=>(e.FetchDebugShortcut="FetchDebugShortcut",e))(Rue||{}),Tue=(e=>(e.DataChange="DataChange",e.ConfigChange="ConfigChange",e.ThemeChange="ThemeChange",e))(Tue||{}),_ue=(e=>(e[e.NotSupport=0]="NotSupport",e[e.Text=1]="Text",e[e.Number=2]="Number",e[e.SingleSelect=3]="SingleSelect",e[e.MultiSelect=4]="MultiSelect",e[e.DateTime=5]="DateTime",e[e.Checkbox=7]="Checkbox",e[e.User=11]="User",e[e.Phone=13]="Phone",e[e.Url=15]="Url",e[e.Attachment=17]="Attachment",e[e.SingleLink=18]="SingleLink",e[e.Lookup=19]="Lookup",e[e.Formula=20]="Formula",e[e.DuplexLink=21]="DuplexLink",e[e.Location=22]="Location",e[e.GroupChat=23]="GroupChat",e[e.Object=25]="Object",e[e.Denied=403]="Denied",e[e.CreatedTime=1001]="CreatedTime",e[e.ModifiedTime=1002]="ModifiedTime",e[e.CreatedUser=1003]="CreatedUser",e[e.ModifiedUser=1004]="ModifiedUser",e[e.AutoNumber=1005]="AutoNumber",e[e.Barcode=99001]="Barcode",e[e.Progress=99002]="Progress",e[e.Currency=99003]="Currency",e[e.Rating=99004]="Rating",e[e.Email=99005]="Email",e))(_ue||{}),Bue=(e=>(e[e.NotSupport=0]="NotSupport",e[e.Grid=1]="Grid",e[e.Kanban=2]="Kanban",e[e.Form=3]="Form",e[e.Gallery=4]="Gallery",e[e.Gantt=5]="Gantt",e[e.Hierarchy=6]="Hierarchy",e[e.Calendar=7]="Calendar",e[e.WidgetView=100]="WidgetView",e))(Bue||{}),jue=(e=>(e.NotSupport="NotSupport",e.Text="Text",e.Number="Number",e.Progress="Progress",e.Currency="Currency",e.Rating="Rating",e.Stage="Stage",e.SingleSelect="SingleSelect",e.MultiSelect="MultiSelect",e.DateTime="DateTime",e.Checkbox="Checkbox",e.User="User",e.GroupChat="GroupChat",e.Phone="Phone",e.Url="Url",e.Attachment="Attachment",e.SingleLink="SingleLink",e.Lookup="Lookup",e.Formula="Formula",e.DuplexLink="DuplexLink",e.Location="Location",e.Barcode="Barcode",e.Denied="Denied",e.CreatedTime="CreatedTime",e.ModifiedTime="ModifiedTime",e.CreatedUser="CreatedUser",e.ModifiedUser="ModifiedUser",e.AutoNumber="AutoNumber",e.Button="Button",e.Email="Email",e.Object="Object",e))(jue||{}),Lue=(e=>(e[e.Pending=1]="Pending",e[e.Inflight=2]="Inflight",e[e.Success=3]="Success",e[e.Error=4]="Error",e[e.Paused=5]="Paused",e))(Lue||{}),zue=(e=>(e.ONLY_MOBILE="ONLY_MOBILE",e.NOT_LIMIT="NOT_LIMIT",e))(zue||{}),Hue=(e=>(e.INTEGER="0",e.DIGITAL_ROUNDED_1="0.0",e.DIGITAL_ROUNDED_2="0.00",e.DIGITAL_ROUNDED_3="0.000",e.DIGITAL_ROUNDED_4="0.0000",e.DIGITAL_THOUSANDS="1,000",e.DIGITAL_THOUSANDS_DECIMALS="1,000.00",e.PERCENTAGE_ROUNDED="0%",e.PERCENTAGE="0.00%",e))(Hue||{}),Vue=(e=>(e.CYN_ROUNDED="\xA5#,##0",e.CYN="\xA5#,##0.00",e.DOLLAR_ROUNDED="$#,##0",e.DOLLAR="$#,##0.00",e))(Vue||{}),Wue=(e=>(e.DATE_YMD_WITH_SLASH="yyyy/MM/dd",e.DATE_TIME="yyyy/MM/dd HH:mm",e.DATE_TIME_WITH_HYPHEN="yyyy-MM-dd HH:mm",e.DATE_YMD_WITH_HYPHEN="yyyy-MM-dd",e.DATE_MD_WITH_HYPHEN="MM-dd",e.DATE_MMDD_WITH_SLASH="MM/dd/yyyy",e.DATE_DDMM_WITH_SLASH="dd/MM/yyyy",e))(Wue||{}),Uue=(e=>(e.CNY="CNY",e.USD="USD",e.EUR="EUR",e.GBP="GBP",e.AED="AED",e.AUD="AUD",e.BRL="BRL",e.CAD="CAD",e.CHF="CHF",e.HKD="HKD",e.INR="INR",e.IDR="IDR",e.JPY="JPY",e.KRW="KRW",e.MOP="MOP",e.MXN="MXN",e.MYR="MYR",e.PHP="PHP",e.PLN="PLN",e.RUB="RUB",e.SGD="SGD",e.THB="THB",e.TRY="TRY",e.TWD="TWD",e.VND="VND",e))(Uue||{}),que=(e=>(e.STAR="star",e.HEART="heart",e.THUMBSUP="thumbsup",e.FIRE="fire",e.SMILE="smile",e.LIGHTNING="lightning",e.FLOWER="flower",e.NUMBER="number",e))(que||{}),Gue=(e=>(e[e.Low=120]="Low",e[e.Mid=360]="Mid",e[e.HIGH=720]="HIGH",e[e.MAX=1280]="MAX",e))(Gue||{}),Yue=(e=>(e.SUM="SUM",e.AVERAGE="AVERAGE",e.MAX="MAX",e.MIN="MIN",e))(Yue||{}),Xue=(e=>(e.ALL="ALL",e.ALL_INCLUDE_ARCHIVE="ALL_INCLUDE_ARCHIVE",e.VIEW="VIEW",e.CUSTOM="CUSTOM",e))(Xue||{}),Zue=(e=>(e[e.ASCENDING=1]="ASCENDING",e[e.DESCENDING=2]="DESCENDING",e))(Zue||{}),Kue=(e=>(e.VALUE="VALUE",e.VIEW="VIEW",e.GROUP="GROUP",e))(Kue||{});var Jue=(e=>(e.LIGHT="LIGHT",e.DARK="DARK",e))(Jue||{}),Que=(e=>(e[e.Short=1]="Short",e[e.Medium=2]="Medium",e[e.Tall=3]="Tall",e[e.ExtraTall=4]="ExtraTall",e))(Que||{}),ese=(e=>(e.Enabled="Enabled",e.Disabled="Disabled",e))(ese||{}),tse=(e=>(e.NoCopyPermission="no_copy_permission",e))(tse||{}),nse=(e=>(e.info="info",e.success="success",e.warning="warning",e.error="error",e.loading="loading",e))(nse||{}),rse=(e=>(e.Create="Create",e.Config="Config",e.View="View",e.FullScreen="FullScreen",e))(rse||{}),ose=(e=>(e[e.ASCENDING=1]="ASCENDING",e[e.DESCENDING=2]="DESCENDING",e))(ose||{}),ise=(e=>(e.ENUMERATED="enumerated",e.INTEGRATED="integrated",e))(ise||{}),ase=(e=>(e[e.STATIC=0]="STATIC",e[e.DYNAMIC=1]="DYNAMIC",e))(ase||{}),lse=(e=>(e.Today="Today",e.Tomorrow="Tomorrow",e.Yesterday="Yesterday",e.TheLastWeek="TheLastWeek",e.TheNextWeek="TheNextWeek",e.TheLastMonth="TheLastMonth",e.TheNextMonth="TheNextMonth",e.CurrentWeek="CurrentWeek",e.LastWeek="LastWeek",e.CurrentMonth="CurrentMonth",e.LastMonth="LastMonth",e))(lse||{}),use=(e=>(e.Is="is",e.IsNot="isNot",e.Contains="contains",e.DoesNotContain="doesNotContain",e.IsEmpty="isEmpty",e.IsNotEmpty="isNotEmpty",e.IsGreater="isGreater",e.IsGreaterEqual="isGreaterEqual",e.IsLess="isLess",e.IsLessEqual="isLessEqual",e))(use||{}),sse=(e=>(e.And="and",e.Or="or",e))(sse||{}),cse=(e=>(e.AddCondition="AddCondition",e.DeleteCondition="DeleteCondition",e.UpdateCondition="UpdateCondition",e.SetConjunction="SetConjunction",e))(cse||{}),dse=(e=>(e.Base="Base",e.Table="Table",e.View="View",e.Record="Record",e.Field="Field",e.Cell="Cell",e))(dse||{}),fse=(e=>(e.Visible="visible",e.Editable="editable",e.Addable="addable",e.Deletable="deletable",e.Copyable="copyable",e.Movable="movable",e.Printable="printable",e.Manageable="manageable",e.Submittable="submittable",e))(fse||{});var pse={};Fue(pse,{isAttachment:()=>nA,isAttachments:()=>vse,isAutoNumber:()=>xse,isCheckbox:()=>bse,isEmpty:()=>Cse,isGroupChat:()=>iA,isGroupChats:()=>Ose,isLink:()=>$se,isLocation:()=>gse,isMultiSelect:()=>Ese,isNumber:()=>Kw,isPhone:()=>wse,isSegmentItem:()=>oA,isSegments:()=>Sse,isSingleSelect:()=>rA,isTimestamp:()=>yse,isUsers:()=>mse});function hse(e){if(!Ga(e))return!1;let t=Ar(e,"id");return Fr(t)&&t.startsWith("ou_")}function mse(e){return Ea(e)?e.every(hse):!1}function gse(e){return Ga(e)?Fr(Ar(e,"address"))&&Fr(Ar(e,"adname"))&&Fr(Ar(e,"cityname"))&&Fr(Ar(e,"fullAddress"))&&Fr(Ar(e,"location"))&&Fr(Ar(e,"name"))&&Fr(Ar(e,"pname")):!1}function nA(e){return Ga(e)?Fr(Ar(e,"name"))&&Kw(Ar(e,"size"))&&Fr(Ar(e,"token"))&&Fr(Ar(e,"type")):!1}function vse(e){return Ea(e)?e.every(nA):!1}function yse(e){return Kw(e)}function bse(e){return HC(e)}function wse(e){return Fr(e)}function xse(e){return Fr(e)||Fr(e?.value)}function Kw(e){return VC(e)}function rA(e){return Ga(e)?Fr(Ar(e,"id"))&&Fr(Ar(e,"text")):!1}function Ese(e){return Ea(e)?e.every(rA):!1}function Cse(e){return e===null}var kse=new Set(Object.values(tA));function oA(e){if(!Ga(e))return!1;let t=Ar(e,"type"),n=Ar(e,"text");return!Fr(t)||!Fr(n)?!1:kse.has(t)}function Sse(e){return Ea(e)?e.every(oA):!1}function $se(e){return Ga(e)?Ea(Ar(e,"recordIds"))&&Fr(Ar(e,"tableId")):!1}function iA(e){if(!Ga(e))return!1;let t=Ar(e,"id"),n=Ar(e,"name");return Fr(t)&&t.startsWith("oc_")&&Fr(n)}function Ose(e){return Ea(e)?e.every(t=>iA(t)):!1}var Bu={Unknown:10,Base:11,Table:12,Field:13,Record:14,View:15,Cell:16,Dashboard:17},Qg={Action:89,ViewWidget:96,ItemWidget:97,Widget:98,Unknown:99},ju={UnSupportedType:991,ParameterException:992,LowerLimitExceeded:993,UpperLimitExceeded:994,NameRepeated:995,NotSupported:996,PermissionDenied:997,NotFound:998,Unknown:999},Zw={HostNotRegistered:997,NotFound:998,Unknown:999},Cfe={[Bu.Base]:vl({},ju),[Bu.Table]:vl({NotLoaded:1,LastTableDeleteForbidden:2,AppNoFAPermission:3},ju),[Bu.Field]:vl({NotMatch:1,LocationInfoException:20},ju),[Bu.Record]:vl({SingleRecordOperationLimitExceeded:1},ju),[Bu.Cell]:vl({},ju),[Bu.View]:vl({LastViewDeleteForbidden:1,FilterInfoError:2},ju),[Bu.Dashboard]:vl({DataConditionFormatError:1},ju),[Qg.ItemWidget]:vl({},Zw),[Qg.Action]:vl({},Zw),[Qg.ViewWidget]:vl({},Zw)};var Fse=(e=>(e[e.TableNotLoadedError=10212001]="TableNotLoadedError",e[e.LastTableDeleteForbiddenError=10212002]="LastTableDeleteForbiddenError",e[e.TableAppNoFAPermissionError=10212003]="TableAppNoFAPermissionError",e[e.TableParamExceptionError=10212992]="TableParamExceptionError",e[e.TableNameRepeatedError=10212995]="TableNameRepeatedError",e[e.TablePermissionDeniedError=10212997]="TablePermissionDeniedError",e[e.TableNotFoundError=10212998]="TableNotFoundError",e[e.TableUnknownError=10212999]="TableUnknownError",e[e.FieldTypeUnSupportedError=10213991]="FieldTypeUnSupportedError",e[e.FieldNameRepeatedError=10213995]="FieldNameRepeatedError",e[e.FieldPermissionDeniedError=10213997]="FieldPermissionDeniedError",e[e.FieldNotFoundError=10213998]="FieldNotFoundError",e[e.FieldUnknownError=10213999]="FieldUnknownError",e[e.SingleRecordOperationLimitExceeded=10214001]="SingleRecordOperationLimitExceeded",e[e.RecordPermissionDeniedError=10214997]="RecordPermissionDeniedError",e[e.RecordNotFoundError=10214998]="RecordNotFoundError",e[e.RecordUnknownError=10214999]="RecordUnknownError",e[e.LastViewDeleteForbiddenError=10215001]="LastViewDeleteForbiddenError",e[e.ViewTypeUnSupportedError=10215991]="ViewTypeUnSupportedError",e[e.ViewNameRepeatedError=10215995]="ViewNameRepeatedError",e[e.ViewPermissionDeniedError=10215997]="ViewPermissionDeniedError",e[e.ViewNotFoundError=10215998]="ViewNotFoundError",e[e.ViewUnknownError=10215999]="ViewUnknownError",e[e.CellPermissionDeniedError=10216997]="CellPermissionDeniedError",e[e.CellUnknownError=10216999]="CellUnknownError",e[e.DashDataConditionFormatError=10217001]="DashDataConditionFormatError",e[e.DashPermissionDeniedError=10217997]="DashPermissionDeniedError",e[e.DashDataSizeExceededError=10217994]="DashDataSizeExceededError",e[e.DashUnknownError=10217999]="DashUnknownError",e))(Fse||{});var kfe=(function(){return Object.entries(Bu).reduce((e,[t,n])=>(e[n]=t,e),{})})(),Sfe=(function(){return Object.entries(Qg).reduce((e,[t,n])=>(e[n]=t,e),{})})(),$fe=(function(){return Object.entries(ju).reduce((e,[t,n])=>(e[n]=t,e),{})})();var Ise=["\u4E2D\u5FC3\u603B\u89C8","\u6708\u5EA6\u8FDB\u5EA6","\u533A\u57DF\u8FDB\u5EA6","\u4E1A\u7EE9\u8DDF\u8E2A","\u7ECF\u8425\u603B\u8868","\u56FD\u5BB6\u8FDB\u5EA6","\u5BA2\u6237\u7559\u5B58","\u8D22\u52A1\u5BF9\u7167","\u8D22\u52A1\u6708\u62A5"];function Sn(e,t){if(!e)throw new Error(t)}function Sp(e){return e==null?null:Array.isArray(e)?e.length===1?Sp(e[0]):e.map(Sp).join(""):typeof e=="object"?Sp(e.text??e.name??e.value??e.result):e}function Nn(e){return String(Sp(e)??"").trim()}async function Ase(e,t){let n=await e.getFieldMetaList(),r=new Map(n.map(f=>[f.id,f.name])),o=new Set;if(typeof e.getRecordIdListByPage=="function"){let f=new Set,p;for(;;){let h=await e.getRecordIdListByPage({pageSize:200,...p!=null?{pageToken:p}:{}});for(let g of h.recordIds)o.add(g);if(!h.hasMore)break;Sn(h.pageToken!=null&&!f.has(h.pageToken)&&h.recordIds.length,t+"\u8BB0\u5F55\u6E05\u5355\u672A\u53D6\u5168"),p=h.pageToken,f.add(p)}}else for(let f of await e.getRecordIdList())o.add(f);let a=new Map,u=new Set,s,d;for(;;){let f=await e.getRecordsByPage({pageSize:100,...s!=null?{pageToken:s}:{}});Sn(f&&Array.isArray(f.records),t+"\u6CA1\u6709\u8FD4\u56DE\u8BB0\u5F55\uFF0C\u8BF7\u68C0\u67E5\u8BFB\u53D6\u6743\u9650"),d==null&&(d=Number(f.total)),Sn(d===Number(f.total)&&d===o.size,t+"\u884C\u6570\u5728\u8BFB\u53D6\u4E2D\u53D8\u66F4\uFF0C\u6B63\u5728\u7B49\u5F85\u91CD\u65B0\u6838\u5BF9");for(let p of f.records){Sn(o.has(p.recordId)&&!a.has(p.recordId),t+"\u5B58\u5728\u91CD\u590D\u5206\u9875\u6216\u8BB0\u5F55\u53D1\u751F\u53D8\u52A8");let h=Object.create(null);for(let[g,v]of Object.entries(p.fields||{})){let x=r.get(g);x&&(h[x]=Sp(v))}a.set(p.recordId,h)}if(!f.hasMore)break;Sn(f.records.length>0&&f.pageToken!=null&&!u.has(f.pageToken),t+"\u5206\u9875\u672A\u5B8C\u6210"),s=f.pageToken,u.add(s)}if(Sn(a.size===o.size&&a.size===d,t+"\u672A\u8BFB\u5168\uFF0C\u5DF2\u6682\u505C\u663E\u793A\u4EE5\u514D\u8BEF\u5224"),t==="\u7ECF\u8425\u603B\u8868"){let f=new Set(n.map(p=>p.name));for(let p of["\u5BA2\u6237\u540D\u79F0","\u4E1A\u52A1\u5458","\u533A\u57DF","\u56FD\u5BB6","\u5E74\u5EA6\u76EE\u6807","\u7D2F\u8BA1\u51C0\u989D",...Array.from({length:12},(h,g)=>[g+1+"\u6708",g+1+"\u6708\u76EE\u6807"]).flat()])Sn(f.has(p),"\u7ECF\u8425\u603B\u8868\u7F3A\u5C11\u53EF\u8BFB\u5B57\u6BB5\u300C"+p+"\u300D")}return[...a.values()]}async function aA(e,t=()=>{}){let n=await e.getTableMetaList(),r=Object.fromEntries(n.map(s=>[s.name,s.id])),o=Object.create(null);async function a(s){Sn(Object.hasOwn(r,s),"\u65E0\u6CD5\u8BFB\u53D6\u300C"+s+"\u300D\uFF0C\u8BF7\u6838\u5BF9\u5F53\u524D\u5E74\u5EA6\u591A\u7EF4\u8868\u683C\u4E0E\u8BBF\u95EE\u6743\u9650");let d=await e.getTableById(r[s]);t(d,r[s]),o[s]=await Ase(d,s)}await a("\u4E2D\u5FC3\u603B\u89C8"),Sn(o.\u4E2D\u5FC3\u603B\u89C8.length===1,"\u4E2D\u5FC3\u603B\u89C8\u5E94\u4E3A\u4E00\u6761\u5E74\u5EA6\u8BB0\u5F55");let u=Number(Nn(o.\u4E2D\u5FC3\u603B\u89C8[0].\u7ECF\u8425\u5E74\u5EA6).match(/202[67]/)?.[0]);Sn([2026,2027].includes(u),"\u8BF7\u4ECE 2026 \u6216 2027 \u5E74\u7ECF\u8425\u7BA1\u7406\u591A\u7EF4\u8868\u683C\u5185\u6253\u5F00");for(let s of[...Ise.slice(1),u===2026?"\u5386\u53F2\u8C03\u8282":"\u5E02\u573A\u4EFB\u52A1"])await a(s);Sn(o.\u7ECF\u8425\u603B\u8868.length>0,"\u7ECF\u8425\u603B\u8868\u672A\u8FD4\u56DE\u53EF\u89C1\u8BB0\u5F55");for(let s of o.\u4E1A\u7EE9\u8DDF\u8E2A){let d=Nn(s.\u4E1A\u52A1\u5458);if(Object.hasOwn(r,d))try{t(await e.getTableById(r[d]),r[d])}catch{}}return{y:u,snap:o,ids:r}}var Ba=e=>Array.from({length:12},(t,n)=>e(n+1,n)),ho=e=>{let t=Nn(e).replace(/[,，￥¥\s]/g,"");if(!t||["\u2205","\u2014","--","null","None","[]"].includes(t))return null;let n=Number(t.replace(/[%％]$/,""));return Sn(Number.isFinite(n),"\u91D1\u989D\u6216\u6BD4\u4F8B\u5C1A\u672A\u8BA1\u7B97\u5B8C\u6210"),/[%％]$/.test(t)?n/100:n},Yt=(e,t)=>{let n=ho(e[t]);return n==null?null:+(n/1e4).toFixed(8)},Vs=(e,t)=>{let n=ho(e[t]);return n==null?null:n*100},Lu=(e,t)=>e!=null&&t>0?100*e/t:null,e0=(e,t)=>e!=null&&t>0?100*(e/t-1):null,Rn=(e,t=n=>n)=>{let n=e.map(t).filter(r=>r!=null);return n.length?+n.reduce((r,o)=>r+o,0).toFixed(8):null},t0=e=>Number(e.\u6708\u5E8F||Nn(e.\u6708\u4EFD).replace("\u6708","")),mr=(e,t)=>t?e:null;function oo(e,t,n){Sn(Math.abs((e??0)-(t??0))<5e-6,n+"\u5408\u8BA1\u4E0D\u7B26\uFF0C\u8BF7\u7B49\u5F85\u5E95\u8868\u8BA1\u7B97\u6216\u6838\u5BF9\u53EF\u89C1\u8303\u56F4")}function lA(e,t){let n=[...e].sort((r,o)=>t0(r)-t0(o));return Sn(n.length===12&&n.every((r,o)=>t0(r)===o+1),t+"\u6708\u4EFD\u4E0D\u5B8C\u6574"),n}function Mse(e){let t=e.\u8D22\u52A1\u5BF9\u7167[0];Sn(t,"\u7F3A\u5C11\u8D22\u52A1\u5BF9\u7167");let n=+t.\u8D22\u52A1\u6708\u4EFD||0,r=+t.\u540C\u6BD4\u622A\u81F3\u6708||0,o=+t.\u5BF9\u8D26\u622A\u81F3\u6708||0,a=lA(e.\u8D22\u52A1\u6708\u62A5,"\u8D22\u52A1").map(s=>({month:t0(s),amt:Yt(s,"\u6E20\u9053\u9500\u552E\u989D"),qty:Yt(s,"\u6E20\u9053\u9500\u91CF"),dept:Yt(s,"\u90E8\u95E8\u9500\u552E\u989D"),priorAmt:Yt(s,"\u4E0A\u5E74\u6E20\u9053\u989D"),priorQty:Yt(s,"\u4E0A\u5E74\u6E20\u9053\u91CF"),priorDept:Yt(s,"\u4E0A\u5E74\u90E8\u95E8\u989D")})),u=r?a.slice(0,r):a.filter(s=>s.priorAmt!=null&&s.priorQty!=null);return{month:n,compare:r,recon:o,months:a,amt:mr(Yt(t,"\u6E20\u9053\u7D2F\u8BA1\u989D"),n),qty:mr(Yt(t,"\u6E20\u9053\u7D2F\u8BA1\u91CF"),n),dept:Yt(t,"\u90E8\u95E8\u7D2F\u8BA1\u989D"),priorAmt:Rn(u,s=>s.priorAmt),priorQty:Rn(u,s=>s.priorQty),amtYoy:mr(Vs(t,"\u6E20\u9053\u989D\u540C\u6BD4"),r),qtyYoy:mr(Vs(t,"\u6E20\u9053\u91CF\u540C\u6BD4"),r),business:mr(Yt(t,"\u540C\u671F\u95F4\u4E1A\u52A1\u989D"),o),diff:mr(Yt(t,"\u5DEE\u989D"),o)}}function uA({y:e,snap:t,ids:n}){let r=e===2026,o=t.\u4E2D\u5FC3\u603B\u89C8[0],a=ho(o.\u7EDF\u8BA1\u6708)||0;Sn(Number.isInteger(a)&&a>=0&&a<=12,"\u7EDF\u8BA1\u6708\u6709\u8BEF");let u=t.\u7ECF\u8425\u603B\u8868.filter($=>Nn($.\u5BA2\u6237\u540D\u79F0)&&Nn($.\u5BA2\u6237\u540D\u79F0)!=="\u2205");Sn(u.length>0,"\u5177\u540D\u8BB0\u5F55\u672A\u80FD\u8BFB\u53D6\uFF0C\u8BF7\u6838\u67E5\u5E95\u8868\u53EF\u89C1\u8303\u56F4"),Sn(!t.\u7ECF\u8425\u603B\u8868.some($=>(!Nn($.\u5BA2\u6237\u540D\u79F0)||Nn($.\u5BA2\u6237\u540D\u79F0)==="\u2205")&&Nn($.\u8D26\u672C\u660E\u7EC6).split("\u241F").slice(7).some(M=>M&&M!=="\u2205")),"\u7ECF\u8425\u603B\u8868\u6709\u91D1\u989D\u672A\u5173\u8054\u5BA2\u6237\uFF0C\u8BF7\u8865\u5BA2\u6237\u540D\u79F0");let s=u.map($=>{let M=Yt($,"\u5E74\u5EA6\u76EE\u6807"),N=mr(Yt($,"\u7D2F\u8BA1\u51C0\u989D"),a),P=Yt($,e-1+"\u51C0\u989D"),T=Nn($.\u8D26\u672C\u660E\u7EC6).split("\u241F");Sn(T.length===19,"\u7ECF\u8425\u603B\u8868\u7684\u8D26\u672C\u660E\u7EC6\u4E0D\u5B8C\u6574\uFF0C\u65E0\u6CD5\u533A\u5206\u672A\u586B\u548C\u96F6");let L=Ba((Y,H)=>+!["","\u2205"].includes(T[7+H].trim())),W=Nn($.\u56FD\u5BB6),q=Ba(Y=>Yt($,Y+"\u6708\u76EE\u6807")),V=Ba(Y=>r?null:Yt($,e-1+"\u5E74"+Y+"\u6708")),U=Ba((Y,H)=>{if(Y>a||!L[H])return null;let J=Yt($,Y+"\u6708"),R=ho(T[7+H]);return Sn(J!==null&&R!==null&&Math.abs(J*1e4-R)<.01,"\u7ECF\u8425\u603B\u8868\u4E0E\u8D26\u672C\u6708\u5B9E\u7EE9\u5C1A\u672A\u540C\u6B65"),J});return a&&oo(N,Rn(U),"\u5BA2\u6237\u6708\u5EA6\u4E0E\u7D2F\u8BA1"),{name:Nn($.\u5BA2\u6237\u540D\u79F0),owner:Nn($.\u4E1A\u52A1\u5458),region:Nn($.\u533A\u57DF),country:W,billing:Nn($.\u6C47\u603B\u56FD\u5BB6)||W||"\u5F85\u5206\u56FD\u5BB6",level:Nn($.\u7B49\u7EA7),kind:Nn($.\u5BA2\u6237\u5C5E\u6027),year:ho($.\u9996\u5355\u5E74),type:Nn($.\u7C7B\u578B),format:Nn($.\u4E1A\u6001),source:Nn($.\u6765\u6E90),key:Nn($.\u5BA2\u6237\u7F16\u53F7),target:M,actual:N,prior:P,rate:Lu(N,M),yoy:mr(e0(N,P),a===12),monthly:{t:q,a:U,p:V},lastDec:V[11],posted:L,dateConflict:[2024,2025,2026].some(Y=>Y<e&&Y<ho($.\u9996\u5355\u5E74)&&ho($[Y+"\u51C0\u989D"])>0)}}),d=(t.\u5E02\u573A\u4EFB\u52A1||[]).map($=>({name:Nn($.\u5E02\u573A),kind:Nn($.\u5BA2\u6237\u5C5E\u6027),country:Nn($.\u56FD\u5BB6),region:Nn($.\u533A\u57DF),target:Yt($,"\u5E74\u5EA6\u76EE\u6807"),t:Ba(M=>Yt($,M+"\u6708\u76EE\u6807"))})),f=(t.\u5386\u53F2\u8C03\u8282||[]).map($=>({owner:Nn($.\u4E1A\u52A1\u5458).replace("\u4E2D\u56FD\u533A\u5F85\u5B9A","\u4E2D\u56FD\u533A\u5F85\u5206"),region:Nn($.\u533A\u57DF),t:Ba(M=>Yt($,M+"\u6708\u76EE\u6807")),a:Ba(M=>Yt($,M+"\u6708\u5B9E\u7EE9"))})),p=lA(t.\u6708\u5EA6\u8FDB\u5EA6,"\u7ECF\u8425"),h=p.map(($,M)=>{let N=M+1,P=r?null:Rn(s,H=>H.posted[M]),T=r?N<=a:N<=a&&!!P,L=mr(Yt($,"\u51C0\u6210\u4EA4\u989D"),T),W=Yt($,"\u6708\u76EE\u6807"),q=mr(Yt($,"\u4E0A\u5E74\u51C0\u989D"),!r&&N>=9),V=r&&(N===1||N===9)||!r&&M>0&&!s.some(H=>H.posted[M-1])?null:M>0?Yt(p[M-1],"\u51C0\u6210\u4EA4\u989D"):Yt($,"\u524D\u6708\u51C0\u989D"),U=e0(L,V),Y=e0(L,q);T&&V!=null&&M>0&&oo(V,Yt($,"\u524D\u6708\u51C0\u989D"),N+"\u6708\u73AF\u6BD4\u57FA\u6570");for(let[H,J]of[["\u6708\u8FBE\u6210\u7387",Lu(L,W)],["\u540C\u6BD4",Y],["\u73AF\u6BD4",U]]){let R=Vs($,H);R!=null&&J!=null&&Sn(Math.abs(R-J)<.005,N+"\u6708"+H+"\u4E0E\u5E95\u8868\u4E0D\u4E00\u81F4")}return{month:N,target:W,actual:L,prior:q,prev:V,adjust:Yt($,"\u6708\u5EA6\u8C03\u8282"),rate:Lu(L,W),yoy:Y,mom:U,...r?{}:{posted:P}}});function g($,M,N){return t[$].filter(P=>Nn(P[M])).map(P=>{let T=Nn(P[M]),L=s.filter(j=>j[N]===T),W=r||N==="owner"?[]:d.filter(j=>j[N==="billing"?"country":N]===T),q=N==="billing"?[]:f.filter(j=>j[N]===T),V=(j,D)=>Rn([...L.map(Z=>Z.monthly[j][D]),...j==="t"?W.map(Z=>Z.t[D]):[],...j==="p"?[]:q.map(Z=>Z[j][D])]),U=Ba((j,D)=>V("t",D)),Y=Ba((j,D)=>j>a?null:V("a",D)),H=Ba((j,D)=>V("p",D)),J=mr(Yt(P,"\u7D2F\u8BA1\u51C0\u989D"),a),R=Yt(P,"\u5E74\u5EA6\u76EE\u6807"),ie=!r&&N==="billing"&&T==="\u5F85\u5206\u56FD\u5BB6";return ie&&Sn(R==null,"\u5F85\u5206\u56FD\u5BB6\u76EE\u6807\u53E3\u5F84\u5DF2\u53D8\uFF0C\u8BF7\u590D\u6838\u56FD\u5BB6\u8868"),{name:T,region:N==="region"?T:Nn(P.\u7EC4\u522B),target:R,actual:J,rate:Lu(J,R),prior:Yt(P,"\u4E0A\u5E74\u53EF\u5F52\u5C5E")??Rn(L,j=>j.prior),yoy:mr(Vs(P,"\u53EF\u5F52\u5C5E\u540C\u6BD4"),a),count:mr(ho(P.\u6210\u4EA4\u6237\u6570),a),newCount:mr(ho(P.\u589E\u91CF\u6210\u4EA4\u6237),a),new:mr(Rn(L.filter(j=>j.kind==="\u589E\u91CF"),j=>j.actual),a),adjust:Yt(P,"\u5B9E\u7EE9\u8C03\u8282"),named:Yt(P,"\u672C\u5E74\u53EF\u5F52\u5C5E")??Rn(L,j=>j.actual),planned:Yt(P,"\u5DF2\u5206\u89E3\u76EE\u6807"),monthly:{t:U,a:Y,p:H},lastDec:H[11],pending:ie,...r?{}:{posted:Ba((j,D)=>Rn(L,Z=>Z.posted[D])||0)}}})}let v=g("\u533A\u57DF\u8FDB\u5EA6","\u533A\u57DF","region"),x=g("\u4E1A\u7EE9\u8DDF\u8E2A","\u4E1A\u52A1\u5458","owner"),w=g("\u56FD\u5BB6\u8FDB\u5EA6","\u56FD\u5BB6","billing"),S=t.\u5BA2\u6237\u7559\u5B58.map($=>{let M=ho($.\u5BA2\u6237\u57FA\u6570),N=ho($.\u5F53\u5E74\u6210\u4EA4\u57FA\u6570)||null,P=mr(ho($.\u590D\u8D2D\u6237\u6570),a),T=mr(ho($.\u6210\u4EA4\u53E3\u5F84\u590D\u8D2D\u6237),a&&N);return{year:ho($.\u9996\u5355\u5E74),base:M,kept:P,activeBase:N,activeKept:T,actual:mr(Yt($,"\u7D2F\u8BA1\u51C0\u989D"),a),rate:Lu(P,M),activeRate:Lu(T,N)}}).sort(($,M)=>$.year-M.year),y=Yt(o,"\u5E74\u5EA6\u76EE\u6807"),k=mr(Yt(o,"\u7D2F\u8BA1\u51C0\u989D"),a),C=r?y:mr(Yt(o,"\u7D2F\u8BA1\u76EE\u6807"),a),F={target:y,actual:k,month:a,prior:Yt(o,r?"\u4E0A\u5E74\u603B\u89C8":"\u4E0A\u5E74\u5B9E\u7EE9"),rate:Lu(k,y),yoy:mr(Vs(o,r?"\u5E74\u5EA6\u540C\u6BD4":"\u7D2F\u8BA1\u540C\u6BD4"),a),gap:Yt(o,"\u76EE\u6807\u7F3A\u53E3"),planned:Rn(h,$=>$.target),ytdTarget:C,ytdRate:Lu(k,C),old:mr(Yt(o,"\u5B58\u91CF\u51C0\u989D"),a),new:mr(Yt(o,"\u589E\u91CF\u51C0\u989D"),a),count:mr(ho(o.\u6210\u4EA4\u6237\u6570),a),newCount:mr(ho(o.\u589E\u91CF\u6210\u4EA4\u6237),a),unphased:Yt(o,"\u672A\u62C6\u989D"),adjust:Yt(o,"\u8C03\u8282\u51C0\u989D"),named:Yt(o,"\u5BA2\u6237\u53EF\u5F52\u5C5E")??Rn(s,$=>$.actual),lastDec:r?null:h[0].prev};Sn(v.length===4&&x.length&&w.length&&y>0,"\u4E2D\u5FC3\u6216\u5927\u533A\u6570\u636E\u4E0D\u5B8C\u6574"),oo(y,Rn(v,$=>$.target),"\u533A\u57DF\u5E74\u5EA6\u76EE\u6807"),r?oo(y,F.planned+(Yt(o,"\u672A\u62C6\u76EE\u6807")||0),"\u5E74\u5EA6\u76EE\u6807\u4E0E\u5DF2\u62C6\u53CA\u5F85\u62C6"):(oo(F.planned,Rn(s,$=>$.target)+Rn(d,$=>$.target),"\u6708\u5EA6\u62C6\u5206\u4E0E\u5BA2\u6237\u53CA\u5E02\u573A\u4EFB\u52A1"),oo(F.planned,Rn(w,$=>$.target)+(Rn(w.find($=>$.pending)?.monthly.t||[])||0),"\u56FD\u5BB6\u5DF2\u5206\u4E0E\u5F85\u5206\u76EE\u6807"));for(let $ of S){let M=s.filter(N=>N.year===$.year);if(Sn($.base===M.length,"\u5BA2\u6237\u7559\u5B58\u7684\u9996\u5355\u5E74\u57FA\u6570\u4E0D\u4E00\u81F4"),a&&Sn($.kept===M.filter(N=>N.actual>0).length,"\u5BA2\u6237\u7559\u5B58\u7684\u9996\u5355\u590D\u8D2D\u6237\u6570\u4E0D\u4E00\u81F4"),$.activeBase!=null){let N=u.filter(P=>ho(P[$.year+"\u51C0\u989D"])>0);Sn(N.length===$.activeBase,"\u5BA2\u6237\u7559\u5B58\u7684\u6210\u4EA4\u5E74\u4EFD\u57FA\u6570\u4E0D\u4E00\u81F4"),a&&Sn($.activeKept===N.filter(P=>ho(P.\u7D2F\u8BA1\u51C0\u989D)>0).length,"\u5BA2\u6237\u7559\u5B58\u7684\u6210\u4EA4\u590D\u8D2D\u6237\u6570\u4E0D\u4E00\u81F4")}}a&&(oo(k,Rn(v,$=>$.actual),"\u533A\u57DF\u5B9E\u7EE9"),oo(k,Rn(x,$=>$.actual),"\u4E1A\u52A1\u5458\u5B9E\u7EE9"),oo(k,(Rn(h,$=>$.actual)||0)+(F.unphased||0),"\u5E74\u5EA6\u5B9E\u7EE9"),Vs(o,"\u5E74\u5EA6\u8FBE\u6210\u7387")!=null&&Sn(Math.abs(Vs(o,"\u5E74\u5EA6\u8FBE\u6210\u7387")-F.rate)<.005,"\u5E74\u5EA6\u8FBE\u6210\u7387\u4E0E\u5E95\u8868\u4E0D\u4E00\u81F4")),h.forEach(($,M)=>{let N=r?[v,x]:[v,w];for(let P of N)oo($.target,Rn(P,T=>T.monthly.t[M]),$.month+"\u6708\u76EE\u6807"),oo($.actual,Rn(P,T=>T.monthly.a[M]),$.month+"\u6708\u51C0\u6210\u4EA4");r||oo($.target,(Rn(x,P=>P.monthly.t[M])||0)+(Rn(d,P=>P.t[M])||0),$.month+"\u6708\u5230\u6237\u53CA\u5E02\u573A\u4EFB\u52A1")});let A=Mse(t);if(Sn(Number.isInteger(A.month)&&A.month>=0&&A.month<=12,"\u8D22\u52A1\u6708\u4EFD\u6709\u8BEF"),A.month){let $=A.months.slice(0,A.month);oo(A.amt,Rn($,N=>N.amt),"\u8D22\u52A1\u6708\u5EA6\u51FA\u8D27\u989D"),oo(A.qty,Rn($,N=>N.qty),"\u8D22\u52A1\u6708\u5EA6\u51FA\u8D27\u91CF");let M=$.slice(0,A.compare);if(A.compare)for(let[N,P,T]of[["amt","priorAmt","amtYoy"],["qty","priorQty","qtyYoy"]]){let L=e0(Rn(M,W=>W[N]),Rn(M,W=>W[P]));L!=null&&A[T]!=null&&Sn(Math.abs(L-A[T])<.005,"\u8D22\u52A1\u51FA\u8D27\u540C\u6BD4\u4E0E\u540C\u671F\u6570\u636E\u4E0D\u4E00\u81F4")}A.recon&&(oo(A.dept,Rn(A.months.slice(0,A.recon),N=>N.dept),"\u8D22\u52A1\u90E8\u95E8\u540C\u671F\u91D1\u989D"),oo(A.business,(Rn(h.slice(0,A.recon),N=>N.actual)||0)+(r&&A.recon>=8&&F.unphased||0),"\u8D22\u52A1\u5BF9\u8D26\u540C\u671F\u4E1A\u52A1\u51C0\u989D")),A.recon&&A.recon===A.month&&A.business!=null&&A.dept!=null&&oo(A.business-A.dept,A.diff,"\u8D22\u52A1\u4E0E\u4E1A\u52A1\u5DEE\u989D")}if(a){let $=Rn(s,M=>M.actual);oo($+(F.adjust||0),k,"\u5177\u540D\u5BA2\u6237\u53CA\u5386\u53F2\u8C03\u8282"),oo($,Rn(w,M=>M.actual),"\u56FD\u5BB6\u53EF\u5F52\u5C5E\u5B9E\u7EE9"),Sn(s.filter(M=>M.actual>0).length===F.count,"\u5BA2\u6237\u6210\u4EA4\u6237\u6570\u5C1A\u672A\u540C\u6B65\uFF0C\u8BF7\u7A0D\u540E\u5237\u65B0")}let E=new Set(s.map($=>$.key).filter(Boolean));return E.size&&Sn(E.size===s.length,"\u5BA2\u6237\u7F16\u53F7\u5B58\u5728\u7A7A\u503C\u6216\u91CD\u590D\uFF0C\u8BF7\u68C0\u67E5\u7ECF\u8425\u603B\u8868"),{center:F,months:h,regions:v,people:x,nations:w,customers:s,finance:A,cohorts:S,pool:d,adjust:f,links:n}}var Bo={},Xt=e=>document.getElementById(e),Jn="#76ddff",qr="#439fff",wl="#8bc8ff",Zl="#d3f4ff";var Wu=[Jn,qr,wl,Zl],Pse=["\u7ECF\u8425\u6982\u89C8","\u5BA2\u6237\u4E0E\u5E02\u573A","\u51FA\u8D27\u4E0E\u5BF9\u8D26","\u6708\u5EA6\u8FBE\u6210"],Dse=matchMedia("(prefers-reduced-motion:reduce)").matches,$p=0,rn=2027,nr=3,ha=!1,ei=0,sA=0,Nse=0,Vu=0,bd=0,o0=1,Je=e=>e!==null&&e!==""&&e!==void 0&&Number.isFinite(+e),Pt=(e,t=1)=>Je(e)?Number(e).toLocaleString("zh-CN",{minimumFractionDigits:t,maximumFractionDigits:t}):"\u2014",Vn=e=>Je(e)?Pt(e)+"%":"\u2014",bi=e=>Pt(e,0),Dn=e=>String(e??"").replace(/[&<>"']/g,t=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]),Sr=(e,t)=>e.reduce((n,r)=>n+(+r[t]||0),0),rr=(e,t)=>Je(e)&&t>0?e/t*100:null,ri=(e,t)=>Je(e)&&Je(t)?e-t:null,i0=e=>Math.max(0,Math.min(100,e||0)),qs=(e,t)=>`<span style="color:${t}">${e}</span>`,ko=e=>kd(e),Op=(e,t)=>`<i class="fill" style="width:${i0(e)}%;--clr:${t}"></i>`,ex=(e,t)=>`<div class="rail">${Op(e,t)}</div>`;function lr(e,t,n,r=Jn,o=""){return`<section class="box" style="--tone:${r}"><div class="h"><b>${e}</b><div class="sub">${t}</div></div>${n}${o?`<div class="hint note">${o}</div>`:""}</section>`}function Xs(e,t,n="1.52fr 1fr"){return`<div class="row" style="grid-template-columns:${n}">${e+t}</div>`}function wi(e,t,n=[]){return t.length?`<table><thead><tr>${e.map((r,o)=>`<th style="width:${n[o]||"auto"}">${r}</th>`).join("")}</tr></thead><tbody>${t.map(r=>`<tr>${r.map(o=>`<td>${o}</td>`).join("")}</tr>`).join("")}</tbody></table>`:'<div class="blank">\u6682\u65E0\u7B26\u5408\u6761\u4EF6\u7684\u8BB0\u5F55</div>'}function Gs(e,t,n){return`<div class="smallnav">${e.map((r,o)=>`<button data-${t}="${o}" class="${o===n?"on":""}">${r}</button>`).join("")}</div>`}function tx(e){let t="",n=[];function r(){if(!n.length)return;t+="M"+n[0].join(" ");let o=n.slice(1).map(([u,s],d)=>(s-n[d][1])/(u-n[d][0])),a=n.map((u,s)=>{if(!s)return o[0]||0;if(s===n.length-1)return o[s-1]||0;let d=o[s-1],f=o[s];return d*f>0?2*d*f/(d+f):0});for(let u=1;u<n.length;u++){let[s,d]=n[u-1],[f,p]=n[u],h=(f-s)/3;t+=" C"+[s+h,d+a[u-1]*h,f-h,p-a[u]*h,f,p].join(" ")}n=[]}return e.forEach(o=>{o?n.push(o):r()}),r(),t}function kd(e,t=!0,n=!0){if(!Je(e))return'<span class="muted">\u2014</span>';let r=Math.abs(e),o=r>0&&r<1?2:1,a=r>0&&r<.005?"&lt;0.01":Pt(r,o);return'<span class="move '+(e>0?"up":e<0?"down":"flat")+'">'+(n&&e!==0?'<i aria-hidden="true">'+(e>0?"\u25B2":"\u25BC")+"</i>":"")+(e>0?"+":e<0?"\u2212":"")+a+(t?"%":"")+"</span>"}function Rse(e,t,n,r,o=0){let a=(e||[]).filter(Je);if(!a.length)return"";let u=Math.min(0,...a),s=Math.max(0,...a),d=s-u||1,f=k=>5+102*k/Math.max(1,e.length-1),p=k=>48-40*(k-u)/d,h=e.map((k,C)=>Je(k)?[f(C),p(k)]:null),g=h.map((k,C)=>k?'<circle cx="'+k[0]+'" cy="'+k[1]+'" r="'+(o===C+1?3.6:1.45)+'" fill="'+(o===C+1?"#fff":t)+'" data-period="'+(C+1)+'"/>':"").join(""),v=tx(h),x=o&&o<=e.length?'<path d="M'+f(o-1)+' 3V53" stroke="'+t+'" opacity=".52" stroke-dasharray="2 2"/>':"",w=n.includes("\u76EE\u6807")?"\u6708\u76EE\u6807":n.includes("\u6210\u4EA4")?"\u6708\u51C0\u6210\u4EA4":"\u6708\u5EA6"+n,S=102/Math.max(1,e.length-1),y=e.map((k,C)=>'<rect x="'+Math.max(0,f(C)-S/2)+'" y="0" width="'+S+'" height="56" fill="transparent" data-tip="'+(C+1)+" \u6708 \xB7 "+w+"\u3000"+(Je(k)?Pt(k)+" "+r:"\u672A\u62A5")+'"/>').join("");return'<svg class="spark" aria-label="'+w+'" viewBox="0 0 112 56">'+x+(u<0?'<path d="M4 '+p(0)+'H108" stroke="#adcfe266"/>':"")+(v.includes(" C")?'<path fill="none" stroke="'+t+'" stroke-width="2.1" d="'+v+'" stroke-linecap="round"/>':"")+g+y+"</svg>"}function Cl(e){return'<div class="band">'+e.map(([t,n,r,o,a],u)=>`<div class="metric" style="--ink:${Wu[u]}"><div class="label">${t}</div><div class="num ${r==="%"&&t.includes("\u540C\u6BD4")?"market":""} ${t==="\u8DDD\u6708\u76EE\u6807"&&Je(n)&&n>0?"shortfall":t==="\u8D85\u51FA\u6708\u76EE\u6807"?"overTarget":""}" ${Je(n)?`data-value="${+n}" data-places="${["\u6237","\u4E2A","\u4E2A\u6708","\u6708","\u4E2A\u56FD\u5BB6"].includes(r)?0:1}"`:""}><span>${r==="%"&&t.includes("\u540C\u6BD4")&&Je(n)?kd(n,!1):Je(n)?Pt(n,["\u6237","\u4E2A","\u4E2A\u6708","\u6708","\u4E2A\u56FD\u5BB6"].includes(r)?0:1):"\u2014"}</span><small>${r}</small></div><div class="hint">${o}</div>${Rse(a,Wu[u],t,r,nr===3?Mp():0)}</div>`).join("")+"</div>"}function pA(e,t,n,r,o,a,u,s=Jn,d=848,f=""){if(!e.length)return lr(t,u,'<div class="blank">\u6682\u65E0\u51FA\u8D27\u6570\u636E</div>',s);let p=++Nse,h=e.some(k=>Je(k[r])),g=r==="actual",v="#8feaff",x="#568dcc",w=g?"\u76EE\u6807":"\u4E0A\u5E74",S=(k,C)=>{let F=e.flatMap(ue=>[ue[n],ue[r]]).filter(Je),A=Math.min(0,...F),E=Math.max(0,...F),$=(E-A||1)/4,M=10**Math.floor(Math.log10($)),N=([1,1.25,1.5,2,2.5,3,4,5,6,7.5,8,10].find(ue=>ue*M>=$)||10)*M,P=Math.floor(A/N)*N,T=Math.max(P+N,Math.ceil(E/N)*N),L=ue=>Number(ue.toPrecision(8)).toLocaleString("zh-CN",{maximumFractionDigits:6}),W=Math.max(47,Math.max(L(P).length,L(T).length)*8+13),q=24,V=C-(h?47:29),U=(k-W-3)/e.length,Y=ue=>W+U*(ue+.5),H=ue=>V-(ue-P)*(V-q)/(T-P),J=H(0),R="",ie="",j="",D="",Z="",ne="",fe=e.map((ue,be)=>Je(ue[r])?[Y(be),H(ue[r])]:null),xe=[],de=(ue,be,me,ge="")=>'<text x="'+ue+'" y="'+be+'" text-anchor="middle" class="'+ge+'">'+me+"</text>";for(let ue=0;ue<=Math.round((T-P)/N);ue++){let be=P+N*ue,me=Math.abs(be)<N*1e-7,ge=H(be);R+='<path d="M'+W+" "+ge+"H"+(k-3)+'" stroke="'+(me?"#8daabe66":"#97b7cb37")+'" '+(me?"":'stroke-dasharray="2 4"')+'/><text x="'+(W-7)+'" y="'+(ge+4)+'" text-anchor="end">'+(me?"0":L(be))+"</text>"}h&&(Z+='<text x="'+(W-7)+'" y="'+(C-4)+'" text-anchor="end" class="refValue">'+w+"</text>"),e.forEach((ue,be)=>{let me=Y(be),ge=ue[n],Oe=ue[r],$e=Math.min(U*.52,58),Ie=ue.month,Ve=' data-period="'+Ie+'"';if(Z+=de(me,C-(h?25:5),Ie+"\u6708","tickMonth"),Je(ge)){let ze=H(ge);ie+="<rect"+Ve+' x="'+(me-$e/2)+'" y="'+Math.min(ze,J)+'" width="'+$e+'" height="'+Math.abs(J-ze)+'" rx="2.2" fill="url(#g'+p+')" class="comparison"/>',ie+='<path d="M'+(me-$e/2+1)+" "+ze+"h"+($e-2)+'" stroke="'+x+'" stroke-width="1.6"/>',h||(D+=de(me,ze-9,Pt(ge),"chosen refOnly"))}if(h&&(Z+=de(me,C-4,Pt(ge),"refValue")),be&&Ie!==e[be-1].month+1&&xe.push(null),xe.push(fe[be]),fe[be]){let ze=fe[be][1],Ge=[fe[be-1],fe[be+1]].filter(Boolean),rt=Ge.length&&Ge.every(st=>st[1]<ze-3)&&ze+24<=V,Fe=Ge.reduce((st,ce)=>Math.min(st,ce[1]),ze),Ne=Math.min(18,(ze-Fe)*Math.min(.48,23/U)),Dt=rt?ze+20:Math.max(13,ze-11-Ne);!rt&&Ne>5&&(D+='<path d="M'+me+" "+(ze-5)+"V"+(Dt+4)+'" stroke="#9addff88"/>'),j+="<circle"+Ve+' cx="'+me+'" cy="'+ze+'" r="3.9" stroke="'+v+'" stroke-width="2.2" fill="#142435"/>',D+=de(me,Dt,Pt(Oe),"chosen lineValue")}let Be=[Ie+" \u6708",a+"\u3000"+(Je(Oe)?Pt(Oe)+" "+u:"\u672A\u62A5"),o+"\u3000"+(Je(ge)?Pt(ge)+" "+u:"\u2014")];Je(ue.rate)&&Be.push("\u8FBE\u6210\u7387\u3000"+Vn(ue.rate)),Je(ue.yoy)&&Be.push("\u540C\u6BD4\u3000"+Vn(ue.yoy)),Je(ue.mom)&&Be.push("\u73AF\u6BD4\u3000"+Vn(ue.mom)),ne+="<rect"+Ve+' x="'+(me-U/2)+'" y="0" height="'+C+'" width="'+U+'" fill="#fff" class="hit" data-tip="'+Be.join("&#10;")+'" aria-label="'+Be.join("\uFF0C")+'"/>'});let ye=tx(xe),le=ye.includes(" C")?'<path d="'+ye+'" fill="none" stroke="'+v+'" stroke-width="2.7" class="draw seriesLine" stroke-linejoin="round" stroke-linecap="round" style="animation:none;stroke-dasharray:none"/>':"";return'<svg viewBox="0 0 '+k+" "+C+'" preserveAspectRatio="none" data-line="'+r+'" data-bar="'+n+'"><defs><linearGradient id="g'+p+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+x+'" stop-opacity="'+(h?".56":".86")+'"/><stop offset="1" stop-color="'+x+'" stop-opacity=".11"/></linearGradient></defs>'+R+ie+le+j+D+Z+ne+"</svg>"};l0.push(S);let y='<div class="legend trendKeys"><span class="key lineKey">'+a+(h?"":"\uFF08\u5F85\u62A5\uFF09")+'</span><span class="key barKey">'+o+"</span>"+u+"</div>";return lr(t,y,'<div class="graph">'+S(d,205)+"</div>",s,f)}function zu(e,t){return[...e].sort((n,r)=>(+r[t]||0)-(+n[t]||0)||String(n.name).localeCompare(String(r.name),"zh-CN"))}function Fp(e,t){return`<em>${String(e).padStart(2,"0")}</em>${Dn(t)}`}var Yl=(e,t)=>Je(e)&&Je(t)&&t>0?(e/t-1)*100:null;function Tse(e){let t=e.center,n=t.month>0&&Je(t.actual),r=e.months.map(k=>n&&k.month<=t.month&&Je(k.actual)?k:{...k,actual:null,rate:null,yoy:null,mom:null}),o=zu(e.people,n?"actual":"target"),a=o.slice(bd*10,bd*10+10),u=r.find(k=>k.month===t.month),d=Je(t.unphased)&&Math.abs(t.unphased)>=.05?"\u7D2F\u8BA1\u542B\u672A\u62C6\u81F3\u6708\u4EFD\u7684 "+Pt(t.unphased)+" \u4E07\u5143\u3002":"",f=n&&u&&Je(u.actual)?t.month+" \u6708\u540C\u6BD4 "+ko(u.yoy)+"\u3000\u73AF\u6BD4 "+ko(u.mom)+"\u3000\xB7\u3000\u7F3A\u5C11\u53EF\u6BD4\u6570\u636E\u65F6\u7559\u7A7A\u3002":"",p=Cl([["\u5E74\u5EA6\u76EE\u6807",t.target,"\u4E07\u5143","\u6708\u5EA6\u5DF2\u62C6\u89E3\u3000"+Pt(t.planned),r.map(k=>k.target)],["\u7D2F\u8BA1\u51C0\u6210\u4EA4",t.actual,"\u4E07\u5143",n?Je(t.yoy)?"\u7D2F\u8BA1\u540C\u6BD4\u3000"+ko(t.yoy):"\u7D2F\u8BA1\u540C\u6BD4\u6682\u65E0\u53EF\u6BD4\u57FA\u6570":"\u7B49\u5F85\u4E1A\u52A1\u586B\u62A5",r.map(k=>k.actual)],["\u5E74\u5EA6\u8FBE\u6210\u7387",t.rate,"%",n?"\u6210\u4EA4\u5BA2\u6237\u3000"+bi(t.count)+" \u6237":"\u6309\u5E74\u5EA6\u4E0B\u8FBE\u76EE\u6807\u8BA1\u7B97"],[n?"\u5E74\u5EA6\u76EE\u6807\u7F3A\u53E3":"\u5F85\u62C6\u5206\u76EE\u6807",n?t.gap:ri(t.target,t.planned),"\u4E07\u5143",n?"\u4E0A\u5E74\u5168\u5E74\u3000"+Pt(t.prior):"\u4E0B\u8FBE\u76EE\u6807\u4E0E\u6708\u5EA6\u62C6\u89E3\u7684\u5DEE\u989D"]]),h=pA(r,'\u6708\u5EA6\u76EE\u6807\u4E0E\u51C0\u6210\u4EA4<button class="jump" data-page="3">\u5206\u6708\u67E5\u770B \u2197</button>',"target","actual","\u6708\u76EE\u6807","\u51C0\u6210\u4EA4","\u4E07\u5143",Jn,860,n?d+f:"\u6682\u672A\u586B\u62A5\u51C0\u6210\u4EA4\u3002\u70B9\u51FB\u4EFB\u4E00\u6708\u4EFD\uFF0C\u67E5\u770B\u5927\u533A\u3001\u4E1A\u52A1\u5458\u3001\u56FD\u5BB6\u53CA\u5BA2\u6237\u7684\u6708\u76EE\u6807\u3002"),g=lr("\u533A\u57DF\u8FDB\u5EA6","\u76EE\u6807  /  \u5B9E\u9645\u3000\xB7\u3000\u4E07\u5143",'<div class="opt">'+e.regions.map((k,C)=>`<div><div class="flex"><b style="width:88px">${Dn(k.name)}</b><span>${Pt(k.target)}\u3000<span class="subtle">/</span>\u3000${Pt(k.actual)}</span><span style="width:125px;text-align:right">${qs(Vn(n?k.rate:rr(k.target,t.target)),Wu[C])}</span></div>${ex(n?k.rate:rr(k.target,t.target),Wu[C])}</div>`).join("")+"</div>",qr,n?"\u53F3\u4FA7\u4E3A\u5E74\u5EA6\u8FBE\u6210\u7387\uFF0C\u8FDB\u5EA6\u6761\u6EE1\u683C\u4EE3\u8868\u76EE\u6807\u5DF2\u5B8C\u6210\u3002":"\u53F3\u4FA7\u4E3A\u5404\u533A\u57DF\u76EE\u6807\u5360\u4E2D\u5FC3\u5E74\u5EA6\u76EE\u6807\u7684\u6BD4\u4F8B\u3002"),v=lr("\u4E1A\u52A1\u5458\u4E1A\u7EE9",Gs(["\u524D\u5341\u4F4D","\u5176\u4F59\u56E2\u961F"],"grp",bd),'<div class="tables">'+[0,5].map(k=>a.slice(k,k+5).length?wi(["\u4E1A\u52A1\u5458","\u76EE\u6807","\u5B9E\u9645","\u8FBE\u6210\u7387"],a.slice(k,k+5).map((C,F)=>[Fp(bd*10+F+k+1,C.name),Pt(C.target),Pt(C.actual),qs(Vn(C.rate),C.rate>=100?Jn:Zl)]),["34%","22%","22%","22%"]):"").join("")+"</div>",Jn,n?"\u5355\u4F4D\u4E3A\u4E07\u5143\uFF0C\u6309\u4E2A\u4EBA\u51C0\u6210\u4EA4\u91D1\u989D\u6392\u5E8F\u3002":"\u6309\u5DF2\u5206\u914D\u5230\u5BA2\u6237\u7684\u76EE\u6807\u6392\u5E8F\uFF0C\u5E02\u573A\u4EFB\u52A1\u672A\u5206\u644A\u5230\u4E2A\u4EBA\u3002"),x=n?t.old:Sr(e.customers,"target"),w=n?t.new:ri(t.planned,x),S=Je(x)&&Je(w)?x+w:null,y=lr(n?"\u5B58\u91CF\u4E0E\u589E\u91CF\u8D21\u732E":"\u76EE\u6807\u5206\u89E3","\u4E07\u5143",`<div class="opt"><div class="split">${[x,w].map((k,C)=>`<div><div class="hint">${(n?["\u5B58\u91CF\u5BA2\u6237","\u589E\u91CF\u5BA2\u6237"]:["\u5BA2\u6237\u4EFB\u52A1","\u5E02\u573A\u4EFB\u52A1"])[C]}</div><div class="big">${qs(Pt(k),[Jn,qr][C])}</div></div>`).join("")}</div><div><div class="rail" style="height:14px">${Op(rr(x,S),Jn)+Op(rr(w,S),qr)}</div><div class="flex spaced"><span>${Vn(rr(x,S))}</span><span>${Vn(rr(w,S))}</span></div></div><div class="flex"><span class="hint">${n?"\u53EF\u5F52\u5C5E\u5BA2\u6237\u51C0\u989D":"\u4E0A\u5E74\u5168\u5E74\u5B9E\u7EE9"}</span><b>${Pt(n?t.named:t.prior)}</b><span class="hint">${n?Je(t.adjust)&&t.adjust!==0?"\u5386\u53F2\u8C03\u8282":"\u7D2F\u8BA1\u8FBE\u6210\u7387":"\u76EE\u6807\u589E\u957F"}</span><b>${n?Je(t.adjust)&&t.adjust!==0?Pt(t.adjust):Vn(t.ytdRate):Vn(Yl(t.target,t.prior))}</b></div></div>`,wl);return p+Xs(h,g)+Xs(v,y)}function _se(e){let t=e.customers,n=e.center.month>0&&Je(e.center.actual)&&Je(e.center.count),r=e.center.month===12,o=t.filter(y=>y.prior>0),a=o.filter(y=>y.actual>0),u=o.filter(y=>Je(y.actual)&&y.actual<=0),s=a.filter(y=>y.actual<y.prior).map(y=>({...y,decline:y.prior-y.actual})),d=e.center.count,f=n&&a.length+u.length===o.length,p=Cl([["\u7D2F\u8BA1\u6210\u4EA4\u5BA2\u6237",d,"\u6237","\u5177\u540D\u5BA2\u6237\u3000"+bi(t.length)+" \u6237"],["\u589E\u91CF\u6210\u4EA4",e.center.newCount,"\u6237",n?"\u5360\u6210\u4EA4\u6237\u6570\u3000"+Vn(rr(e.center.newCount,d)):"\u7B49\u5F85\u4E1A\u52A1\u586B\u62A5"],["\u4E0A\u5E74\u6210\u4EA4\u5BA2\u6237\u7559\u5B58\u7387",f?rr(a.length,o.length):null,"%","\u4E0A\u5E74\u6210\u4EA4\u3000"+bi(o.length)+" \u6237"],["\u672A\u590D\u8D2D\u5BA2\u6237\u4E0A\u5E74\u51C0\u989D",f?Sr(u,"prior"):null,"\u4E07\u5143",f?"\u5C1A\u672A\u590D\u8D2D\u3000"+bi(u.length)+" \u6237":"\u5C1A\u672A\u7EDF\u8BA1\u590D\u8D2D"]]),h=lr("\u5BA2\u6237\u7559\u5B58","\u672C\u5E74\u7D2F\u8BA1\u51C0\u989D\u5927\u4E8E\u96F6\u8BA1\u5165\u590D\u8D2D",wi(["\u9996\u5355\u5E74","\u9996\u5355\u57FA\u6570","\u5DF2\u590D\u8D2D","\u672A\u590D\u8D2D","\u9996\u5355\u7559\u5B58\u7387","\u6210\u4EA4\u5BA2\u6237\u590D\u8D2D / \u57FA\u6570"],e.cohorts.map(y=>[y.year,y.base,bi(n?y.kept:null),bi(n?ri(y.base,y.kept):null),`<div class="mini">${Op(n?y.rate:0,Jn)}</div>${Vn(n?y.rate:null)}`,y.activeBase?'<span class="hint">'+bi(n?y.activeKept:null)+" / "+bi(y.activeBase)+"</span>\u3000"+qs(Vn(n?y.activeRate:null),qr):"\u2014"]),["14%","14%","12%","12%","23%","25%"]),Jn,"\u7F3A\u9996\u5355\u5E74 "+t.filter(y=>!y.year).length+" \u6237\uFF0C\u5E74\u4EFD\u5F85\u6838 "+t.filter(y=>y.dateConflict).length+" \u6237\u30022023 \u5E74\u4EC5\u6709\u9996\u5355\u8BB0\u5F55\u3002"),g=["S","A","B"].map(y=>t.filter(k=>k.level===y&&(!$p||k.kind===($p===1?"\u5B58\u91CF":"\u589E\u91CF")))),v=lr("\u91CD\u70B9\u5BA2\u6237\u5206\u7EA7",Gs(["\u5168\u90E8","\u5B58\u91CF","\u589E\u91CF"],"seg",$p),wi(["\u7B49\u7EA7","\u6807\u8BB0\u6237\u6570","\u5E74\u5EA6\u76EE\u6807","\u51C0\u989D","\u6210\u4EA4\u6237\u6570"],g.map((y,k)=>[qs("SAB"[k],Wu[k]),y.length,Pt(Sr(y,"target")),n&&y.some(C=>Je(C.actual))?Pt(Sr(y,"actual")):"\u2014",n&&y.some(C=>Je(C.actual))?y.filter(C=>C.actual>0).length:"\u2014"])),qr,`\u4EC5\u542B\u5DF2\u6807\u6CE8\u7684 ${g.flat().length} \u6237 S / A / B \u5BA2\u6237\uFF0C\u7F3A\u5C11\u7B49\u7EA7\u7684\u5BA2\u6237\u4E0D\u4F5C\u63A8\u65AD\u3002`),x=n?[zu(u,"prior"),r?zu(s,"decline"):zu(a,"actual"),zu(t.filter(y=>y.actual>0),"actual")][Vu]:zu(t,"target"),w=lr("\u5BA2\u6237\u8DDF\u8FDB",n?Gs(["\u672A\u590D\u8D2D",r?"\u590D\u8D2D\u51CF\u5C11":"\u5DF2\u590D\u8D2D","\u6210\u4EA4\u524D\u5217"],"mode",Vu):"\u6309\u5BA2\u6237\u5E74\u5EA6\u76EE\u6807\u6392\u5E8F",wi(["\u5BA2\u6237\u540D\u79F0","\u4E1A\u52A1\u5458","\u4E0A\u5E74\u5168\u5E74",n?"\u7D2F\u8BA1\u51C0\u989D":"\u5E74\u5EA6\u76EE\u6807",n&&r?"\u53D8\u5316":"\u7B49\u7EA7"],x.slice(0,5).map((y,k)=>[`<span title="${Dn(y.name)}">${Fp(k+1,y.name)}</span>`,Dn(y.owner),Pt(y.prior),Pt(n?y.actual:y.target),n&&r?kd(ri(y.actual,y.prior),!1,!1):Dn(y.level||"\u2014")]),["38%","17%","16%","16%","13%"]),wl,n?r?"\u4EE5\u53EF\u5F52\u5C5E\u7684\u5BA2\u6237\u51C0\u989D\u6BD4\u8F83\uFF0C\u91D1\u989D\u5355\u4F4D\u4E3A\u4E07\u5143\u3002":"\u672C\u5E74\u7D2F\u8BA1\u81F3 "+e.center.month+" \u6708\uFF0C\u4E0A\u5E74\u5168\u5E74\u91D1\u989D\u4EC5\u4F9B\u53C2\u8003\uFF0C\u5355\u4F4D\u4E3A\u4E07\u5143\u3002":"\u5C1A\u65E0\u672C\u5E74\u5B9E\u7EE9\uFF0C\u6682\u4E0D\u5224\u65AD\u5BA2\u6237\u662F\u5426\u7EED\u7EA6\u3002"),S=lr("\u91CD\u70B9\u5E02\u573A","\u4E07\u5143",wi(["\u56FD\u5BB6","\u76EE\u6807","\u51C0\u989D","\u589E\u91CF\u51C0\u989D","\u6210\u4EA4\u6237\u6570"],zu(e.nations.filter(y=>y.name!=="\u5F85\u5206\u56FD\u5BB6"),n?"actual":"target").slice(0,5).map((y,k)=>[Fp(k+1,y.name),Pt(y.target),Pt(y.actual),Pt(y.new),bi(y.count)]),["26%","19%","18%","19%","18%"]),Zl,rn===2027?"\u4E0D\u542B\u5F85\u5206\u56FD\u5BB6\uFF0C\u8BE6\u89C1\u56FD\u5BB6\u524D\u5341\u3002":"\u53EA\u8BA1\u5177\u540D\u5BA2\u6237\uFF0C\u4E0D\u542B\u672A\u5206\u914D\u8C03\u8282\u989D\u3002");return p+Xs(h,v,"1.32fr 1fr")+Xs(w,S,"1.32fr 1fr")}function Bse(e){let t=e.finance,n=t.month>0,r=n?t.month:Math.max(0,...t.months.filter(S=>Je(S.priorAmt)||Je(S.priorQty)).map(S=>S.month)),o=t.months.filter(S=>S.month<=r).map(S=>n?S:{...S,amt:null,qty:null}),a=o.filter(S=>n?Je(S.amt)||Je(S.qty):Je(S.priorAmt)||Je(S.priorQty)),u=a.filter(S=>o0?S.month<=6:S.month>=7),s=n?`\u622A\u81F3 ${t.month} \u6708`:"\u7B49\u5F85\u8D22\u52A1\u51FA\u8868",d=n&&t.compare?"\u4E0A\u5E74 1\u2013"+t.compare+" \u6708\u3000":"\u4E0A\u5E74\u5DF2\u62A5\u3000",f=(S,y,k)=>n&&t.compare>0&&o.length>=t.compare&&o.slice(0,t.compare).every(C=>Je(C[S])&&Je(C[y]))&&Je(t[S])?t[k]:null,p=n&&t.compare?"\u540C\u6BD4\u622A\u81F3 "+t.compare+" \u6708":s,h=Cl([["\u6E20\u9053\u51FA\u8D27\u989D",t.amt,"\u4E07\u5143",d+Pt(t.priorAmt),o.map(S=>S.amt)],["\u6E20\u9053\u91D1\u989D\u540C\u6BD4",f("amt","priorAmt","amtYoy"),"%",p],["\u6E20\u9053\u51FA\u8D27\u91CF",t.qty,"\u4E07\u4EF6",d+Pt(t.priorQty),o.map(S=>S.qty)],["\u6E20\u9053\u9500\u91CF\u540C\u6BD4",f("qty","priorQty","qtyYoy"),"%",p]]),g=S=>{let y=S?"amt":"qty",k=S?"priorAmt":"priorQty";return pA(o.map(C=>({...C,yoy:Yl(C[y],C[k])})),S?"\u6E20\u9053\u51FA\u8D27\u989D":"\u6E20\u9053\u51FA\u8D27\u91CF",k,y,"\u4E0A\u5E74\u540C\u671F","\u672C\u5E74\u51FA\u8D27",S?"\u4E07\u5143":"\u4E07\u4EF6",S?Jn:qr,714,n?"\u6309\u8D22\u52A1\u51FA\u8868\u6708\u4EFD\u5C55\u793A\uFF0C\u7F3A\u5C11\u540C\u671F\u6570\u636E\u7684\u6708\u4EFD\u4E0D\u8BA1\u7B97\u540C\u6BD4\u3002":"\u4EC5\u5C55\u793A\u4E0A\u5E74\u5DF2\u51FA\u8868\u6708\u4EFD\uFF0C\u5C1A\u672A\u8BA1\u5165\u672C\u5E74\u51FA\u8D27\u3002")},v=Math.max(...[t.business,t.dept,t.amt].filter(Je),1),x=lr("\u540C\u671F\u4E1A\u52A1\u4E0E\u8D22\u52A1\u5BF9\u7167",(t.recon?"\u4E1A\u52A1\u4E0E\u90E8\u95E8\u81F3 "+t.recon+" \u6708":"\u4E1A\u52A1\u4E0E\u90E8\u95E8\u5F85\u9F50\u62A5")+"\u3000\xB7\u3000\u4E07\u5143",`<div class="opt">${[["\u4E1A\u52A1\u51C0\u6210\u4EA4",t.recon?t.business:null,Jn],["\u8D22\u52A1\u90E8\u95E8\u53E3\u5F84",t.dept,qr],["\u8D22\u52A1\u6E20\u9053\u53E3\u5F84"+(n?" \xB7 \u81F3 "+t.month+" \u6708":""),t.amt,Zl]].map(([S,y,k])=>`<div><div class="flex"><span>${S}</span><b>${Pt(y)}</b></div>${ex(rr(y,v),k)}</div>`).join("")}<div class="flex"><span class="hint">\u4E1A\u52A1\u51C0\u6210\u4EA4\u51CF\u8D22\u52A1\u90E8\u95E8\u91D1\u989D</span><span class="big">${kd(t.recon&&Je(t.business)&&Je(t.dept)?t.diff:null,!1)}</span></div></div>`,Zl),w=lr("\u6708\u5EA6\u51FA\u8D27\u6838\u5BF9",Gs(["\u4E0A\u534A\u5E74","\u4E0B\u534A\u5E74"],"half",o0?0:1),u.length?wi(["\u6708\u4EFD",n?"\u6E20\u9053\u989D":"\u4E0A\u5E74\u6E20\u9053\u989D",n?"\u6E20\u9053\u91CF":"\u4E0A\u5E74\u6E20\u9053\u91CF","\u4EF6\u5747\u4EF7","\u91D1\u989D\u540C\u6BD4","\u9500\u91CF\u540C\u6BD4"],u.map(S=>{let y=n?S.amt:S.priorAmt,k=n?S.qty:S.priorQty;return[S.month+" \u6708",Pt(y),Pt(k),Pt(Je(y)&&k>0?y/k:null),ko(n?Yl(y,S.priorAmt):null),ko(n?Yl(k,S.priorQty):null)]})):'<div class="blank">\u672C\u65F6\u6BB5\u6682\u65E0\u51FA\u8D27\u62A5\u8868</div>',qr,"\u91D1\u989D\u4E3A\u4E07\u5143\uFF0C\u9500\u91CF\u4E3A\u4E07\u4EF6\uFF0C\u4EF6\u5747\u4EF7\u4E3A\u5143\u3002\u6E20\u9053\u4E0E\u90E8\u95E8\u4E3A\u4E24\u4E2A\u7EDF\u8BA1\u53E3\u5F84\uFF0C\u4E0D\u53EF\u76F8\u52A0\u3002");return h+Xs(g(!0),g(!1),"1fr 1fr")+Xs(x,w,"1fr 1.36fr")}var a0=[0,3,1,2],cA=["\u4E2D\u5FC3","\u533A\u57DF","\u4E1A\u52A1\u5458","\u56FD\u5BB6","\u5BA2\u6237","\u5E02\u573A\u4EFB\u52A1"],wd=0,Ht=2,Tn="",Ys="",Xl="",xd="",Hu="smart",ji=0,hA=[];var Mp=()=>wd||Bo[rn].center.month||1,nx='<span class="muted">\u2014</span>';function Gt(e){return Je(e)?Pt(e,e!==0&&Math.abs(e)<1?2:1):nx}var dA=(e,t)=>Je(e)&&t>0?100*(e/t-1):null;function rx(e,t){let n=t-1,r=e.monthly,o=e.posted&&!e.posted[n]?null:r.a[n],a=r.t[n],u=r.p[n],s=n===0?e.lastDec:e.posted&&!e.posted[n-1]?null:r.a[n-1];return{name:e.name,owner:e.owner,region:e.region,country:e.country,billing:e.billing,level:e.level,src:e,t:a,a:o,p:u,last:s,pending:e.pending,rate:e.pending?null:rr(o,a),diff:e.pending?null:ri(o,a),yoy:dA(o,u),mom:dA(o,s)}}function jse(e){return{name:e.month+" \u6708",t:e.target,a:e.actual,p:e.prior,rate:rr(e.actual,e.target),last:e.prev,diff:ri(e.actual,e.target),yoy:e.yoy,mom:e.mom,month:e.month}}function u0(e){return Je(e)?`<span class="miniProgress">${Op(e,e>=100?Jn:e>=80?Zl:"#ffac96")}</span>${qs(Vn(e),e>=100?Jn:e>=80?Zl:"#ffac96")}`:nx}function mA(e){return kd(e,!1)}function bl(e){let t=e.filter(Je);return t.length?t.reduce((n,r)=>n+r,0):null}function Lse(e){let t=Mp(),n=e.months[t-1],r=Je(n.actual),o=rn===2026&&t<=8,a=bl(e.customers.map(E=>E.monthly.t[t-1]))||0,u=rn===2027?Sr(e.pool.map(E=>({t:E.t[t-1]})),"t"):n.target-a,s=e.customers.filter(E=>E.monthly.a[t-1]>0).length,d=ri(n.actual,n.target),f=t+" \u6708 \xB7 \u4E2D\u5FC3\u76EE\u6807",p=rr(n.actual,n.target),h=Math.max(1,...e.months.map(E=>E.target)),g='<div class="monthstrip">'+e.months.map(E=>{let $=Je(E.actual);return`<button class="${E.month===t?"on ":""}${$?"reported":""}" data-month="${E.month}" aria-pressed="${E.month===t}" data-tip="${E.month} \u6708\u4E2D\u5FC3\u76EE\u6807\u3000${Pt(E.target)} \u4E07\u5143&#10;\u51C0\u6210\u4EA4\u3000${$?Pt(E.actual)+" \u4E07\u5143":"\u5F85\u586B\u62A5"}&#10;\u8FBE\u6210\u7387\u3000${Vn(E.rate)}"><span class="mname">${E.month} \u6708</span><b style="color:${$?E.rate>=100?Jn:Zl:E.month===t?Jn:"#c7e5ff"}">${$?Vn(E.rate):Pt(E.target)}</b><span class="mbar"><i style="width:${i0($?E.rate:rr(E.target,h))}%;${$?"background:"+(E.rate>=100?Jn:Zl):""}"></i></span></button>`}).join("")+"</div>",v=Cl([[f,n.target,"\u4E07\u5143","\u5360\u5168\u5E74\u76EE\u6807\u3000"+Vn(rr(n.target,e.center.target)),e.months.map(E=>E.target)],["\u5F53\u6708\u51C0\u6210\u4EA4",n.actual,"\u4E07\u5143",r?"\u6B63\u51C0\u989D\u5BA2\u6237\u3000"+s+" \u6237":Je(n.prior)?"\u4E0A\u5E74\u540C\u6708\u3000"+Pt(n.prior)+" \u4E07\u5143":"\u7B49\u5F85\u4E1A\u52A1\u586B\u62A5",e.months.map(E=>E.actual)],["\u5F53\u6708\u8FBE\u6210\u7387",p,"%",r?"\u540C\u6BD4\u3000"+ko(n.yoy)+"\u3000\u3000\u73AF\u6BD4\u3000"+ko(n.mom):t<=8?"\u4E0A\u5E74\u4E2D\u56FD\u533A\u672A\u5206\u6708\uFF0C\u4E2D\u5FC3\u540C\u6BD4\u7559\u7A7A":"\u540C\u6BD4\u3001\u73AF\u6BD4\u5F85\u586B\u62A5"],[Je(d)&&d>0?"\u8D85\u51FA\u6708\u76EE\u6807":"\u8DDD\u6708\u76EE\u6807",Je(d)?Math.abs(d):null,"\u4E07\u5143",o?"\u4E2D\u56FD 1\u20138 \u6708\u672A\u62C6\u81F3\u6708\u4EFD":r?Je(n.prev)?(t===1?"\u4E0A\u5E74 12 \u6708\u3000":"\u4E0A\u6708\u51C0\u6210\u4EA4\u3000")+Pt(n.prev)+" \u4E07\u5143":"\u4E0A\u6708\u65E0\u53EF\u6BD4\u6570\u636E":t===1?"\u4E0A\u5E74 12 \u6708\u3000"+Pt(n.prev)+" \u4E07\u5143":"\u5E74\u5EA6\u4E0B\u8FBE\u3000"+Pt(e.center.target)+" \u4E07\u5143"]]),x=e.regions.map(E=>rx(E,t)),w=lr("\u5927\u533A\u8FBE\u6210","\u76EE\u6807\u3000 /\u3000 \u51C0\u6210\u4EA4\u3000 /\u3000 \u8FBE\u6210\u7387",x.map((E,$)=>`<button class="area ${Tn?Tn===E.name?"chosen":"off":""}" data-area="${Dn(E.name)}" data-tip="\u67E5\u770B${Dn(E.name)}\u56E2\u961F&#10;\u540C\u6BD4\u3000${Vn(E.yoy)}\u3000\u73AF\u6BD4\u3000${Vn(E.mom)}&#10;\u5B9E\u9645\u51CF\u76EE\u6807\u3000${Pt(E.diff)} \u4E07\u5143"><span class="flex"><b>${Dn(E.name)}<span class="arr">\u203A</span></b><span>${Gt(E.t)}</span><span>${Gt(E.a)}</span><span>${Je(E.rate)?qs(Vn(E.rate),Wu[$]):nx}</span></span>${ex(r?E.rate:rr(E.t,n.target),Wu[$])}</button>`).join("")+`<div class="mMeta"><span>${r?"\u8FDB\u5EA6\u6761\u8868\u793A\u8FBE\u6210\u7387":"\u672A\u62A5\u65F6\uFF0C\u8272\u6761\u8868\u793A\u76EE\u6807\u5360\u6BD4"}</span><button style="color:var(--a)" data-area="">${Tn?"\u8FD4\u56DE\u5168\u90E8\u5927\u533A":"\u70B9\u5927\u533A\u67E5\u770B\u56E2\u961F"} \u2197</button></div>`,qr),S=n.target-a,y=i0(rr(a,n.target)),k=rn===2027?"\u5E02\u573A\u4EFB\u52A1":"\u672A\u5206\u5230\u6237",C=lr("\u672C\u6708\u76EE\u6807\u6784\u6210","\u4E07\u5143",`<div class="spinSummary"><div class="wheel" style="background:conic-gradient(${Jn} 0% ${y}%,${qr} ${y}% 100%)"><div><small>\u5DF2\u5230\u5BA2\u6237</small>${Vn(rr(a,n.target))}</div></div><div class="wLegend"><span class="flex"><button data-dim="4" class="key" style="--key:${Jn}">\u5BA2\u6237\u76EE\u6807 \u203A</button><b>${Pt(a)}</b></span><span class="flex"><button data-dim="${rn===2027?"5":"0"}" class="key" style="--key:${qr}">${k} \u203A</button><b>${Pt(rn===2027?u:S)}</b></span><span class="flex"><span class="hint">\u672C\u6708\u6709\u76EE\u6807\u5BA2\u6237</span><b>${e.customers.filter(E=>E.monthly.t[t-1]>0).length} \u6237</b></span></div></div><div class="mMeta">${rn===2027?"\u5E02\u573A\u4EFB\u52A1\u5355\u5217\uFF0C\u4E0D\u8BA1\u5165\u4E2A\u4EBA\u4E0E\u5BA2\u6237\u76EE\u6807\u3002":"\u533A\u57DF\u3001\u4E2A\u4EBA\u542B\u5386\u53F2\u8C03\u8282\uFF0C\u5BA2\u6237\u6309\u5177\u540D\u91D1\u989D\u3002"}</div>`,Jn),F=cA.slice(0,rn===2027?6:5).map((E,$)=>`<button data-dim="${$}" class="${Ht===$?"sel":""}">${E}</button>`).join(""),A=`<section class="box lookup" style="--tone:${wl}"><div class="h"><b>${Ht===0?"\u4E2D\u5FC3\u9010\u6708\u8FBE\u6210":t+" \u6708 \xB7 "+cA[Ht]+(Ht===5?"\u5206\u89E3":"\u8FBE\u6210")}</b><div class="bNav">${F}</div></div><div class="mFilters"><input id="msearch" type="search" placeholder="\u641C\u540D\u79F0\u3001\u7F16\u53F7\u3001\u56FD\u5BB6\u6216\u4E1A\u52A1\u5458" autocomplete="off" maxlength="80" value="${Dn(xd)}" aria-label="\u67E5\u627E\u660E\u7EC6"><select id="msort" aria-label="\u6392\u5E8F">${[["smart",Ht===0?"\u6309\u6708\u4EFD":r?"\u6309\u51C0\u6210\u4EA4":"\u6309\u76EE\u6807"],["t","\u76EE\u6807\u6700\u9AD8"],["diff","\u7F3A\u53E3\u6700\u5927"],...Ht===5?[]:[["low","\u53EA\u770B\u6709\u7F3A\u53E3"],["unfiled","\u6709\u76EE\u6807\u5F85\u62A5"]],["rate","\u8FBE\u6210\u7387\u6700\u9AD8"],["a","\u6210\u4EA4\u6700\u9AD8"],["region","\u6309\u5927\u533A\u5206\u7EC4"]].map(([E,$])=>`<option value="${E}" ${Hu===E?"selected":""}>${$}</option>`).join("")}</select>${Tn?`<button class="mBadge" data-clear="zone">${Dn(Tn)} \xD7</button>`:""}${Xl?`<button class="mBadge" data-clear="filter">${Dn(Xl)} \xD7</button>`:""}<span class="sumTag" id="msum"></span></div><div id="mtable"></div><div class="lookupEnd"><span id="mnote" class="noteText"></span><div id="mpager" class="pagn"></div></div></section>`;return g+v+Xs(`<div class="mSide">${w+C}</div>`,A)}function zse(e){let t=Mp(),n=t-1;if(Ht===0)return e.months.map(jse);if(Ht===5)return e.pool.filter(o=>!Tn||o.region===Tn).map(o=>({...o,name:[o.name,o.kind].filter(Boolean).join(" \xB7 "),t:o.t[n],total:o.target,weight:rr(o.t[n],e.months[n].target),src:{...o,name:[o.name,o.kind].filter(Boolean).join(" \xB7 "),monthly:{t:o.t,a:Array(12).fill(null),p:Array(12).fill(null)}}}));let r=[null,e.regions,e.people,e.nations,e.customers][Ht].filter(o=>!Tn||o.region===Tn);if((Ht===3||Ht===2)&&Tn){let u=function(d){return a.has(d)||a.set(d,{name:d,region:Tn,pending:o&&rn===2027&&d==="\u5F85\u5206\u56FD\u5BB6",monthly:{t:Array(12).fill(null),a:Array(12).fill(null),p:Array(12).fill(null)}}),a.get(d)},s=function(d,f){for(let p of["t","a","p"])for(let h=0;h<12;h++){let g=d[p]?.[h];Je(g)&&(f.monthly[p][h]=(f.monthly[p][h]||0)+g)}},o=Ht===3,a=new Map;o||r.forEach(d=>u(d.name));for(let d of e.customers.filter(f=>f.region===Tn)){let f=o?d.billing||d.country||"\u5F85\u5206\u56FD\u5BB6":d.owner;!o&&rn===2026&&!a.has(f)&&!d.monthly.t.some(p=>p)&&!d.monthly.a.some(Je)||s(d.monthly,u(f))}if(o)for(let d of(e.pool||[]).filter(f=>f.region===Tn))s({t:d.t},u(d.country||"\u5F85\u5206\u56FD\u5BB6"));else for(let d of(e.adjust||[]).filter(f=>f.region===Tn))s(d,u(d.owner));r=Array.from(a.values()).map(d=>({...d,lastDec:d.monthly.p[11]}))}return r.filter(o=>!Ys||(Ys==="billing"?o.billing||o.country||"\u5F85\u5206\u56FD\u5BB6":o[Ys])===Xl).map(o=>rx(o,t))}function s0(){if(nr!==3||ni)return;let e=Bo[rn],t=Mp()-1,n=Je(e.months[t].actual),r=xd.trim().toLowerCase(),o=zse(e).filter(k=>!r||[k.name,k.owner,k.region,k.country,k.level,k.src?.key,k.src?.type,k.src?.format,k.src?.source,k.src?.kind].some(C=>(C||"").toLowerCase().includes(r))),a=Hu==="smart"?Ht===0?"month":n&&Ht!==5?"a":"t":Hu;if(a==="low"&&(o=o.filter(k=>Je(k.a)&&k.t>0&&k.diff<0),a="diff"),a==="unfiled"&&(o=o.filter(k=>!Je(k.a)&&k.t>0),a="t"),a==="region"){let k=e.regions.map(C=>C.name);o.sort((C,F)=>(k.indexOf(C.region)<0?99:k.indexOf(C.region))-(k.indexOf(F.region)<0?99:k.indexOf(F.region))||(F.t||0)-(C.t||0))}else a!=="month"&&o.sort((k,C)=>Je(k[a])&&Je(C[a])?(a==="diff"?1:-1)*(k[a]-C[a])||(C.t||0)-(k.t||0):Je(k[a])?-1:Je(C[a])?1:0);let u=Math.max(1,Math.ceil(o.length/9));ji=Math.min(Math.max(ji,0),u-1),hA=o;let s=o.slice(ji*9,ji*9+9),d=bl(o.map(k=>k.t)),f=bl(o.map(k=>k.a)),p=Ht===5,h=o.filter(k=>k.pending),g=o.filter(k=>!k.pending),v=h.length?rr(bl(g.map(k=>k.a)),bl(g.map(k=>k.t))):rr(f,d);Xt("msum").innerHTML=`${h.length?"\u542B\u5F85\u5206 "+Gt(bl(h.map(k=>k.t))):Ht===0?"\u5206\u6708\u5408\u8BA1":Tn||Xl||xd||Hu==="low"||Hu==="unfiled"?"\u7B5B\u9009\u5408\u8BA1":"\u5408\u8BA1"}\u3000\u76EE\u6807 <strong>${Gt(d)}</strong>${p?"":`\u51C0\u6210\u4EA4 <strong>${Gt(f)}</strong>${h.length?"\u5DF2\u5206\u8FBE\u6210":"\u8FBE\u6210"} <strong>${Vn(v)}</strong>`}`;let x=p?["\u5E02\u573A\u4EFB\u52A1","\u533A\u57DF","\u56FD\u5BB6","\u672C\u6708\u76EE\u6807","\u5360\u4E2D\u5FC3\u6708\u76EE\u6807","\u5E74\u5EA6\u76EE\u6807"]:[["\u6708\u4EFD","\u533A\u57DF","\u4E1A\u52A1\u5458","\u56FD\u5BB6","\u5BA2\u6237"][Ht],["","","\u5927\u533A","","\u4E1A\u52A1\u5458"][Ht],"\u76EE\u6807","\u51C0\u6210\u4EA4","\u8FBE\u6210\u7387","\u5B9E\u9645\uFF0D\u76EE\u6807","\u540C\u6BD4","\u73AF\u6BD4"],w=Ht===4||Ht===2,S=rn===2027&&!p;S&&x.splice(3,0,"\u4E0A\u5E74\u540C\u6708"),!p&&!w&&x.splice(1,1);let y=s.map((k,C)=>{let F=ji*9+C,A=k.src,E=[k.name,k.region,k.country,k.owner,k.level,A?.type,A?.format,A?.source,A?.key].filter(Boolean).join(" \xB7 "),$=`<button class="drill" data-row="${F}" title="${Dn(E)}">${Fp(F+1,k.name)} <span style="color:${Jn};font-size:13px">\u203A</span></button>`;if(p)return[$,Dn(k.region),Dn(k.country),Gt(k.t),Vn(k.weight),Gt(k.total)];let M=Ht===4?k.owner:k.region;return[$,...w?[`<span class="hint" title="${Dn(M)}">${Dn(M||"\u2014")}</span>`]:[],Gt(k.t),...S?[Gt(k.p)]:[],`<span class="mCell">${Gt(k.a)}</span>`,u0(k.rate),mA(k.diff),ko(k.yoy),ko(k.mom)]});if(Xt("mtable").innerHTML=y.length?wi(x,y,p?["26%","12%","20%","13%","16%","13%"]:S?w?["18%","11%","9%","10%","9%","13%","12%","9%","9%"]:["17%","10%","11%","11%","15%","13%","11%","12%"]:w?["20%","12%","9%","10%","16%","13%","10%","10%"]:["22%","12%","12%","17%","15%","11%","11%"]):'<div class="blank" style="height:320px">\u6CA1\u6709\u5339\u914D\u9879\uFF0C\u53EF\u66F4\u6362\u5173\u952E\u8BCD\u6216\u53D6\u6D88\u7B5B\u9009\u3002</div>',Xt("mnote").textContent=[rn===2027?"\u70B9\u6708\u4EFD\u770B\u5F53\u6708\u56E2\u961F\u30021\u20138 \u6708\u4E0A\u5E74\u4E2D\u56FD\u533A\u672A\u5206\u6708\uFF0C\u4E2D\u5FC3\u540C\u6BD4\u7559\u7A7A\u3002":"\u70B9\u6708\u4EFD\u770B\u5F53\u6708\u56E2\u961F\u3002\u4E2D\u56FD\u533A 1\u20138 \u6708\u5408\u5E76\u989D\u4E0D\u5206\u644A\uFF0C\u767E\u5206\u6BD4\u4EC5\u6309\u5DF2\u62C6\u91D1\u989D\u3002","\u70B9\u5927\u533A\u770B\u4E1A\u52A1\u5458\u3002\u540C\u6BD4\u6309\u53EF\u5F52\u5C5E\u5BA2\u6237\u7684\u4E0A\u5E74\u540C\u6708\u91D1\u989D\u8BA1\u7B97\u3002",rn===2027?"\u70B9\u4E1A\u52A1\u5458\u770B\u5176\u5BA2\u6237\u3002\u5F85\u4EA4\u63A5\u5355\u5217\uFF0C\u672A\u5206\u914D\u7684\u5E02\u573A\u4EFB\u52A1\u4E0D\u8BA1\u4E2A\u4EBA\u76EE\u6807\u3002":"\u70B9\u4E1A\u52A1\u5458\u770B\u5176\u5BA2\u6237\u3002\u4E2A\u4EBA\u542B\u5386\u53F2\u8C03\u8282\uFF0C\u5BA2\u6237\u660E\u7EC6\u53EA\u542B\u5177\u540D\u5B9E\u7EE9\u3002",rn===2026?"\u70B9\u56FD\u5BB6\u770B\u5BA2\u6237\u3002\u56FD\u5BB6\u6309\u5177\u540D\u5B9E\u7EE9\u6C47\u603B\uFF0C\u672A\u5206\u914D\u7684\u5386\u53F2\u8C03\u8282\u5355\u5217\u3002":"\u70B9\u56FD\u5BB6\u770B\u5BA2\u6237\u3002\u8DE8\u56FD\u5E02\u573A\u4EFB\u52A1\u5217\u5165\u5F85\u5206\u56FD\u5BB6\uFF0C\u4E0D\u62C6\u7ED9\u5355\u4E2A\u56FD\u5BB6\u3002","\u70B9\u5BA2\u6237\u67E5\u770B 12 \u4E2A\u6708\u660E\u7EC6\u3002\u65E0\u76EE\u6807\u6216\u7F3A\u5C11\u6BD4\u8F83\u57FA\u6570\u65F6\uFF0C\u6BD4\u7387\u7559\u7A7A\u3002","\u70B9\u5E02\u573A\u770B\u5168\u5E74\u5206\u89E3\u3002\u4EFB\u52A1\u5C1A\u672A\u5206\u914D\u5230\u5BA2\u6237\uFF0C\u4E0D\u8BA1\u7B97\u4E2A\u4EBA\u8FBE\u6210\u7387\u3002"][Ht],Ht===3&&rn===2027&&(Xt("mnote").textContent="\u5F85\u5206\u56FD\u5BB6\u542B\u5BA2\u6237\u53CA\u5E02\u573A\u5F85\u5206\u76EE\u6807\uFF0C\u5355\u5217\u4E14\u4E0D\u8BA1\u8FBE\u6210\u7387\u3002\u540C\u6BD4\u6309\u73B0\u5F52\u5C5E\u3002"),Ht===2&&Tn&&(Xt("mnote").textContent=rn===2027?"\u6309\u5BA2\u6237\u6240\u5728\u5927\u533A\u6C47\u603B\uFF0C\u8DE8\u533A\u4E1A\u52A1\u5458\u53EA\u8BA1\u672C\u533A\u3002\u53E6\u6709\u5E02\u573A\u4EFB\u52A1\u3002":"\u672C\u533A\u4E2A\u4EBA\u542B\u5386\u53F2\u8C03\u8282\uFF0C\u70B9\u4E1A\u52A1\u5458\u67E5\u770B\u5177\u540D\u5BA2\u6237\u3002"),Ht===2&&rn===2027&&!Tn&&(Xt("mnote").textContent="\u4E2A\u4EBA\u542B\u8DE8\u533A\u5BA2\u6237\uFF0C\u4E0D\u542B\u5E02\u573A\u4EFB\u52A1\u3002\u540C\u6BD4\u6309\u5F53\u524D\u5BA2\u6237\u5F52\u5C5E\u3002"),Ht===4&&(Xt("mnote").textContent=rn===2027?"\u540C\u6BD4\u6309\u5BA2\u6237\u7F16\u53F7\u5339\u914D\u4E0A\u5E74\u3002\u672A\u62A5\u3001\u7F3A\u57FA\u6570\u6216\u65E0\u76EE\u6807\u65F6\uFF0C\u76F8\u5E94\u6BD4\u7387\u7559\u7A7A\u3002":"\u539F\u8D26\u7A7A\u767D\u4FDD\u7559\u4E3A \u2014\uFF0C\u660E\u786E\u586B\u96F6\u4FDD\u7559\u4E3A 0\u3002\u70B9\u51FB\u5BA2\u6237\u67E5\u770B\u9010\u6708\u660E\u7EC6\u3002"),Ht===4&&Xl&&rn===2027&&!xd&&Hu==="smart"&&Ys==="billing"){let k=bl(e.pool.filter(C=>(!Tn||C.region===Tn)&&C.country===Xl).map(C=>C.t[t]));k&&(Xt("mnote").textContent="\u672C\u8868\u4EC5\u542B\u5177\u540D\u5BA2\u6237\uFF0C\u53E6\u6709\u5E02\u573A\u4EFB\u52A1 "+Gt(k)+" \u4E07\u5143\u3002")}Xt("mpager").innerHTML=`<span>${o.length} \u9879</span><button aria-label="\u4E0A\u9875" data-step="-1" ${ji?"":"disabled"}>\u2039</button><span>${ji+1} / ${u}</span><button aria-label="\u4E0B\u9875" data-step="1" ${ji+1<u?"":"disabled"}>\u203A</button>`}function gA(e,t=Ht===5){let n=Bo[rn],r=e.src,a=n.links[t?"\u5E02\u573A\u4EFB\u52A1":r.owner?.includes("\uFF08")?Object.keys(n.links).find(f=>f.startsWith("\u5386\u53F2\u5F52\u5C5E")&&f.includes(r.owner.split("\uFF08")[0])):r.owner]||n.links.\u7ECF\u8425\u603B\u8868,u=n.months.map((f,p)=>rx(r,p+1)),s=wi(t?["\u6708\u4EFD","\u76EE\u6807","\u5360\u5F53\u6708\u4E2D\u5FC3\u76EE\u6807","\u5360\u672C\u5E02\u573A\u5168\u5E74\u76EE\u6807"]:["\u6708\u4EFD","\u76EE\u6807","\u51C0\u6210\u4EA4","\u8FBE\u6210\u7387","\u5B9E\u9645\uFF0D\u76EE\u6807","\u4E0A\u5E74\u540C\u6708","\u540C\u6BD4","\u73AF\u6BD4"],u.map((f,p)=>t?[p+1+" \u6708",Gt(f.t),Vn(rr(f.t,n.months[p].target)),Vn(rr(f.t,r.target))]:[p+1+" \u6708",Gt(f.t),Gt(f.a),u0(f.rate),mA(f.diff),Gt(f.p),ko(f.yoy),ko(f.mom)]),t?[]:["9%","11%","12%","17%","15%","12%","12%","12%"]),d=document.createElement("div");d.className="detailBackdrop",d.id="monthDetails",d.innerHTML=`<div class="detailCard" role="dialog" aria-modal="true"><div class="flex"><h2 title="${Dn(r.name)}">${Dn(r.name)}</h2><a class="ledgerLink" href="#" data-table="${Dn(a)}">${t?"\u98DE\u4E66\u5E02\u573A\u4EFB\u52A1":rn===2027?"\u6253\u5F00\u5BF9\u5E94\u624B\u5DE5\u8D26":"\u67E5\u770B\u5386\u53F2\u8D26\u672C"} \u2197</a><button class="close" data-close="true" aria-label="\u5173\u95ED">\xD7</button></div><div class="subline">${[rn+" \u5E74",r.region,r.country,r.owner,r.kind,r.level?"\u7B49\u7EA7 "+r.level:"",r.year?"\u9996\u5355 "+r.year+" \u5E74":""].filter(Boolean).map(Dn).join("\u3000\xB7\u3000")}\u3000\u3000 \u5E74\u5EA6\u76EE\u6807\u3000${Pt(r.target)} \u4E07\u5143${t?"":"\u3000\u3000 \u7D2F\u8BA1\u51C0\u6210\u4EA4\u3000"+Pt(r.actual)+" \u4E07\u5143"}</div>${!t&&(r.key||r.type||r.source||r.format)?'<div class="profileFacts">'+[["\u5BA2\u6237\u7F16\u53F7",r.key],["\u7C7B\u578B",r.type],["\u4E1A\u6001",r.format],["\u6765\u6E90",r.source]].map(([f,p])=>'<span title="'+Dn(p||"\u5F85\u8865")+'">'+f+"\u3000<b>"+Dn(p||"\u5F85\u8865")+"</b></span>").join("")+"</div>":""}${s}<div class="mMeta">${t?"\u6309\u5E02\u573A\u4EFB\u52A1\u539F\u59CB\u5206\u6708\u91D1\u989D\u5C55\u793A\u3002":"\u91D1\u989D\u4E3A\u4E07\u5143\u3002\u672A\u586B\u62A5\u7684\u6708\u4EFD\u7559\u7A7A\uFF0C\u8D1F\u6570\u4E3A\u51C0\u51B2\u9500\u3002"}\u3000\u6309 Esc \u8FD4\u56DE</div></div>`,Xt("stage").appendChild(d),d.querySelectorAll("tbody tr")[Mp()-1].classList.add("current"),d.querySelector(".close").focus()}function xl(){ha=!1,ei=0,Pp()}function Li(e=!0){xd="",Hu="smart",ji=0,e&&(Ys=Xl="")}function Hse(e){let t=e.target.closest(".hit");if(nr===0&&t){wd=+t.dataset.period,Ht=2,Tn="",Li(),xl(),Ap(3);return}if(e.target.id==="monthDetails"||e.target.closest("[data-close]")){Xt("monthDetails")?.remove();return}let n=e.target.closest("button");if(!n)return;let r=n.dataset;if(r.year&&rn!==+r.year&&(Tn="",Ht=2,wd=0,Li()),r.page==="3"&&(xl(),nr!==3&&(Ht=2,Tn="",Li())),!!["month","area","dim","step","clear","row"].some(o=>r[o]!==void 0)){if(e.stopImmediatePropagation(),xl(),r.month&&(wd=+r.month,ji=0,Ht===0&&(Ht=2,Li())),r.area!==void 0&&(Tn=r.area===Tn?"":r.area,Ht=2,Li()),r.dim!==void 0&&(Ht=+r.dim,Ht<=1&&(Tn=""),Li()),r.step){ji+=+r.step,s0();return}if(r.clear&&(r.clear==="zone"&&(Tn=""),Li()),r.row!==void 0){let o=hA[+r.row];if(!o)return;if(Ht===4||Ht===5){gA(o);return}Li(),Ht===0?(wd=o.month,Ht=2,Tn=""):Ht===1?(Tn=o.name,Ht=2):(Ys=Ht===2?"owner":"billing",Xl=o.name,Ht=4)}El()}}document.addEventListener("click",Hse,!0);document.addEventListener("input",e=>{e.target.id==="msearch"&&(xl(),xd=e.target.value,ji=0,s0())});document.addEventListener("change",e=>{e.target.id==="msort"&&(xl(),Hu=e.target.value,ji=0,s0())});document.addEventListener("focusin",e=>{["msearch","msort"].includes(e.target.id)&&xl()});document.addEventListener("keydown",e=>{if(Xt("monthDetails")){e.key==="Escape"&&Xt("monthDetails").remove(),e.stopImmediatePropagation();return}["INPUT","SELECT"].includes(e.target.tagName)&&e.stopImmediatePropagation()},!0);var vA=[["\u5168\u5E74\u603B\u89C8","\u533A\u57DF\u5DEE\u989D","\u56E2\u961F\u8D21\u732E"],["\u5BA2\u6237\u603B\u89C8","\u5B58\u91CF\u4E0E\u589E\u91CF","\u5BA2\u6237\u524D\u5341","\u56FD\u5BB6\u524D\u5341"],["\u51FA\u8D27\u5BF9\u8D26","\u91CF\u4EF7\u4E0E\u540C\u6BD4"],["\u5F53\u6708\u660E\u7EC6","\u9010\u6708\u5BF9\u7167"]],ni=0,Ip=0,yl=0,Us=(e,t)=>bl(e.map(t)),Jw=(e,t)=>Je(e)&&Je(t)?e-t:null,ti=(e,t,n=Jn)=>'<div class="amountCell"><i style="--len:'+i0(rr(Math.abs(e),t))+"%;--col:"+n+'"></i>'+Gt(e)+"</div>",Ed=e=>Math.max(1,...e.filter(Je).map(t=>Math.abs(t))),r0=e=>kd(e,!1),Ws=(e,t)=>Je(e)&&t>0?e/t:null;function Vse(e){let t=["\u5E74\u5EA6\u4E0B\u8FBE "+Pt(e.center.target)+" \u4E07\u3000\xB7\u3000\u6708\u5EA6\u62C6\u89E3 "+Pt(e.center.planned)+" \u4E07","\u6309\u5BA2\u6237\u7F16\u53F7\u7EDF\u8BA1\u3000\xB7\u3000"+e.customers.length+" \u6761\u5177\u540D\u8BB0\u5F55",e.finance.month?"\u8D22\u52A1\u622A\u81F3 "+e.finance.month+" \u6708\u3000\xB7\u3000\u4E1A\u52A1\u4E0E\u90E8\u95E8\u5BF9\u8D26\u81F3 "+(e.finance.recon||"\u2014")+" \u6708":"\u8D22\u52A1\u72EC\u7ACB\u51FA\u8868\u3000\xB7\u3000\u4E0A\u5E74\u540C\u671F\u4F9B\u53C2\u8003",(rn===2026?"\u4E2D\u56FD\u533A 1\u20138 \u6708\u672A\u5206\u6708":"\u540C\u6BD4\u6309\u5F53\u524D\u5BA2\u6237\u5F52\u5C5E")+"\u3000\xB7\u3000\u91D1\u989D\u5355\u4F4D \u4E07\u5143"][nr];return'<div class="reportTabs">'+vA[nr].map((n,r)=>'<button data-subview="'+r+'" aria-pressed="'+(r===ni)+'">'+n+"</button>").join("")+'</div><div class="reportStamp">'+t+"</div>"}var Cd=(e,t)=>e+'<div class="reportArea">'+t+"</div>",yA=(e,t)=>'<div class="twin">'+e+t+"</div>";function Wse(e,t){let n=e.center,r=n.month>0,o=rn===2026,a=t?e.people:e.regions,u=E=>o?E.named:E.actual,s=E=>o||n.month===12?E.prior:Us(E.monthly.p.slice(0,n.month),$=>$),d=E=>r?Jw(u(E),s(E)):null,f=E=>r?Us(E.monthly.t.slice(0,n.month),$=>$):null,p=E=>Jw(E.actual,E.target),h=Us(e.pool,E=>E.target),g=Cl([[t?"\u4E2A\u4EBA\u5E74\u5EA6\u76EE\u6807\u5408\u8BA1":"\u5927\u533A\u5E74\u5EA6\u76EE\u6807",Sr(a,"target"),"\u4E07\u5143",t&&!o?"\u5E02\u573A\u4EFB\u52A1\u53E6\u5217\u3000"+Pt(h):"\u4E2D\u5FC3\u5E74\u5EA6\u4E0B\u8FBE\u3000"+Pt(n.target)],["\u7D2F\u8BA1\u51C0\u6210\u4EA4",n.actual,"\u4E07\u5143",r?"\u5E74\u5EA6\u8FBE\u6210\u3000"+Vn(n.rate):"\u7B49\u5F85\u4E1A\u52A1\u586B\u62A5"],[t?"\u6709\u76EE\u6807\u7684\u8D26\u672C":"\u6709\u76EE\u6807\u5927\u533A",a.filter(E=>E.target>0).length,"\u4E2A",t?"\u542B\u5F85\u5206\u4E0E\u4EA4\u63A5\u8D26\u3000"+a.length+" \u9879":"\u4EE5\u5BA2\u6237\u6240\u5728\u5927\u533A\u4E3A\u51C6"],["\u5DF2\u8FBE\u5E74\u5EA6\u76EE\u6807",r?a.filter(E=>E.rate>=100&&E.target>0).length:null,"\u4E2A",r?"\u672A\u8BBE\u76EE\u6807\u4E0D\u8BA1\u7B97\u8FBE\u6210\u7387":"\u672A\u62A5\u65F6\u4E0D\u5224\u65AD\u5B8C\u6210\u60C5\u51B5"]]),v=Ed(a.map(E=>E.target)),x=Ed(a.map(E=>E.actual)),w=o?"\u5177\u540D\u540C\u6BD4":"\u540C\u5BA2\u540C\u6BD4",S=[t?"\u4E1A\u52A1\u5458":"\u5927\u533A",...t?["\u5206\u7EC4"]:[],"\u5E74\u76EE\u6807","\u7D2F\u8BA1\u51C0\u6210\u4EA4","\u5E74\u8FBE\u6210","\u5B9E\u9645\uFF0D\u5E74\u76EE\u6807",...o?["\u672C\u5E74\u5177\u540D","\u4E0A\u5E74\u5177\u540D"]:["\u5DF2\u62C6\u81F3\u5F53\u6708","\u8FDB\u5EA6\u5DEE","\u4E0A\u5E74\u540C\u5BA2\u5168\u5E74"],"\u540C\u6BD4\u589E\u51CF",w,"\u6210\u4EA4\u6237","\u589E\u91CF\u6237"],k=(t?[...a].sort((E,$)=>{let M=N=>{let P=e.regions.findIndex(T=>T.name===N.region);return P<0?9:P};return M(E)-M($)||($.target||0)-(E.target||0)}):a).map(E=>[Dn(E.name),...t?[Dn(E.region)]:[],ti(E.target,v,qr),ti(E.actual,x),u0(E.rate),r0(p(E)),...o?[Gt(E.named),Gt(E.prior)]:[Gt(f(E)),r0(Jw(E.actual,f(E))),Gt(E.prior)],r0(d(E)),ko(r?Yl(u(E),s(E)):null),bi(E.count),bi(E.newCount)]),C=o?"\u5E74\u5EA6\u5B9E\u7EE9\u542B\u5386\u53F2\u8C03\u8282\uFF0C\u540C\u6BD4\u589E\u51CF\u548C\u540C\u6BD4\u7387\u6309\u5177\u540D\u5BA2\u6237\u8BA1\u7B97\u3002\u65E0\u4E0A\u5E74\u6B63\u57FA\u6570\u65F6\u4E0D\u7B97\u589E\u957F\u7387\u3002":"\u540C\u5BA2\u540C\u6BD4\u6309\u5F53\u524D\u5F52\u5C5E\u548C\u4E0A\u5E74\u5DF2\u62C6\u540C\u6708\u7D2F\u8BA1\u8BA1\u7B97\u3002\u8FDB\u5EA6\u5DEE\u4E3A\u51C0\u6210\u4EA4\u51CF\u7D2F\u8BA1\u5DF2\u62C6\u76EE\u6807\u3002",F=lr(t?"\u56E2\u961F\u5E74\u5EA6\u8FDB\u5EA6\u4E0E\u5BA2\u6237\u8D21\u732E":"\u5927\u533A\u5E74\u5EA6\u8FDB\u5EA6\u4E0E\u5BA2\u6237\u8D21\u732E","\u91D1\u989D\u5355\u4F4D\u3000\u4E07\u5143",wi(S,k,t?["12%","7%","9%","9%","9%","10%",...o?["8%","8%"]:["7%","7%","9%"],"8%","8%","5%","5%"]:[]),Jn,C);if(t)return Cd(g,F);let A=e.regions.map(E=>{let $=e.customers.filter(W=>W.region===E.name),M=e.pool.filter(W=>W.region===E.name),N=Sr($,"target"),P=Us(E.monthly.t,W=>W),T=Us(E.monthly.a,W=>W),L=Sr($,"actual");return[Dn(E.name),Gt(N),Gt(o?ri(E.target,N):Sr(M,"target")),Gt(P),Gt(ri(E.target,P)),Gt(T),Gt(ri(E.actual,T)),Gt(r?L:null),Gt(r?ri(E.actual,L):null)]});return Cd(g,'<div class="stack">'+F+lr("\u4ECE\u603B\u76EE\u6807\u5230\u5BA2\u6237\u8D26\u672C","\u5E74\u5EA6\u62C6\u89E3\u4E0E\u5B9E\u7EE9\u6838\u5BF9\u3000\xB7\u3000\u4E07\u5143",wi(["\u5927\u533A","\u5BA2\u6237\u5E74\u76EE\u6807",o?"\u76EE\u6807\u8C03\u8282":"\u5E02\u573A\u5E74\u4EFB\u52A1","\u6708\u76EE\u6807\u5408\u8BA1","\u76EE\u6807\u672A\u62C6","\u6708\u5B9E\u7EE9\u5408\u8BA1","\u5B9E\u7EE9\u672A\u62C6","\u5177\u540D\u51C0\u989D","\u5B9E\u7EE9\u8C03\u8282"],A),wl,"\u672A\u62C6\u91D1\u989D\u89E3\u91CA\u5E74\u5EA6\u4E0E\u5206\u6708\u5DEE\u5F02\uFF0C\u8C03\u8282\u91D1\u989D\u89E3\u91CA\u4E2D\u5FC3\u4E0E\u5177\u540D\u5BA2\u6237\u5DEE\u5F02\u3002\u4E24\u9879\u4E0D\u76F8\u52A0\u3002")+"</div>")}function Use(e){let t=e.months,n=t.filter(p=>Je(p.actual)),r=Sr(t,"target"),o=Us(n,p=>p.actual),a=Us(n,p=>p.target),u=Ed(t.map(p=>p.actual)),s=Ed(t.map(p=>p.target)),d=Cl([["\u5168\u5E74\u5DF2\u62C6\u76EE\u6807",r,"\u4E07\u5143","\u4E0B\u8FBE\u5F85\u62C6\u3000"+Pt(ri(e.center.target,r))],["\u5DF2\u62A5\u6708\u51C0\u6210\u4EA4",o,"\u4E07\u5143","\u5DF2\u62A5\u6708\u4EFD\u3000"+n.length+" / 12"],["\u5DF2\u62A5\u6708\u8FBE\u6210\u7387",rr(o,a),"%","\u5DF2\u62A5\u6708\u76EE\u6807\u3000"+Pt(a)],["\u5DF2\u8FBE\u6807\u6708\u6570",n.length?n.filter(p=>p.target>0&&p.actual>=p.target).length:null,"\u4E2A\u6708","\u672A\u62A5\u6708\u4E0D\u53C2\u4E0E\u8FBE\u6807\u5224\u65AD"]]),f=t.map(p=>['<button class="monthLink" data-gomonth="'+p.month+'">'+p.month+" \u6708\u3000\u203A</button>",ti(p.target,s,qr),ti(p.actual,u),u0(p.rate),r0(ri(p.actual,p.target)),Gt(p.prior),ko(p.yoy),Gt(p.prev),ko(p.mom),Je(p.actual)?rn===2026&&p.month<9?"\u4E0D\u542B\u4E2D\u56FD":"\u5DF2\u586B\u62A5":"\u672A\u586B\u62A5"]);return Cd(d,lr("\u5168\u5E74\u9010\u6708\u5BF9\u7167","\u70B9\u51FB\u6708\u4EFD\u67E5\u770B\u5F53\u6708\u56E2\u961F\u3000\xB7\u3000\u4E07\u5143",wi(["\u6708\u4EFD","\u6708\u76EE\u6807","\u6708\u51C0\u6210\u4EA4","\u8FBE\u6210\u7387","\u5B9E\u9645\uFF0D\u76EE\u6807","\u4E0A\u5E74\u540C\u6708","\u540C\u6BD4","\u524D\u6708\u51C0\u989D","\u73AF\u6BD4","\u8303\u56F4"],f,["9%","12%","12%","12%","11%","9%","10%","9%","9%","7%"]),Jn,rn===2026?"2025 \u5E74\u65E0\u5B8C\u6574\u5206\u6708\u5B9E\u7EE9\u30029 \u6708\u8D77\u7EB3\u5165\u4E2D\u56FD\u533A\uFF0C9 \u6708\u73AF\u6BD4\u7559\u7A7A\u30021\u20138 \u6708\u5408\u5E76\u989D\u53EA\u8FDB\u5165\u5168\u5E74\u6307\u6807\u3002":"\u4E0A\u5E74\u4E2D\u56FD\u533A 1\u20138 \u6708\u4EC5\u6709\u5408\u5E76\u6570\uFF0C\u4E2D\u5FC3 1\u20138 \u6708\u4E0D\u8BA1\u7B97\u540C\u6BD4\u3002\u672A\u62A5\u4E0E\u771F\u5B9E\u586B\u96F6\u5206\u5F00\u663E\u793A\u3002"))}function qse(e){let t=e.center,n=t.month>0,r=e.customers,o=rn===2026,a=Cl([["\u5B58\u91CF\u6210\u4EA4",n?r.filter(f=>f.kind==="\u5B58\u91CF"&&f.actual>0).length:null,"\u6237","\u6309\u8D26\u672C\u5BA2\u6237\u5C5E\u6027\u5206\u7EC4"],["\u589E\u91CF\u6210\u4EA4",t.newCount,"\u6237","\u51C0\u6210\u4EA4\u5927\u4E8E\u96F6"],["\u589E\u91CF\u91D1\u989D\u5360\u6BD4",rr(t.new,t.actual),"%",n?"\u589E\u91CF\u51C0\u989D\u3000"+Pt(t.new)+" \u4E07\u5143":"\u7B49\u5F85\u586B\u62A5"],["\u6237\u5747\u51C0\u6210\u4EA4",Ws(t.actual,t.count),"\u4E07\u5143","\u4E2D\u5FC3\u51C0\u6210\u4EA4 \xF7 \u6B63\u51C0\u989D\u6237\u6570"]]),u=e.regions.map(f=>[f.name,r.filter(p=>p.region===f.name)]),s=["S","A","B","\u5176\u4ED6\u7B49\u7EA7","\u672A\u6807\u7EA7"].map((f,p)=>[f,r.filter(h=>p<3?h.level===f:p===3?h.level&&!["S","A","B"].includes(h.level):!h.level)]);function d(f){let p=Ed(f.map(([,g])=>Sr(g,"actual"))),h=Ed(f.map(([,g])=>Sr(g,"target")));return wi(["\u5206\u7EC4","\u5BA2\u6237\u6570","\u5BA2\u6237\u5E74\u76EE\u6807","\u4E0A\u5E74\u5168\u5E74","\u5B58\u91CF\u51C0\u989D","\u589E\u91CF\u51C0\u989D","\u5177\u540D\u5408\u8BA1","\u6210\u4EA4\u6237","\u589E\u91CF\u6237","\u589E\u91CF\u5360\u6BD4"],f.map(([g,v])=>{let x=n?Sr(v.filter(y=>y.kind==="\u5B58\u91CF"),"actual"):null,w=n?Sr(v.filter(y=>y.kind==="\u589E\u91CF"),"actual"):null,S=n?Sr(v,"actual"):null;return[Dn(g),v.length,ti(Sr(v,"target"),h,qr),Gt(bl(v.map(y=>y.prior))),Gt(x),Gt(w),ti(S,p),bi(n?v.filter(y=>y.actual>0).length:null),bi(n?v.filter(y=>y.kind==="\u589E\u91CF"&&y.actual>0).length:null),Vn(rr(w,S))]}))}return Cd(a,'<div class="stack">'+lr("\u5404\u5927\u533A\u5B58\u91CF\u4E0E\u589E\u91CF","\u5177\u540D\u5BA2\u6237\u3000\xB7\u3000\u4E07\u5143",d(u),Jn,o?"\u6B64\u5904\u53EA\u5217\u5F52\u5C5E\u5BA2\u6237\u7684\u91D1\u989D\u3002\u4E2D\u5FC3\u53E6\u542B\u5386\u53F2\u8C03\u8282\uFF0C\u672A\u5206\u914D\u5230\u5BA2\u6237\u3002":"\u5BA2\u6237\u5E74\u76EE\u6807\u4E0D\u542B\u5E02\u573A\u4EFB\u52A1\u3002\u4E0A\u5E74\u5168\u5E74\u6309\u672C\u5E74\u5BA2\u6237\u5F52\u5C5E\u6C47\u603B\u3002")+lr("\u5BA2\u6237\u7B49\u7EA7\u4E0E\u8D21\u732E","\u6309\u5BA2\u6237\u7F16\u53F7\u7EDF\u8BA1\u3000\xB7\u3000\u4E07\u5143",d(s),wl,"\u5B58\u91CF\u548C\u589E\u91CF\u53D6\u81EA\u8D26\u672C\u6807\u7B7E\uFF0C\u9996\u5355\u5E74\u4EFD\u5355\u72EC\u7528\u4E8E\u7559\u5B58\u3002\u672A\u6807\u7EA7\u5BA2\u6237\u5355\u5217\u3002")+"</div>")}function Gse(e,t){let n=e.center,r=n.month>0,o=e.customers,a=e.nations.filter(F=>F.name!=="\u5F85\u5206\u56FD\u5BB6"),u=o.filter(F=>F.prior>0),s=u.filter(F=>Je(F.actual)&&F.actual<=0),d=u.filter(F=>F.actual>0).map(F=>{let A=n.month===12?F.prior:bl(F.monthly.p.slice(0,n.month));return{...F,basis:A,fall:ri(A,F.actual)}}).filter(F=>F.fall>0),f=Sr(a,"target"),p=rn===2027?ri(n.planned,f):Sr(e.nations.filter(F=>F.name==="\u5F85\u5206\u56FD\u5BB6"),"target"),h=a.filter(F=>F.target>0&&Je(F.actual)&&F.target>F.actual).map(F=>({...F,short:F.target-F.actual})),g=a.filter(F=>F.new>0),v=Cl(t?[["\u5DF2\u5206\u56FD\u5BB6\u5E74\u76EE\u6807",f,"\u4E07\u5143","\u6309\u56FD\u5BB6\u8FDB\u5EA6\u6C47\u603B"],["\u5F85\u5206\u56FD\u5BB6\u76EE\u6807",p,"\u4E07\u5143",rn===2027?"\u542B\u5230\u6237\u4E0E\u8DE8\u56FD\u4EFB\u52A1\uFF0C\u5355\u5217":"\u5177\u540D\u5F85\u5206\u5BA2\u6237"],["\u5E74\u5EA6\u76EE\u6807\u672A\u8FBE",r?h.length:null,"\u4E2A\u56FD\u5BB6","\u4EC5\u7EDF\u8BA1\u6709\u76EE\u6807\u7684\u660E\u786E\u56FD\u5BB6"],["\u589E\u91CF\u8D21\u732E\u4E3A\u6B63",r?g.length:null,"\u4E2A\u56FD\u5BB6","\u6309\u589E\u91CF\u5BA2\u6237\u51C0\u989D\u5224\u65AD"]]:[["\u4E0A\u5E74\u6210\u4EA4",u.length,"\u6237","\u6309\u4E0A\u5E74\u5168\u5E74\u51C0\u989D\u5927\u4E8E\u96F6"],["\u5C1A\u672A\u590D\u8D2D",r?s.length:null,"\u6237",r?"\u4E0A\u5E74\u51C0\u989D\u3000"+Pt(Sr(s,"prior"))+" \u4E07\u5143":"\u5F85\u672C\u5E74\u586B\u62A5"],["\u590D\u8D2D\u56DE\u843D",r?d.length:null,"\u6237","\u4E24\u671F\u51C0\u6210\u4EA4\u5747\u5927\u4E8E\u96F6"],["\u56DE\u843D\u91D1\u989D",r?Sr(d,"fall"):null,"\u4E07\u5143",n.month===12?"\u6309\u4E24\u5E74\u5168\u5E74\u5BF9\u6BD4":"\u4E0A\u5E74\u540C\u671F\u4EC5\u542B\u53EF\u62C6\u91D1\u989D"]]),x=(F,A,E,$,M=!1)=>{let N=zu(F.filter(T=>T[A]>0),A).slice(0,10);if(!N.length)return'<div class="blank">'+(r?"\u672C\u671F\u6CA1\u6709\u7B26\u5408\u6761\u4EF6\u7684\u8BB0\u5F55":"\u672C\u5E74\u5C1A\u672A\u586B\u62A5\uFF0C\u6682\u4E0D\u6392\u540D")+"</div>";let P=N[0][A];return wi(E,N.map((T,L)=>['<button class="topLink" data-profile="'+Dn(t?T.name:T.key)+'" data-scope="'+(t?"country":"customer")+'" title="'+Dn([T.name,T.key,T.country,T.owner].filter(Boolean).join(" \xB7 "))+'">'+Fp(L+1,T.name)+" \u203A</button>",...$(T,P)]),M?["34%","20%","15%","15%","16%"]:t?["28%","18%","19%","18%","17%"]:["37%","20%","20%","23%"])},w=r?Ip===1?"target":"actual":"target",y=x(t?a:o,w,t?["\u56FD\u5BB6","\u5E74\u76EE\u6807","\u51C0\u6210\u4EA4","\u8FBE\u6210\u7387","\u6210\u4EA4\u6237"]:["\u5BA2\u6237","\u4E1A\u52A1\u5458","\u5E74\u76EE\u6807","\u51C0\u6210\u4EA4"],(F,A)=>t?[w==="target"?ti(F.target,A,qr):Gt(F.target),w==="actual"?ti(F.actual,A):Gt(F.actual),Vn(F.rate),bi(F.count)]:[Dn(F.owner),w==="target"?ti(F.target,A,qr):Gt(F.target),w==="actual"?ti(F.actual,A):Gt(F.actual)]),k=lr((t?"\u56FD\u5BB6":"\u5BA2\u6237")+(w==="actual"?"\u6210\u4EA4":"\u76EE\u6807")+"\u524D\u5341",r?Gs(["\u51C0\u6210\u4EA4","\u5E74\u76EE\u6807"],"rankby",Ip):"\u6309\u5E74\u5EA6\u76EE\u6807",y,Jn,t?"\u70B9\u51FB\u56FD\u5BB6\u67E5\u770B\u5BA2\u6237\uFF0C\u5E02\u573A\u4EFB\u52A1\u53E6\u5217\u3002":"\u70B9\u51FB\u5BA2\u6237\u67E5\u770B\u9010\u6708\u8D26\u672C\u3002\u6309\u5BA2\u6237\u7F16\u53F7\u5206\u5217\u540C\u540D\u5BA2\u6237\u3002"),C;if(r)if(t){let F=yl?g:h,A=yl?"new":"short";C=lr("\u91CD\u70B9\u5E02\u573A\u524D\u5341",Gs(["\u5E74\u5EA6\u7F3A\u53E3","\u589E\u91CF\u8D21\u732E"],"rankother",yl),x(F,A,["\u56FD\u5BB6","\u5E74\u76EE\u6807","\u51C0\u6210\u4EA4","\u8FBE\u6210\u7387",yl?"\u589E\u91CF\u51C0\u989D":"\u5269\u4F59\u76EE\u6807"],(E,$)=>[Gt(E.target),Gt(E.actual),Vn(E.rate),ti(E[A],$)]),wl,"\u6309\u6240\u9009\u6307\u6807\u7684\u6B63\u503C\u964D\u5E8F\u6392\u5217\u3002\u5E74\u5EA6\u7F3A\u53E3\u4E3A\u5168\u5E74\u76EE\u6807\u51CF\u7D2F\u8BA1\u51C0\u989D\u3002")}else C=lr("\u91CD\u70B9\u8DDF\u8FDB\u524D\u5341",Gs(["\u672A\u590D\u8D2D","\u590D\u8D2D\u56DE\u843D"],"rankother",yl),yl?x(d,"fall",["\u5BA2\u6237","\u4E1A\u52A1\u5458","\u4E0A\u5E74\u540C\u671F","\u672C\u5E74","\u56DE\u843D\u989D"],(F,A)=>[Dn(F.owner),Gt(F.basis),Gt(F.actual),ti(F.fall,A,qr)],!0):x(s,"prior",["\u5BA2\u6237","\u4E1A\u52A1\u5458","\u4E0A\u5E74\u5168\u5E74","\u672C\u5E74\u51C0\u989D"],(F,A)=>[Dn(F.owner),ti(F.prior,A),Gt(F.actual)]),wl,yl?"\u6309\u4E24\u671F\u6B63\u51C0\u989D\u5BA2\u6237\u7684\u51CF\u5C11\u989D\u6392\u5E8F\u3002":"\u6309\u4E0A\u5E74\u5168\u5E74\u51C0\u989D\u6392\u5E8F\uFF0C\u4EC5\u5217\u672C\u5E74\u51C0\u989D\u672A\u8F6C\u6B63\u7684\u5BA2\u6237\u3002");else if(t){let F=a.map(A=>({...A,pool:Sr(e.pool.filter(E=>E.country===A.name),"target")}));C=lr("\u5DF2\u5206\u56FD\u5BB6\u7684\u5E02\u573A\u4EFB\u52A1\u524D\u5341","\u4E07\u5143",x(F,"pool",["\u56FD\u5BB6","\u5E74\u76EE\u6807","\u5BA2\u6237\u4EFB\u52A1","\u5E02\u573A\u4EFB\u52A1","\u5E02\u573A\u5360\u6BD4"],(A,E)=>[Gt(A.target),Gt(A.target-A.pool),ti(A.pool,E,qr),Vn(rr(A.pool,A.target))]),wl,"\u672A\u62A5\u65F6\u5C55\u793A\u5E02\u573A\u4EFB\u52A1\uFF0C\u586B\u62A5\u540E\u53EF\u5207\u6362\u5E74\u5EA6\u7F3A\u53E3\u548C\u589E\u91CF\u8D21\u732E\u3002")}else C=lr("\u4E0A\u5E74\u6210\u4EA4\u524D\u5341","\u6309\u5F53\u524D\u5F52\u5C5E\u3000\xB7\u3000\u4E07\u5143",x(u,"prior",["\u5BA2\u6237","\u4E1A\u52A1\u5458","\u4E0A\u5E74\u51C0\u989D","\u4ECA\u5E74\u76EE\u6807"],(F,A)=>[Dn(F.owner),ti(F.prior,A),Gt(F.target)]),wl,"\u672C\u5E74\u672A\u586B\u62A5\uFF0C\u4E0D\u628A\u4E0A\u5E74\u6210\u4EA4\u5BA2\u6237\u5224\u4E3A\u672A\u590D\u8D2D\u3002");return Cd(v,yA(k,C))}function Yse(e,t,n,r,o){let a=[r,o],u=700,s=208,d=a.flatMap(C=>C.v).filter(Je);if(!d.length)return lr(t,n,'<div class="blank">\u5C1A\u65E0\u53EF\u6BD4\u6570\u636E</div>');let f=Math.min(0,...d),p=Math.max(0,...d),h=Math.max(.1,Math.ceil((p-f)/4)),g=Math.floor(f/h)*h,v=Math.max(g+h,Math.ceil(p/h)*h),x=C=>63+(u-86)*C/Math.max(1,e.length-1),w=C=>s-29-(C-g)*(s-45)/(v-g),S="",y="",k="";for(let C=g;C<=v+1e-5;C+=h){let F=Math.round(C*100)/100;S+='<text x="45" y="'+(w(F)+4)+'" text-anchor="end">'+F+'</text><path d="M52 '+w(F)+'H696" stroke="'+(F===0?"#a0c6e588":"#91b6cb44")+'" stroke-dasharray="3 4"/>'}for(let C of a){let F=C.v.map((E,$)=>Je(E)?[x($),w(E)]:null),A=tx(F);A.includes(" C")&&(y+='<path d="'+A+'" fill="none" stroke="'+C.color+'" stroke-width="2.5"/>'),F.forEach((E,$)=>{E&&(y+='<circle data-period="'+e[$].month+'" data-series="'+C.name+'" cx="'+E[0]+'" cy="'+E[1]+'" r="3.5" stroke="'+C.color+'" stroke-width="2" fill="#142535"/>')})}return e.forEach((C,F)=>{let A=C.month+" \u6708"+a.map($=>"&#10;"+$.name+"\u3000"+(Je($.v[F])?Pt($.v[F])+n:"\u2014")).join(""),E=(u-86)/Math.max(1,e.length-1);k+='<text x="'+x(F)+'" y="202" text-anchor="middle">'+C.month+'\u6708</text><rect x="'+Math.max(0,x(F)-E/2)+'" width="'+Math.min(u-x(F)+E/2,E)+'" height="208" class="hit" fill="white" data-tip="'+A+'"/>'}),lr(t,'<div class="legend">'+a.map(C=>'<span class="key" style="--key:'+C.color+'">'+C.name+"</span>").join("")+" "+n+"</div>",'<div class="graph compare"><svg viewBox="0 0 700 208" preserveAspectRatio="none">'+S+y+k+"</svg></div>",qr)}function Xse(e){let t=e.finance,n=t.month>0,r=t.month||Math.max(0,...t.months.filter(f=>Je(f.priorAmt)||Je(f.priorQty)).map(f=>f.month)),o=t.months.slice(0,r).map(f=>({...f,price:n?Ws(f.amt,f.qty):null,last:Ws(f.priorAmt,f.priorQty),aYoY:n?Yl(f.amt,f.priorAmt):null,qYoY:n?Yl(f.qty,f.priorQty):null})),a=Cl([["\u6E20\u9053\u7D2F\u8BA1\u4EF6\u5747",n?Ws(t.amt,t.qty):null,"\u5143","\u7D2F\u8BA1\u51FA\u8D27\u989D \xF7 \u7D2F\u8BA1\u4EF6\u6570"],["\u4E0A\u5E74\u4EF6\u5747",Ws(t.priorAmt,t.priorQty),"\u5143",n&&t.compare?"\u540C\u671F\u81F3 "+t.compare+" \u6708":"\u6309\u4E0A\u5E74\u5DF2\u62A5\u6708\u4EFD"],["\u53EF\u6BD4\u4EF6\u5747\u540C\u6BD4",n&&t.compare?Yl(Ws(Sr(o.slice(0,t.compare),"amt"),Sr(o.slice(0,t.compare),"qty")),Ws(t.priorAmt,t.priorQty)):null,"%","\u6309\u4E24\u5E74\u540C\u671F\u7D2F\u8BA1\u91CF\u52A0\u6743"],["\u53EF\u6BD4\u6708\u6570",t.compare||0,"\u4E2A\u6708","\u8D22\u52A1\u4E0E\u4E1A\u52A1\u5206\u522B\u622A\u6B62"]]),u=(f,p,h,g,v,x)=>Yse(o,f,p,{name:g,color:Jn,v:o.map(w=>w[h])},{name:x,color:"#5794ff",v:o.map(w=>w[v])}),s=yA(u("\u51FA\u8D27\u989D\u4E0E\u51FA\u8D27\u91CF\u540C\u6BD4","%","aYoY","\u91D1\u989D","qYoY","\u6570\u91CF"),u("\u6E20\u9053\u4EF6\u5747\u4EF7","\u5143\uFF0F\u4EF6","price","\u672C\u5E74","last","\u4E0A\u5E74")),d=f=>wi(["\u6708\u4EFD","\u672C\u5E74\u4EF6\u5747","\u4E0A\u5E74\u4EF6\u5747","\u4EF6\u5747\u540C\u6BD4","\u91D1\u989D\u540C\u6BD4","\u9500\u91CF\u540C\u6BD4"],f.map(p=>[p.month+" \u6708",Gt(p.price),Gt(p.last),ko(Yl(p.price,p.last)),ko(p.aYoY),ko(p.qYoY)]));return Cd(a,'<div class="stack">'+s+lr("\u5206\u6708\u91CF\u4EF7","\u4EF6\u5747\u4EF7\u5355\u4F4D\u4E3A\u5143\u3000\xB7\u3000\u53EA\u5BF9\u6BD4\u76F8\u540C\u6708\u4EFD",'<div class="tables">'+d(o.slice(0,6))+(o.length>6?d(o.slice(6)):"")+"</div>",Jn,"\u540C\u6BD4\u57FA\u6570\u987B\u4E3A\u6B63\u3002\u672A\u62A5\u6708\u4E0D\u586B\u96F6\uFF0C\u5168\u5E74\u4EF6\u5747\u6309\u603B\u91D1\u989D\u548C\u603B\u4EF6\u6570\u8BA1\u7B97\u3002")+"</div>")}function Zse(e){return nr===0?Wse(e,ni===2):nr===1?ni===1?qse(e):Gse(e,ni===3):nr===2?Xse(e):Use(e)}function Kse(e){let t=e.dataset,n=Bo[rn];if(t.subview!==void 0)return xl(),ni=+t.subview,Ip=yl=0,El(),!0;if(t.rankby!==void 0||t.rankother!==void 0)return xl(),t.rankby!==void 0?Ip=+t.rankby:yl=+t.rankother,El(),!0;if(t.gomonth!==void 0)return xl(),wd=+t.gomonth,Ht=2,Tn="",Li(),Ap(3),!0;if(t.profile!==void 0){if(xl(),t.scope==="country")Ht=4,Tn="",Li(),Ys="billing",Xl=t.profile,Ap(3);else{let r=n.customers.find(o=>o.key===t.profile);r&&gA({src:r},!1)}return!0}return!1}var l0=[];function Jse(){document.querySelectorAll("#view .graph").forEach((t,n)=>{let r=t.clientWidth,o=t.clientHeight;if(r<240||o<100||!l0[n])return;let a=r+"x"+o;t.dataset.fit!==a&&(t.dataset.fit=a,t.innerHTML=l0[n](r,o))})}function c0(){let e=Math.max(1,innerWidth),t=Math.max(1,innerHeight),n=e/t<1.055,r=Xt("shell"),o=Xt("stage");document.body.classList.toggle("mobile",n);let a=n?e/860:Math.min(e/1480,t/900),u=e/a,s=t/a;o.style.width=u+"px",o.style.height=n?"auto":s+"px",o.style.minHeight=s+"px",o.style.transform="scale("+a+")",o.classList.toggle("wide",!n&&u>=1810),o.classList.toggle("tall",!n&&s>=1030),o.style.setProperty("--column",Math.max(420,Math.min(u*.281,720))+"px"),o.style.setProperty("--tallExtra",Math.max(0,s-900)+"px"),o.style.setProperty("--baseHead",Math.min(112,89+.06*(s-900))+"px"),o.style.setProperty("--bandH",Math.min(162,124+.12*(s-900))+"px"),o.style.setProperty("--monthH",Math.min(118,91+.08*(s-900))+"px"),o.style.setProperty("--areaH",303+Math.max(0,s-900)*.43+"px"),o.style.setProperty("--donut",Math.min(168,118+Math.max(0,s-900)*.1+Math.max(0,u-1600)*.05)+"px"),r.style.width="100%",r.style.height=(n?Math.max(t,Math.ceil(o.offsetHeight*a)):t)+"px",Jse()}function El(){let e=Bo[rn];if(!e){Xt("view").textContent="\u6B63\u5728\u8BFB\u53D6\u98DE\u4E66\u5E95\u8868\u2026";return}Xt("tabs").innerHTML=a0.map((n,r)=>`<button class="${nr===n?"on":""}" data-page="${n}"><i>0${r+1}</i>${Pse[n]}</button>`).join(""),Xt("years").innerHTML='<button class="on" disabled>'+rn+' \u5E74</button><button data-sync title="\u91CD\u65B0\u8BFB\u53D6\u98DE\u4E66\u5E95\u8868">\u5237\u65B0</button>',Xt("subnav").innerHTML=Vse(e),Xt("view").classList.toggle("monthly",nr===3&&!ni),Xt("view").classList.toggle("analytical",!!ni),l0.length=0,Xt("view").innerHTML=ni?Zse(e):[Tse,_se,Bse,Lse][nr](e),nr===3&&!ni&&s0(),Xt("tip").style.display="none",Xt("asof").textContent=`${rn} \u5E74\u3000\xB7\u3000${nr===2?e.finance.month?"\u8D22\u52A1\u622A\u81F3 "+e.finance.month+" \u6708":"\u8D22\u52A1\u5C1A\u672A\u51FA\u8868":e.center.month?"\u4E1A\u52A1\u622A\u81F3 "+e.center.month+" \u6708":"\u4E1A\u52A1\u5C1A\u672A\u586B\u62A5"}\u3000\u3000\u66F4\u65B0\u4E8E ${Bo.updated||""}`,Xt("notice").textContent=ni?vA[nr][ni]+"\u3000\xB7\u3000\u91D1\u989D\u5355\u4F4D \u4E07\u5143":nr===3?"\u4E07\u5143 \xB7 \u6708\u4EFD\u5361\u663E\u793A\u8FBE\u6210\u7387\uFF0C\u672A\u62A5\u6708\u663E\u793A\u76EE\u6807":nr===2?"\u4E1A\u52A1\u4E0E\u8D22\u52A1\u6309\u540C\u671F\u95F4\u5BF9\u7167":nr===1?"\u5BA2\u6237\u6309\u7F16\u53F7\u7EDF\u8BA1\uFF0C\u7D2F\u8BA1\u51C0\u989D\u4E3A\u6B63\u8BA1\u6210\u4EA4":"\u91D1\u989D\u5355\u4F4D \xB7 \u4E07\u5143";let t=Xt("view");t.classList.remove("enter"),t.offsetWidth,t.classList.add("enter"),c0()}function Pp(){document.body.classList.toggle("paused",!ha),Xt("play").innerHTML=`<svg viewBox="0 0 20 20"><path d="${ha?"M4 2H8V18H4ZM12 2H16V18H12Z":"M4 2L18 10L4 18Z"}"/></svg>`,Xt("play").title=ha?"\u6682\u505C\u8F6E\u64AD\uFF08\u7A7A\u683C\uFF09":"\u7EE7\u7EED\u8F6E\u64AD\uFF08\u7A7A\u683C\uFF09",Xt("play").setAttribute("aria-label",Xt("play").title)}function Qw(e){Ap(a0[(a0.indexOf(nr)+e+4)%4])}function Ap(e){ni=Ip=yl=0,e===3&&ha&&(Ht=2,Tn="",Li()),nr=e,ei=0,bd=Vu=0,o0=1,El()}document.addEventListener("click",e=>{let t=e.target.closest("button");if(!t)return;let n=t.dataset;if(!Kse(t)){if(t.id==="play"){ha=!ha,Pp();return}if(t.id==="full"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});return}if(n.year&&(rn=+n.year,$p=0),n.year||n.page!==void 0){Ap(n.page===void 0?nr:+n.page);return}n.seg!==void 0&&($p=+n.seg),n.mode!==void 0&&(Vu=+n.mode),n.grp!==void 0&&(bd=+n.grp),n.half!==void 0&&(o0=+n.half?0:1),ei=0,El()}});document.addEventListener("keydown",e=>{Bo[rn]&&(e.key==="ArrowRight"&&Qw(1),e.key==="ArrowLeft"&&Qw(-1),e.code==="Space"&&e.target.tagName!=="BUTTON"&&(e.preventDefault(),ha=!ha,Pp()))});document.addEventListener("pointermove",e=>{let t=Xt("tip"),n=e.target.dataset?.tip;t.style.display=n?"block":"none",n&&(t.textContent=n,t.style.left=Math.min(e.clientX+14,innerWidth-t.offsetWidth-8)+"px",t.style.top=Math.min(e.clientY+14,innerHeight-t.offsetHeight-8)+"px")});var n0=Xt("dust").getContext("2d"),Qse=Array.from({length:76},(e,t)=>[Math.random()*1600,Math.random()*900,.1+Math.random()*.24,Wu[t%4]]),fA=0;function bA(e){if(ha&&!document.hidden&&(ei+=Math.min(e-(sA||e),90),ei>2e4&&Qw(1),!ni&&nr===3&&ei>6800&&ei<6900&&Ht===2&&(Ht=3,Li(),El()),!ni&&nr===3&&ei>13400&&ei<13500&&Ht===3&&(Ht=4,Li(),El()),nr===1&&Bo[rn].center.month&&ei>=6700&&Vu===0&&ei<6900&&(Vu=1,El()),nr===1&&Bo[rn].center.month&&ei>=13400&&Vu===1&&ei<13600&&(Vu=2,El()),e-fA>40&&!Dse)){fA=e,n0.clearRect(0,0,1600,900);for(let n of Qse)n[0]=(n[0]+n[2])%1600,n0.fillStyle=n[3],n0.globalAlpha=.35+.22*Math.cos(e/1300+n[1]),n0.fillRect(n[0],n[1],2.7,1.6)}sA=e,Xt("progress").style.transform=`scaleX(${ei/2e4})`;let t=`0${a0.indexOf(nr)+1} / 04\u3000${ha?Math.ceil((2e4-ei)/1e3)+"s":"\u6682\u505C"}`;Xt("counter").textContent!==t&&(Xt("counter").textContent=t),requestAnimationFrame(bA)}window.addEventListener("resize",c0);document.addEventListener("fullscreenchange",()=>requestAnimationFrame(c0));Pp();c0();requestAnimationFrame(bA);function wA(e,t,n){rn=e,Bo[e]=t,Bo.updated=n,Xt("monthDetails")?.remove(),Xt("shell").hidden=!1,Xt("gate").hidden=!0,El()}function ox(){return!!Xt("monthDetails")||["msearch","msort"].includes(document.activeElement?.id)}function ix(e){Xt("monthDetails")?.remove(),ha=!1,Pp(),Xt("view").replaceChildren();for(let t of Object.keys(Bo))delete Bo[t];Xt("shell").hidden=!0,Xt("gate").hidden=!1,Xt("tip").style.display="none",Xt("hint").textContent=e}function Dp(e){if(!Bo[rn])return;let t=Bo[rn],n=nr===2?t.finance.month?"\u8D22\u52A1\u622A\u81F3 "+t.finance.month+" \u6708":"\u8D22\u52A1\u5C1A\u672A\u51FA\u8868":t.center.month?"\u4E1A\u52A1\u622A\u81F3 "+t.center.month+" \u6708":"\u4E1A\u52A1\u5C1A\u672A\u586B\u62A5";e.startsWith("\u5DF2\u6838\u5BF9 ")&&(Bo.updated=e.slice(4)),Xt("asof").textContent=rn+" \u5E74\u3000\xB7\u3000"+n+"\u3000\u3000"+e}var ax=!1,lx=!1,sx,Od={},ux="",Sd=!1,xA=0,ece=e=>{Sd||(document.getElementById("hint").textContent=e)},EA=()=>{try{Hs.dashboard?.state&&Hs.dashboard.setRendered().catch(()=>{})}catch{}},cx=new Map;function tce(){let e=Hs.dashboard,t=e?.state;if(t!=="Create"&&t!=="Config")return;let n=document.createElement("aside");n.style.cssText="display:flex;gap:12px;align-items:center;padding:0 14px;color:#d8e6f0;background:#20262d;border-top:1px solid #607787;position:fixed;bottom:0;left:0;right:0;z-index:95;font:13px/1.5 system-ui;height:48px";let r=document.createElement("span"),o=document.createElement("button");o.type="button",o.style.cssText="margin-left:auto;color:#0b2835;background:#a2e6ff;border:1px solid #d2f4ff;padding:5px 14px;border-radius:5px;font-size:14px;font-weight:600;flex-shrink:0",r.textContent="\u53EA\u8BFB\u8054\u52A8\u5F53\u524D\u591A\u7EF4\u8868\u683C \xB7 \u4EC5\u4FDD\u5B58\u7EC4\u4EF6\u8BBE\u7F6E";let a=t==="Create"?"\u6DFB\u52A0\u5230\u5F53\u524D\u4EEA\u8868\u76D8":"\u4FDD\u5B58\u7EC4\u4EF6\u8BBE\u7F6E";o.textContent=a,o.onclick=async u=>{if(u.stopPropagation(),!Sd||!Od.\u4E2D\u5FC3\u603B\u89C8){r.textContent="\u8BF7\u7B49\u5F85\u8BFB\u53D6\u5B8C\u6210\u540E\u518D\u6DFB\u52A0";return}o.disabled=!0,o.textContent="\u4FDD\u5B58\u4E2D\u2026";try{if(await e.saveConfig({dataConditions:[{tableId:Od.\u4E2D\u5FC3\u603B\u89C8,dataRange:{type:"ALL"},groups:[],series:"COUNTA"}],customConfig:{layout:"ice",start:"monthly"}})===!1)throw Error("declined");o.textContent="\u5DF2\u4FDD\u5B58",r.textContent="\u7ECF\u8425\u5927\u5C4F \xB7 \u8BF7\u8FD4\u56DE\u4EEA\u8868\u76D8\u67E5\u770B"}catch{o.disabled=!1,o.textContent=a,r.textContent="\u672A\u80FD\u4FDD\u5B58\uFF0C\u8BF7\u6838\u5BF9\u4EEA\u8868\u76D8\u7F16\u8F91\u6743\u9650"}},n.append(r,o),document.body.append(n)}document.addEventListener("fullscreenerror",()=>{let e=document.createElement("div");e.textContent="\u8BF7\u5148\u5207\u56DE\u5F53\u524D\u98DE\u4E66\u6807\u7B7E\u9875\uFF0C\u518D\u70B9\u5168\u5C4F\u3002\u4E5F\u53EF\u4F7F\u7528\u4EEA\u8868\u76D8\u7684\u653E\u5927\u6309\u94AE\u3002",e.style.cssText="position:fixed;top:42px;right:8px;max-width:88vw;z-index:99;color:#ddf5ff;background:#263540;border:1px solid #85daf8;border-radius:5px;padding:8px 12px;font-size:13px",document.body.append(e),setTimeout(()=>e.remove(),5e3)});function $d(e=1500){clearTimeout(sx),sx=setTimeout(()=>{document.hidden||d0(!1)},e)}function nce(e,t){if(cx.has(t))return;let n=[];for(let r of["onRecordAdd","onRecordModify","onRecordDelete"])try{let o=e[r](()=>$d());typeof o=="function"&&n.push(o)}catch{}cx.set(t,n)}async function d0(e){if(ax){lx=!0;return}if(!e&&ox()){$d(3e3);return}ax=!0;let t=()=>new Date().toLocaleTimeString("zh-CN",{hour12:!1});e&&Sd&&Dp("\u6B63\u5728\u6838\u5BF9\u5404\u8868\u2026"),ece("\u6B63\u5728\u8BFB\u53D6\u5B8C\u6574\u8BB0\u5F55\uFF0C\u5E76\u6838\u5BF9\u5404\u6708\u6C47\u603B\u2026");try{let n,r=await Promise.race([aA(Hs.base,nce),new Promise((d,f)=>{n=setTimeout(()=>f(new Error("\u670D\u52A1\u672A\u8FD4\u56DE\uFF0C\u8BF7\u5728\u98DE\u4E66\u591A\u7EF4\u8868\u683C\u7684\u300C\u81EA\u5B9A\u4E49\u63D2\u4EF6\u300D\u4E2D\u6253\u5F00")),45e3)})]).finally(()=>clearTimeout(n)),o=uA(r),a=["\u6B27\u6D32","\u7F8E\u6D32","\u4E9A\u592A","\u4E2D\u56FD"];o.regions.sort((d,f)=>a.indexOf(d.name)-a.indexOf(f.name));for(let d of[o.customers,o.people,o.nations,o.pool])d.sort((f,p)=>f.name.localeCompare(p.name,"zh-CN")||String(f.key||f.owner||f.region).localeCompare(String(p.key||p.owner||p.region),"zh-CN"));let u=JSON.stringify(o),s=t()+" \xB7 "+o.customers.length+" \u6761\u5177\u540D / "+r.snap.\u7ECF\u8425\u603B\u8868.length+" \u884C";if(!e&&ox()){$d(3e3);return}!Sd||ux!==u||e?wA(r.y,o,s):Dp("\u5DF2\u6838\u5BF9 "+s),xA=0,EA(),Sd=!0,Od=r.ids,ux=u}catch(n){Sd=!1,Od={},ux="";let r=String(n?.message||"");ix(/^(经营|区域|年度|业务员|财务|中心|缺少|无法读取|统计月|具名|请从|客户|金额|历史|市场|月度|国家|服务|\d+月)/.test(r)?r:"\u98DE\u4E66\u672A\u8FD4\u56DE\u5B8C\u6574\u6570\u636E\uFF0C\u8BF7\u786E\u8BA4\u5F53\u524D\u4E3A\u591A\u7EF4\u8868\u683C\u7684\u81EA\u5B9A\u4E49\u63D2\u4EF6\u7A97\u53E3\u3002"),EA(),++xA<=2&&$d(2600)}finally{ax=!1,lx&&(lx=!1,$d())}}document.addEventListener("click",async e=>{let t=e.target.closest("[data-sync],#openbase,[data-table]");if(!t)return;if(e.preventDefault(),e.stopImmediatePropagation(),t.hasAttribute("data-sync")){CA&&d0(!0);return}let n=t.dataset.table||Od.\u7ECF\u8425\u603B\u8868;if(!(!n||!Object.values(Od).includes(n)))try{await Hs.ui.switchToTable(n)||Dp("\u8BF7\u5728\u5DE6\u4FA7\u6253\u5F00\u5BF9\u5E94\u5E95\u8868")}catch{Dp("\u8BF7\u5728\u5DE6\u4FA7\u6253\u5F00\u5BF9\u5E94\u5E95\u8868")}},!0);var CA=window.parent!==window&&/(^|\.)(feishu\.cn|larksuite\.com|feishu\.com|larkoffice\.com)$/i.test((()=>{try{return new URL(document.referrer||window.location.ancestorOrigins?.[0]).hostname}catch{return""}})());if(!CA)document.querySelector("#gate [data-sync]").hidden=!0,ix("\u8BF7\u5728\u98DE\u4E66\u591A\u7EF4\u8868\u683C\u7684\u81EA\u5B9A\u4E49\u63D2\u4EF6\u5185\u6253\u5F00\u3002\u5355\u72EC\u6253\u5F00\u8FD9\u4E2A\u6587\u4EF6\u4E0D\u4F1A\u663E\u793A\u4EFB\u4F55\u4E1A\u52A1\u6570\u636E\u3002");else{tce();let e=setInterval(()=>{document.hidden||d0(!1)},3e4);document.addEventListener("visibilitychange",()=>{document.hidden||$d(300)}),window.addEventListener("pagehide",()=>{clearInterval(e),clearTimeout(sx);for(let t of cx.values())for(let n of t)n()},{once:!0}),d0(!0)}})();
+*/hf();var _a=class extends qI{getPersonalBaseToken(){return hu(this,null,function*(){throw new Se})}setData(e,t){return hu(this,null,function*(){throw new Se})}getData(e){return hu(this,null,function*(){throw new Se})}navigateToExtension(e){return hu(this,null,function*(){throw new Se})}getShortcutLogById(e){return hu(this,null,function*(){throw new Se})}transformShortcutExecuteResult(e){return hu(this,null,function*(){throw new Se})}getShortcutExecuteParam(e){return hu(this,null,function*(){throw new Se})}};ka([ke()],_a.prototype,"getPersonalBaseToken",1),ka([ke()],_a.prototype,"setData",1),ka([ke()],_a.prototype,"getData",1),ka([ke()],_a.prototype,"navigateToExtension",1),ka([ke()],_a.prototype,"getShortcutLogById",1),ka([ke()],_a.prototype,"transformShortcutExecuteResult",1),ka([ke()],_a.prototype,"getShortcutExecuteParam",1);hf();var vd=class extends UI{setHostContainerSize(e){throw new Se}closeHostContainer(){throw new Se}};ka([ke()],vd.prototype,"setHostContainerSize",1),ka([ke()],vd.prototype,"closeHostContainer",1);var YI=class extends $O{constructor(e){super(e),this.client=e}genBitable(e){return new Eue(this.client,e)}},Eue=class{constructor(e,t){this.ui=new vd(e).withContext([t]),this.bridge=new _a(e).withContext([t]),this.base=new yg(e,t).withContext([t]),this.dashboard=new kp(this.base,e).withContext([t])}};var yd=UC();SO(yd);var Jg=new yg(yd).withContext([]),XI=new _a(yd).withContext([]),ZI=new vd(yd).withContext([]),Cue=new YI(yd).withContext([]),kue=new dg(Jg).withContext([]),KI=new kp(Jg,yd).withContext([]);kue.setClientVersion("1.0.1-alpha.251113-1");var Sue=class{constructor(){this.base=Jg,this.bridge=XI,this.ui=ZI,this.dashboard=KI}},Hs=new Sue;Hh();hf();var eA=Object.defineProperty,JI=Object.getOwnPropertySymbols,$ue=Object.prototype.hasOwnProperty,Oue=Object.prototype.propertyIsEnumerable,QI=(e,t,n)=>t in e?eA(e,t,{enumerable:!0,configurable:!0,writable:!0,value:n}):e[t]=n,vl=(e,t)=>{for(var n in t||(t={}))$ue.call(t,n)&&QI(e,n,t[n]);if(JI)for(var n of JI(t))Oue.call(t,n)&&QI(e,n,t[n]);return e},Fue=(e,t)=>{for(var n in t)eA(e,n,{get:t[n],enumerable:!0})},Iue=(e=>(e.Small="small",e.Medium="medium",e.Large="large",e))(Iue||{}),Aue=(e=>(e.CALCULATING="calculating",e.COMPLETED="completed",e))(Aue||{}),tA=(e=>(e.Text="text",e.Url="url",e.Mention="mention",e))(tA||{}),Mue=(e=>(e[e.User=0]="User",e[e.Doc=1]="Doc",e[e.Folder=2]="Folder",e[e.Sheet=3]="Sheet",e[e.SheetDoc=4]="SheetDoc",e[e.Chat=5]="Chat",e[e.Bitable=8]="Bitable",e[e.Mindnote=11]="Mindnote",e[e.Box=12]="Box",e[e.Slide=15]="Slide",e[e.Wiki=16]="Wiki",e[e.Docx=22]="Docx",e[e.Slides=30]="Slides",e[e.Bitable_Ind=108]="Bitable_Ind",e))(Mue||{}),Pue=(e=>(e.TableAdd="TableAdd",e.TableDelete="TableDelete",e.SelectionChange="SelectionChange",e.PermissionChange="PermissionChange",e.UploadStatusChange="UploadStatusChange",e))(Pue||{});var Due=(e=>(e.FieldAdd="FieldAdd",e.FieldDelete="FieldDelete",e.FieldModify="FieldModify",e.RecordAdd="RecordAdd",e.RecordModify="RecordModify",e.RecordDelete="RecordDelete",e))(Due||{}),Nue=(e=>(e.DataChange="DataChange",e.ThemeChange="ThemeChange",e))(Nue||{}),Rue=(e=>(e.FetchDebugShortcut="FetchDebugShortcut",e))(Rue||{}),Tue=(e=>(e.DataChange="DataChange",e.ConfigChange="ConfigChange",e.ThemeChange="ThemeChange",e))(Tue||{}),_ue=(e=>(e[e.NotSupport=0]="NotSupport",e[e.Text=1]="Text",e[e.Number=2]="Number",e[e.SingleSelect=3]="SingleSelect",e[e.MultiSelect=4]="MultiSelect",e[e.DateTime=5]="DateTime",e[e.Checkbox=7]="Checkbox",e[e.User=11]="User",e[e.Phone=13]="Phone",e[e.Url=15]="Url",e[e.Attachment=17]="Attachment",e[e.SingleLink=18]="SingleLink",e[e.Lookup=19]="Lookup",e[e.Formula=20]="Formula",e[e.DuplexLink=21]="DuplexLink",e[e.Location=22]="Location",e[e.GroupChat=23]="GroupChat",e[e.Object=25]="Object",e[e.Denied=403]="Denied",e[e.CreatedTime=1001]="CreatedTime",e[e.ModifiedTime=1002]="ModifiedTime",e[e.CreatedUser=1003]="CreatedUser",e[e.ModifiedUser=1004]="ModifiedUser",e[e.AutoNumber=1005]="AutoNumber",e[e.Barcode=99001]="Barcode",e[e.Progress=99002]="Progress",e[e.Currency=99003]="Currency",e[e.Rating=99004]="Rating",e[e.Email=99005]="Email",e))(_ue||{}),Bue=(e=>(e[e.NotSupport=0]="NotSupport",e[e.Grid=1]="Grid",e[e.Kanban=2]="Kanban",e[e.Form=3]="Form",e[e.Gallery=4]="Gallery",e[e.Gantt=5]="Gantt",e[e.Hierarchy=6]="Hierarchy",e[e.Calendar=7]="Calendar",e[e.WidgetView=100]="WidgetView",e))(Bue||{}),jue=(e=>(e.NotSupport="NotSupport",e.Text="Text",e.Number="Number",e.Progress="Progress",e.Currency="Currency",e.Rating="Rating",e.Stage="Stage",e.SingleSelect="SingleSelect",e.MultiSelect="MultiSelect",e.DateTime="DateTime",e.Checkbox="Checkbox",e.User="User",e.GroupChat="GroupChat",e.Phone="Phone",e.Url="Url",e.Attachment="Attachment",e.SingleLink="SingleLink",e.Lookup="Lookup",e.Formula="Formula",e.DuplexLink="DuplexLink",e.Location="Location",e.Barcode="Barcode",e.Denied="Denied",e.CreatedTime="CreatedTime",e.ModifiedTime="ModifiedTime",e.CreatedUser="CreatedUser",e.ModifiedUser="ModifiedUser",e.AutoNumber="AutoNumber",e.Button="Button",e.Email="Email",e.Object="Object",e))(jue||{}),Lue=(e=>(e[e.Pending=1]="Pending",e[e.Inflight=2]="Inflight",e[e.Success=3]="Success",e[e.Error=4]="Error",e[e.Paused=5]="Paused",e))(Lue||{}),zue=(e=>(e.ONLY_MOBILE="ONLY_MOBILE",e.NOT_LIMIT="NOT_LIMIT",e))(zue||{}),Hue=(e=>(e.INTEGER="0",e.DIGITAL_ROUNDED_1="0.0",e.DIGITAL_ROUNDED_2="0.00",e.DIGITAL_ROUNDED_3="0.000",e.DIGITAL_ROUNDED_4="0.0000",e.DIGITAL_THOUSANDS="1,000",e.DIGITAL_THOUSANDS_DECIMALS="1,000.00",e.PERCENTAGE_ROUNDED="0%",e.PERCENTAGE="0.00%",e))(Hue||{}),Vue=(e=>(e.CYN_ROUNDED="\xA5#,##0",e.CYN="\xA5#,##0.00",e.DOLLAR_ROUNDED="$#,##0",e.DOLLAR="$#,##0.00",e))(Vue||{}),Wue=(e=>(e.DATE_YMD_WITH_SLASH="yyyy/MM/dd",e.DATE_TIME="yyyy/MM/dd HH:mm",e.DATE_TIME_WITH_HYPHEN="yyyy-MM-dd HH:mm",e.DATE_YMD_WITH_HYPHEN="yyyy-MM-dd",e.DATE_MD_WITH_HYPHEN="MM-dd",e.DATE_MMDD_WITH_SLASH="MM/dd/yyyy",e.DATE_DDMM_WITH_SLASH="dd/MM/yyyy",e))(Wue||{}),Uue=(e=>(e.CNY="CNY",e.USD="USD",e.EUR="EUR",e.GBP="GBP",e.AED="AED",e.AUD="AUD",e.BRL="BRL",e.CAD="CAD",e.CHF="CHF",e.HKD="HKD",e.INR="INR",e.IDR="IDR",e.JPY="JPY",e.KRW="KRW",e.MOP="MOP",e.MXN="MXN",e.MYR="MYR",e.PHP="PHP",e.PLN="PLN",e.RUB="RUB",e.SGD="SGD",e.THB="THB",e.TRY="TRY",e.TWD="TWD",e.VND="VND",e))(Uue||{}),que=(e=>(e.STAR="star",e.HEART="heart",e.THUMBSUP="thumbsup",e.FIRE="fire",e.SMILE="smile",e.LIGHTNING="lightning",e.FLOWER="flower",e.NUMBER="number",e))(que||{}),Gue=(e=>(e[e.Low=120]="Low",e[e.Mid=360]="Mid",e[e.HIGH=720]="HIGH",e[e.MAX=1280]="MAX",e))(Gue||{}),Yue=(e=>(e.SUM="SUM",e.AVERAGE="AVERAGE",e.MAX="MAX",e.MIN="MIN",e))(Yue||{}),Xue=(e=>(e.ALL="ALL",e.ALL_INCLUDE_ARCHIVE="ALL_INCLUDE_ARCHIVE",e.VIEW="VIEW",e.CUSTOM="CUSTOM",e))(Xue||{}),Zue=(e=>(e[e.ASCENDING=1]="ASCENDING",e[e.DESCENDING=2]="DESCENDING",e))(Zue||{}),Kue=(e=>(e.VALUE="VALUE",e.VIEW="VIEW",e.GROUP="GROUP",e))(Kue||{});var Jue=(e=>(e.LIGHT="LIGHT",e.DARK="DARK",e))(Jue||{}),Que=(e=>(e[e.Short=1]="Short",e[e.Medium=2]="Medium",e[e.Tall=3]="Tall",e[e.ExtraTall=4]="ExtraTall",e))(Que||{}),ese=(e=>(e.Enabled="Enabled",e.Disabled="Disabled",e))(ese||{}),tse=(e=>(e.NoCopyPermission="no_copy_permission",e))(tse||{}),nse=(e=>(e.info="info",e.success="success",e.warning="warning",e.error="error",e.loading="loading",e))(nse||{}),rse=(e=>(e.Create="Create",e.Config="Config",e.View="View",e.FullScreen="FullScreen",e))(rse||{}),ose=(e=>(e[e.ASCENDING=1]="ASCENDING",e[e.DESCENDING=2]="DESCENDING",e))(ose||{}),ise=(e=>(e.ENUMERATED="enumerated",e.INTEGRATED="integrated",e))(ise||{}),ase=(e=>(e[e.STATIC=0]="STATIC",e[e.DYNAMIC=1]="DYNAMIC",e))(ase||{}),lse=(e=>(e.Today="Today",e.Tomorrow="Tomorrow",e.Yesterday="Yesterday",e.TheLastWeek="TheLastWeek",e.TheNextWeek="TheNextWeek",e.TheLastMonth="TheLastMonth",e.TheNextMonth="TheNextMonth",e.CurrentWeek="CurrentWeek",e.LastWeek="LastWeek",e.CurrentMonth="CurrentMonth",e.LastMonth="LastMonth",e))(lse||{}),use=(e=>(e.Is="is",e.IsNot="isNot",e.Contains="contains",e.DoesNotContain="doesNotContain",e.IsEmpty="isEmpty",e.IsNotEmpty="isNotEmpty",e.IsGreater="isGreater",e.IsGreaterEqual="isGreaterEqual",e.IsLess="isLess",e.IsLessEqual="isLessEqual",e))(use||{}),sse=(e=>(e.And="and",e.Or="or",e))(sse||{}),cse=(e=>(e.AddCondition="AddCondition",e.DeleteCondition="DeleteCondition",e.UpdateCondition="UpdateCondition",e.SetConjunction="SetConjunction",e))(cse||{}),dse=(e=>(e.Base="Base",e.Table="Table",e.View="View",e.Record="Record",e.Field="Field",e.Cell="Cell",e))(dse||{}),fse=(e=>(e.Visible="visible",e.Editable="editable",e.Addable="addable",e.Deletable="deletable",e.Copyable="copyable",e.Movable="movable",e.Printable="printable",e.Manageable="manageable",e.Submittable="submittable",e))(fse||{});var pse={};Fue(pse,{isAttachment:()=>nA,isAttachments:()=>vse,isAutoNumber:()=>xse,isCheckbox:()=>bse,isEmpty:()=>Cse,isGroupChat:()=>iA,isGroupChats:()=>Ose,isLink:()=>$se,isLocation:()=>gse,isMultiSelect:()=>Ese,isNumber:()=>Kw,isPhone:()=>wse,isSegmentItem:()=>oA,isSegments:()=>Sse,isSingleSelect:()=>rA,isTimestamp:()=>yse,isUsers:()=>mse});function hse(e){if(!Ga(e))return!1;let t=Ar(e,"id");return Fr(t)&&t.startsWith("ou_")}function mse(e){return Ea(e)?e.every(hse):!1}function gse(e){return Ga(e)?Fr(Ar(e,"address"))&&Fr(Ar(e,"adname"))&&Fr(Ar(e,"cityname"))&&Fr(Ar(e,"fullAddress"))&&Fr(Ar(e,"location"))&&Fr(Ar(e,"name"))&&Fr(Ar(e,"pname")):!1}function nA(e){return Ga(e)?Fr(Ar(e,"name"))&&Kw(Ar(e,"size"))&&Fr(Ar(e,"token"))&&Fr(Ar(e,"type")):!1}function vse(e){return Ea(e)?e.every(nA):!1}function yse(e){return Kw(e)}function bse(e){return HC(e)}function wse(e){return Fr(e)}function xse(e){return Fr(e)||Fr(e?.value)}function Kw(e){return VC(e)}function rA(e){return Ga(e)?Fr(Ar(e,"id"))&&Fr(Ar(e,"text")):!1}function Ese(e){return Ea(e)?e.every(rA):!1}function Cse(e){return e===null}var kse=new Set(Object.values(tA));function oA(e){if(!Ga(e))return!1;let t=Ar(e,"type"),n=Ar(e,"text");return!Fr(t)||!Fr(n)?!1:kse.has(t)}function Sse(e){return Ea(e)?e.every(oA):!1}function $se(e){return Ga(e)?Ea(Ar(e,"recordIds"))&&Fr(Ar(e,"tableId")):!1}function iA(e){if(!Ga(e))return!1;let t=Ar(e,"id"),n=Ar(e,"name");return Fr(t)&&t.startsWith("oc_")&&Fr(n)}function Ose(e){return Ea(e)?e.every(t=>iA(t)):!1}var Bu={Unknown:10,Base:11,Table:12,Field:13,Record:14,View:15,Cell:16,Dashboard:17},Qg={Action:89,ViewWidget:96,ItemWidget:97,Widget:98,Unknown:99},ju={UnSupportedType:991,ParameterException:992,LowerLimitExceeded:993,UpperLimitExceeded:994,NameRepeated:995,NotSupported:996,PermissionDenied:997,NotFound:998,Unknown:999},Zw={HostNotRegistered:997,NotFound:998,Unknown:999},Cfe={[Bu.Base]:vl({},ju),[Bu.Table]:vl({NotLoaded:1,LastTableDeleteForbidden:2,AppNoFAPermission:3},ju),[Bu.Field]:vl({NotMatch:1,LocationInfoException:20},ju),[Bu.Record]:vl({SingleRecordOperationLimitExceeded:1},ju),[Bu.Cell]:vl({},ju),[Bu.View]:vl({LastViewDeleteForbidden:1,FilterInfoError:2},ju),[Bu.Dashboard]:vl({DataConditionFormatError:1},ju),[Qg.ItemWidget]:vl({},Zw),[Qg.Action]:vl({},Zw),[Qg.ViewWidget]:vl({},Zw)};var Fse=(e=>(e[e.TableNotLoadedError=10212001]="TableNotLoadedError",e[e.LastTableDeleteForbiddenError=10212002]="LastTableDeleteForbiddenError",e[e.TableAppNoFAPermissionError=10212003]="TableAppNoFAPermissionError",e[e.TableParamExceptionError=10212992]="TableParamExceptionError",e[e.TableNameRepeatedError=10212995]="TableNameRepeatedError",e[e.TablePermissionDeniedError=10212997]="TablePermissionDeniedError",e[e.TableNotFoundError=10212998]="TableNotFoundError",e[e.TableUnknownError=10212999]="TableUnknownError",e[e.FieldTypeUnSupportedError=10213991]="FieldTypeUnSupportedError",e[e.FieldNameRepeatedError=10213995]="FieldNameRepeatedError",e[e.FieldPermissionDeniedError=10213997]="FieldPermissionDeniedError",e[e.FieldNotFoundError=10213998]="FieldNotFoundError",e[e.FieldUnknownError=10213999]="FieldUnknownError",e[e.SingleRecordOperationLimitExceeded=10214001]="SingleRecordOperationLimitExceeded",e[e.RecordPermissionDeniedError=10214997]="RecordPermissionDeniedError",e[e.RecordNotFoundError=10214998]="RecordNotFoundError",e[e.RecordUnknownError=10214999]="RecordUnknownError",e[e.LastViewDeleteForbiddenError=10215001]="LastViewDeleteForbiddenError",e[e.ViewTypeUnSupportedError=10215991]="ViewTypeUnSupportedError",e[e.ViewNameRepeatedError=10215995]="ViewNameRepeatedError",e[e.ViewPermissionDeniedError=10215997]="ViewPermissionDeniedError",e[e.ViewNotFoundError=10215998]="ViewNotFoundError",e[e.ViewUnknownError=10215999]="ViewUnknownError",e[e.CellPermissionDeniedError=10216997]="CellPermissionDeniedError",e[e.CellUnknownError=10216999]="CellUnknownError",e[e.DashDataConditionFormatError=10217001]="DashDataConditionFormatError",e[e.DashPermissionDeniedError=10217997]="DashPermissionDeniedError",e[e.DashDataSizeExceededError=10217994]="DashDataSizeExceededError",e[e.DashUnknownError=10217999]="DashUnknownError",e))(Fse||{});var kfe=(function(){return Object.entries(Bu).reduce((e,[t,n])=>(e[n]=t,e),{})})(),Sfe=(function(){return Object.entries(Qg).reduce((e,[t,n])=>(e[n]=t,e),{})})(),$fe=(function(){return Object.entries(ju).reduce((e,[t,n])=>(e[n]=t,e),{})})();var Ise = [
+  "中心总览",
+  "月度进度",
+  "区域进度",
+  "业绩跟踪",
+  "经营总表",
+  "国家进度",
+  "客户留存",
+  "财务对照",
+  "财务月报",
+];
+function Sn(e, t) {
+  if (!e) throw new Error(t);
+}
+function Sp(e) {
+  return e == null
+    ? null
+    : Array.isArray(e)
+      ? e.length === 1
+        ? Sp(e[0])
+        : e.map(Sp).join("")
+      : typeof e == "object"
+        ? Sp(e.text ?? e.name ?? e.value ?? e.result)
+        : e;
+}
+function Nn(e) {
+  return String(Sp(e) ?? "").trim();
+}
+async function Ase(e,t) {
+ const ids=async()=>{
+  let o=new Set();
+  if (typeof e.getRecordIdListByPage == "function") {
+    let f = new Set(),
+      p;
+    for (;;) {
+      let h = await e.getRecordIdListByPage({
+        pageSize: 200,
+        ...(p != null ? { pageToken: p } : {}),
+      });
+      for (let g of h.recordIds){Sn(!o.has(g),t+"清单重复");o.add(g)}
+      if (!h.hasMore) break;
+      (Sn(
+        h.pageToken != null && !f.has(h.pageToken) && h.recordIds.length,
+        t + "记录清单未取全",
+      ),
+        (p = h.pageToken),
+        f.add(p));
+    }
+  } else for (let f of await e.getRecordIdList()) o.add(f);
+  return o;
+ };
+ // Independent requests start together. Each token chain remains ordered.
+ const opts={pageSize:t==="经营总表"?200:100};
+ let [n,o,first]=await Promise.all([e.getFieldMetaList(),ids(),e.getRecordsByPage(opts).catch(async err=>{
+   if(opts.pageSize===100)throw err;opts.pageSize=100;return e.getRecordsByPage(opts)
+ })]);
+ const r=new Map(n.map(f=>[f.id,f.name])),a=new Map(),u=new Set();let s,d;
+ for(;;){
+   let f=s==null?first:await e.getRecordsByPage({...opts,pageToken:s});
+    (Sn(f && Array.isArray(f.records), t + "没有返回记录，请检查读取权限"),
+      d == null && (d = Number(f.total)),
+      Sn(
+        d === Number(f.total) && d === o.size,
+        t + "行数在读取中变更，正在等待重新核对",
+      ));
+    for (let p of f.records) {
+      Sn(
+        o.has(p.recordId) && !a.has(p.recordId),
+        t + "存在重复分页或记录发生变动",
+      );
+      let h = Object.create(null);Object.defineProperty(h,"_rid",{value:p.recordId});
+      for (let [g, v] of Object.entries(p.fields || {})) {
+        let x = r.get(g);
+        if(x)h[x]=Sp(v); if(x==="客户关联") h._links=feeLink(v);
+      }
+      a.set(p.recordId, h);
+    }
+    if (!f.hasMore) break;
+    (Sn(
+      f.records.length > 0 && f.pageToken != null && !u.has(f.pageToken),
+      t + "分页未完成",
+    ),
+      (s = f.pageToken),
+      u.add(s));
+  }
+  if (
+    (Sn(a.size === o.size && a.size === d, t + "未读全，已暂停显示以免误判"),
+    t === "经营总表")
+  ) {
+    let f = new Set(n.map((p) => p.name));
+    for (let p of [
+      "客户名称",
+      "业务员",
+      "区域",
+      "国家",
+      "年度目标",
+      "累计净额",
+      ...Array.from({ length: 12 }, (h, g) => [
+        g + 1 + "月",
+        g + 1 + "月目标",
+      ]).flat(),
+    ])
+      Sn(f.has(p), "经营总表缺少可读字段「" + p + "」");
+  }
+  return [...a.values()];
+}
+async function aA(e, t = () => {}) {
+  let n = await e.getTableMetaList(),
+    r = Object.fromEntries(n.map((s) => [s.name, s.id])),
+    o = Object.create(null);
+  async function a(s) {
+    Sn(
+      Object.hasOwn(r, s),
+      "无法读取「" + s + "」，请核对当前年度多维表格与访问权限",
+    );
+    let d = await e.getTableById(r[s]);
+    (t(d, r[s]), (o[s] = await Ase(d, s)));
+  }
+  (await a("中心总览"),
+    Sn(o.中心总览.length === 1, "中心总览应为一条年度记录"));
+  let u = Number(Nn(o.中心总览[0].经营年度).match(/202[67]/)?.[0]);
+  Sn([2026, 2027].includes(u), "请从 2026 或 2027 年经营管理多维表格内打开");
+  const tasks=["经营总表",...Ise.slice(1).filter(x=>x!=="经营总表"),u===2026?"历史调节":"市场任务"];
+  let start=0,finish=0;
+  const worker=async()=>{while(start<tasks.length){const name=tasks[start++]; await a(name);finish++;
+   if(Xt("shell").hidden)ece("读取与校验 "+finish+" / "+tasks.length+" 张底表 · "+name+" 已读取")
+  }};
+  await Promise.all([worker(),worker(),worker()]);
+  Sn(o.经营总表.length > 0, "经营总表未返回可见记录");
+  // Aggregates are watched immediately. Personal ledgers do not block first paint.
+  const jobs=o.业绩跟踪.map(s=>r[Nn(s.业务员)]).filter(id=>id&&!cx.has(id));
+  let index=0;async function watch(){while(index<jobs.length){let id=jobs[index++];try{t(await e.getTableById(id),id)}catch{}}}
+  if(jobs.length)Promise.all([watch(),watch()]).catch(()=>{});
+  return { y: u, snap: o, ids: r };
+}
+var Ba = (e) => Array.from({ length: 12 }, (t, n) => e(n + 1, n)),
+  ho = (e) => {
+    let t = Nn(e).replace(/[,，￥¥\s]/g, "");
+    if (!t || ["∅", "—", "--", "null", "None", "[]"].includes(t)) return null;
+    let n = Number(t.replace(/[%％]$/, ""));
+    return (
+      Sn(Number.isFinite(n), "金额或比例尚未计算完成"),
+      /[%％]$/.test(t) ? n / 100 : n
+    );
+  },
+  Yt = (e, t) => {
+    let n = ho(e[t]);
+    return n == null ? null : +(n / 1e4).toFixed(8);
+  },
+  Vs = (e, t) => {
+    let n = ho(e[t]);
+    return n == null ? null : n * 100;
+  },
+  Lu = (e, t) => (e != null && t > 0 ? (100 * e) / t : null),
+  e0 = (e, t) => (e != null && t > 0 ? 100 * (e / t - 1) : null),
+  Rn = (e, t = (n) => n) => {
+    let n = e.map(t).filter((r) => r != null);
+    return n.length ? +n.reduce((r, o) => r + o, 0).toFixed(8) : null;
+  },
+  t0 = (e) => Number(e.月序 || Nn(e.月份).replace("月", "")),
+  mr = (e, t) => (t ? e : null);
+function oo(e, t, n) {
+  Sn(
+    Math.abs((e ?? 0) - (t ?? 0)) < 5e-6,
+    n + "合计不符，请等待底表计算或核对可见范围",
+  );
+}
+function lA(e, t) {
+  let n = [...e].sort((r, o) => t0(r) - t0(o));
+  return (
+    Sn(n.length === 12 && n.every((r, o) => t0(r) === o + 1), t + "月份不完整"),
+    n
+  );
+}
+function Mse(e) {
+  let t = e.财务对照[0];
+  Sn(t, "缺少财务对照");
+  let n = +t.财务月份 || 0,
+    r = +t.同比截至月 || 0,
+    o = +t.对账截至月 || 0,
+    a = lA(e.财务月报, "财务").map((s) => ({
+      month: t0(s),
+      amt: Yt(s, "渠道销售额"),
+      qty: Yt(s, "渠道销量"),
+      dept: Yt(s, "部门销售额"),
+      priorAmt: Yt(s, "上年渠道额"),
+      priorQty: Yt(s, "上年渠道量"),
+      priorDept: Yt(s, "上年部门额"),
+    })),
+    u = r
+      ? a.slice(0, r)
+      : a.filter((s) => s.priorAmt != null && s.priorQty != null);
+  return {
+    month: n,
+    compare: r,
+    recon: o,
+    months: a,
+    amt: mr(Yt(t, "渠道累计额"), n),
+    qty: mr(Yt(t, "渠道累计量"), n),
+    dept: Yt(t, "部门累计额"),
+    priorAmt: Rn(u, (s) => s.priorAmt),
+    priorQty: Rn(u, (s) => s.priorQty),
+    amtYoy: mr(Vs(t, "渠道额同比"), r),
+    qtyYoy: mr(Vs(t, "渠道量同比"), r),
+    business: mr(Yt(t, "同期间业务额"), o),
+    diff: mr(Yt(t, "差额"), o),
+  };
+}
+function uA({ y: e, snap: t, ids: n }) {
+  let r = e === 2026,
+    o = t.中心总览[0],
+    a = ho(o.统计月) || 0;
+  Sn(Number.isInteger(a) && a >= 0 && a <= 12, "统计月有误");
+  let u = t.经营总表.filter(($) => Nn($.客户名称) && Nn($.客户名称) !== "∅");
+  (Sn(u.length > 0, "具名记录未能读取，请核查底表可见范围"),
+    Sn(
+      !t.经营总表.some(
+        ($) =>
+          (!Nn($.客户名称) || Nn($.客户名称) === "∅") &&
+          Nn($.账本明细)
+            .split("␟")
+            .slice(7)
+            .some((M) => M && M !== "∅"),
+      ),
+      "经营总表有金额未关联客户，请补客户名称",
+    ));
+  let s = u.map(($) => {
+      let M = Yt($, "年度目标"),
+        N = mr(Yt($, "累计净额"), a),
+        P = Yt($, e - 1 + "净额"),
+        T = Nn($.账本明细).split("␟");
+      Sn(T.length === 19, "经营总表的账本明细不完整，无法区分未填和零");
+      let L = Ba((Y, H) => +!["", "∅"].includes(T[7 + H].trim())),
+        W = Nn($.国家),
+        q = Ba((Y) => Yt($, Y + "月目标")),
+        V = Ba((Y) => (r ? null : Yt($, e - 1 + "年" + Y + "月"))),
+        U = Ba((Y, H) => {
+          if (Y > a || !L[H]) return null;
+          let J = Yt($, Y + "月"),
+            R = ho(T[7 + H]);
+          return (
+            Sn(
+              J !== null && R !== null && Math.abs(J * 1e4 - R) < 0.01,
+              "经营总表与账本月实绩尚未同步",
+            ),
+            J
+          );
+        });
+      return (
+        a && oo(N, Rn(U), "客户月度与累计"),
+        {
+          name: Nn($.客户名称),
+          owner: Nn($.业务员),
+          region: Nn($.区域),
+          country: W,
+          billing: Nn($.汇总国家) || W || "待分国家",
+          level: Nn($.等级),
+          kind: Nn($.客户属性),
+          year: ho($.首单年),
+          type: Nn($.类型),
+          format: Nn($.业态),
+          source: Nn($.来源),
+          key: Nn($.客户编号),
+          target: M,
+          actual: N,
+          prior: P,
+          rate: Lu(N, M),
+          yoy: mr(e0(N, P), a === 12),
+          monthly: { t: q, a: U, p: V },
+          lastDec: V[11],
+          posted: L,
+          dateConflict: [2024, 2025, 2026].some(
+            (Y) => Y < e && Y < ho($.首单年) && ho($[Y + "净额"]) > 0,
+          ),
+        }
+      );
+    }),
+    d = (t.市场任务 || []).map(($) => ({
+      name: Nn($.市场),
+      kind: Nn($.客户属性),
+      country: Nn($.国家),
+      region: Nn($.区域),
+      target: Yt($, "年度目标"),
+      t: Ba((M) => Yt($, M + "月目标")),
+    })),
+    f = (t.历史调节 || []).map(($) => ({
+      owner: Nn($.业务员).replace("中国区待定", "中国区待分"),
+      region: Nn($.区域),
+      t: Ba((M) => Yt($, M + "月目标")),
+      a: Ba((M) => Yt($, M + "月实绩")),
+    })),
+    p = lA(t.月度进度, "经营"),
+    h = p.map(($, M) => {
+      let N = M + 1,
+        P = r ? null : Rn(s, (H) => H.posted[M]),
+        T = r ? N <= a : N <= a && !!P,
+        L = mr(Yt($, "净成交额"), T),
+        W = Yt($, "月目标"),
+        q = mr(Yt($, "上年净额"), !r && N >= 9),
+        V =
+          (r && (N === 1 || N === 9)) ||
+          (!r && M > 0 && !s.some((H) => H.posted[M - 1]))
+            ? null
+            : M > 0
+              ? Yt(p[M - 1], "净成交额")
+              : Yt($, "前月净额"),
+        U = e0(L, V),
+        Y = e0(L, q);
+      T && V != null && M > 0 && oo(V, Yt($, "前月净额"), N + "月环比基数");
+      for (let [H, J] of [
+        ["月达成率", Lu(L, W)],
+        ["同比", Y],
+        ["环比", U],
+      ]) {
+        let R = Vs($, H);
+        R != null &&
+          J != null &&
+          Sn(Math.abs(R - J) < 0.005, N + "月" + H + "与底表不一致");
+      }
+      return {
+        month: N,
+        target: W,
+        actual: L,
+        prior: q,
+        prev: V,
+        adjust: Yt($, "月度调节"),
+        rate: Lu(L, W),
+        yoy: Y,
+        mom: U,
+        ...(r ? {} : { posted: P }),
+      };
+    });
+  function g($, M, N) {
+    return t[$].filter((P) => Nn(P[M])).map((P) => {
+      let T = Nn(P[M]),
+        L = s.filter((j) => j[N] === T),
+        W =
+          r || N === "owner"
+            ? []
+            : d.filter((j) => j[N === "billing" ? "country" : N] === T),
+        q = N === "billing" ? [] : f.filter((j) => j[N] === T),
+        V = (j, D) =>
+          Rn([
+            ...L.map((Z) => Z.monthly[j][D]),
+            ...(j === "t" ? W.map((Z) => Z.t[D]) : []),
+            ...(j === "p" ? [] : q.map((Z) => Z[j][D])),
+          ]),
+        U = Ba((j, D) => V("t", D)),
+        Y = Ba((j, D) => (j > a ? null : V("a", D))),
+        H = Ba((j, D) => V("p", D)),
+        J = mr(Yt(P, "累计净额"), a),
+        R = Yt(P, "年度目标"),
+        ie = !r && N === "billing" && T === "待分国家";
+      return (
+        ie && Sn(R == null, "待分国家目标口径已变，请复核国家表"),
+        {
+          name: T,
+          region: N === "region" ? T : Nn(P.组别),
+          target: R,
+          actual: J,
+          rate: Lu(J, R),
+          prior: Yt(P, "上年可归属") ?? Rn(L, (j) => j.prior),
+          yoy: mr(Vs(P, "可归属同比"), a),
+          count: mr(ho(P.成交户数), a),
+          newCount: mr(ho(P.增量成交户), a),
+          new: mr(
+            Rn(
+              L.filter((j) => j.kind === "增量"),
+              (j) => j.actual,
+            ),
+            a,
+          ),
+          adjust: Yt(P, "实绩调节"),
+          named: Yt(P, "本年可归属") ?? Rn(L, (j) => j.actual),
+          planned: Yt(P, "已分解目标"),
+          monthly: { t: U, a: Y, p: H },
+          lastDec: H[11],
+          pending: ie,
+          ...(r
+            ? {}
+            : { posted: Ba((j, D) => Rn(L, (Z) => Z.posted[D]) || 0) }),
+        }
+      );
+    });
+  }
+  let v = g("区域进度", "区域", "region"),
+    x = g("业绩跟踪", "业务员", "owner"),
+    w = g("国家进度", "国家", "billing"),
+    S = t.客户留存
+      .map(($) => {
+        let M = ho($.客户基数),
+          N = ho($.当年成交基数) || null,
+          P = mr(ho($.复购户数), a),
+          T = mr(ho($.成交口径复购户), a && N);
+        return {
+          year: ho($.首单年),
+          base: M,
+          kept: P,
+          activeBase: N,
+          activeKept: T,
+          actual: mr(Yt($, "累计净额"), a),
+          rate: Lu(P, M),
+          activeRate: Lu(T, N),
+        };
+      })
+      .sort(($, M) => $.year - M.year),
+    y = Yt(o, "年度目标"),
+    k = mr(Yt(o, "累计净额"), a),
+    C = r ? y : mr(Yt(o, "累计目标"), a),
+    F = {
+      target: y,
+      actual: k,
+      month: a,
+      prior: Yt(o, r ? "上年总览" : "上年实绩"),
+      rate: Lu(k, y),
+      yoy: mr(Vs(o, r ? "年度同比" : "累计同比"), a),
+      gap: Yt(o, "目标缺口"),
+      planned: Rn(h, ($) => $.target),
+      ytdTarget: C,
+      ytdRate: Lu(k, C),
+      old: mr(Yt(o, "存量净额"), a),
+      new: mr(Yt(o, "增量净额"), a),
+      count: mr(ho(o.成交户数), a),
+      newCount: mr(ho(o.增量成交户), a),
+      unphased: Yt(o, "未拆额"),
+      adjust: Yt(o, "调节净额"),
+      named: Yt(o, "客户可归属") ?? Rn(s, ($) => $.actual),
+      lastDec: r ? null : h[0].prev,
+    };
+  (Sn(v.length === 4 && x.length && w.length && y > 0, "中心或大区数据不完整"),
+    oo(
+      y,
+      Rn(v, ($) => $.target),
+      "区域年度目标",
+    ),
+    r
+      ? oo(y, F.planned + (Yt(o, "未拆目标") || 0), "年度目标与已拆及待拆")
+      : (oo(
+          F.planned,
+          Rn(s, ($) => $.target) + Rn(d, ($) => $.target),
+          "月度拆分与客户及市场任务",
+        ),
+        oo(
+          F.planned,
+          Rn(w, ($) => $.target) +
+            (Rn(w.find(($) => $.pending)?.monthly.t || []) || 0),
+          "国家已分与待分目标",
+        )));
+  for (let $ of S) {
+    let M = s.filter((N) => N.year === $.year);
+    if (
+      (Sn($.base === M.length, "客户留存的首单年基数不一致"),
+      a &&
+        Sn(
+          $.kept === M.filter((N) => N.actual > 0).length,
+          "客户留存的首单复购户数不一致",
+        ),
+      $.activeBase != null)
+    ) {
+      let N = u.filter((P) => ho(P[$.year + "净额"]) > 0);
+      (Sn(N.length === $.activeBase, "客户留存的成交年份基数不一致"),
+        a &&
+          Sn(
+            $.activeKept === N.filter((P) => ho(P.累计净额) > 0).length,
+            "客户留存的成交复购户数不一致",
+          ));
+    }
+  }
+  (a &&
+    (oo(
+      k,
+      Rn(v, ($) => $.actual),
+      "区域实绩",
+    ),
+    oo(
+      k,
+      Rn(x, ($) => $.actual),
+      "业务员实绩",
+    ),
+    oo(k, (Rn(h, ($) => $.actual) || 0) + (F.unphased || 0), "年度实绩"),
+    Vs(o, "年度达成率") != null &&
+      Sn(
+        Math.abs(Vs(o, "年度达成率") - F.rate) < 0.005,
+        "年度达成率与底表不一致",
+      )),
+    h.forEach(($, M) => {
+      let N = r ? [v, x] : [v, w];
+      for (let P of N)
+        (oo(
+          $.target,
+          Rn(P, (T) => T.monthly.t[M]),
+          $.month + "月目标",
+        ),
+          oo(
+            $.actual,
+            Rn(P, (T) => T.monthly.a[M]),
+            $.month + "月净成交",
+          ));
+      r ||
+        oo(
+          $.target,
+          (Rn(x, (P) => P.monthly.t[M]) || 0) + (Rn(d, (P) => P.t[M]) || 0),
+          $.month + "月到户及市场任务",
+        );
+    }));
+  let A = Mse(t);
+  if (
+    (Sn(
+      Number.isInteger(A.month) && A.month >= 0 && A.month <= 12,
+      "财务月份有误",
+    ),
+    A.month)
+  ) {
+    let $ = A.months.slice(0, A.month);
+    (oo(
+      A.amt,
+      Rn($, (N) => N.amt),
+      "财务月度出货额",
+    ),
+      oo(
+        A.qty,
+        Rn($, (N) => N.qty),
+        "财务月度出货量",
+      ));
+    let M = $.slice(0, A.compare);
+    if (A.compare)
+      for (let [N, P, T] of [
+        ["amt", "priorAmt", "amtYoy"],
+        ["qty", "priorQty", "qtyYoy"],
+      ]) {
+        let L = e0(
+          Rn(M, (W) => W[N]),
+          Rn(M, (W) => W[P]),
+        );
+        L != null &&
+          A[T] != null &&
+          Sn(Math.abs(L - A[T]) < 0.005, "财务出货同比与同期数据不一致");
+      }
+    (A.recon &&
+      (oo(
+        A.dept,
+        Rn(A.months.slice(0, A.recon), (N) => N.dept),
+        "财务部门同期金额",
+      ),
+      oo(
+        A.business,
+        (Rn(h.slice(0, A.recon), (N) => N.actual) || 0) +
+          ((r && A.recon >= 8 && F.unphased) || 0),
+        "财务对账同期业务净额",
+      )),
+      A.recon &&
+        A.recon === A.month &&
+        A.business != null &&
+        A.dept != null &&
+        oo(A.business - A.dept, A.diff, "财务与业务差额"));
+  }
+  if (a) {
+    let $ = Rn(s, (M) => M.actual);
+    (oo($ + (F.adjust || 0), k, "具名客户及历史调节"),
+      oo(
+        $,
+        Rn(w, (M) => M.actual),
+        "国家可归属实绩",
+      ),
+      Sn(
+        s.filter((M) => M.actual > 0).length === F.count,
+        "客户成交户数尚未同步，请稍后刷新",
+      ));
+  }
+  let E = new Set(s.map(($) => $.key).filter(Boolean));
+  return (
+    E.size && Sn(E.size === s.length, "客户编号存在空值或重复，请检查经营总表"),
+    {
+      center: F,
+      months: h,
+      regions: v,
+      people: x,
+      nations: w,
+      customers: s,
+      finance: A,
+      cohorts: S,
+      pool: d,
+      adjust: f,
+      links: n,
+    }
+  );
+}
+// Management views use the current Base and inherit the viewer's existing access.
+// Never cache business records outside the plugin, or send them to the static host.
+const dashState = {zone:"", rep:"", search:"", market:"", dim:"", value:"", trend:"", fee:{month:0,region:"",owner:"",customer:"",type:"",currency:"",entry:""}};
+const option=(v,label,sel)=>'<option value="'+Dn(v)+'"'+(String(v)===String(sel)?' selected':'')+'>'+Dn(label)+'</option>';
+const distinct=x=>[...new Set(x.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+const sumKnown=(items,fn=x=>x)=>{let a=items.map(fn).filter(Je);return a.length?a.reduce((x,y)=>x+(+y),0):null};
+const precise=x=>Je(x)?(+x).toLocaleString("zh-CN",{maximumFractionDigits:4}):"—";
+const numCell=(s,t)=>'<span class="dt-num" title="'+Dn(t||'')+'">'+precise(s)+'</span>';
+const dBtn=(field,value,label,cls="")=>'<button class="dlink '+cls+'" data-review="'+field+'" data-val="'+Dn(value)+'">'+Dn(label)+'</button>';
+const dSelect=(field,values,sel,label,clear=true)=>'<label>'+Dn(label)+'<select data-field="'+field+'" aria-label="'+Dn(label)+'">'+(clear?option("","全部",sel):"")+values.map(x=>Array.isArray(x)?option(x[0],x[1],sel):option(x,x,sel)).join("")+'</select></label>';
+const pane=(title,sub,html,cls="")=>'<section class="box dpanel '+cls+'"><div class="h"><b>'+title+'</b><div class="sub">'+sub+'</div></div><div class="dscroll">'+html+'</div></section>';
+const badge=(text,active)=>'<span class="dtag '+(active?'active':'')+'">'+Dn(text)+'</span>';
+const isPending=n=>/待分|待交接|未分配/.test(n);
+const hasPost=c=>c.posted?.some(Boolean);
+const currentNet=c=>rn===2026||hasPost(c)?c.actual:null;
+const cGroup=(rows,fn)=>{let m=new Map;for(let c of rows){let k=fn(c)||"未分类";if(!m.has(k))m.set(k,[]);m.get(k).push(c)}return [...m]};
+const feeLink=value=>{
+ let links=[];
+ function add(o){if(!o)return;if(Array.isArray(o))return o.forEach(add);
+ if(typeof o==="object"){for(const k of ["recordId","recordIds","record_id","link_record_ids","record_ids","value","linkRecordIds","id"])if(o[k])add(o[k]);}
+ else if(typeof o==="string"&&/^rec[a-z0-9]+$/i.test(o))links.push(o)}
+ add(value);return [...new Set(links)]
+};
+async function fetchExpenses(base,info,listen){
+ const {ids,snap}=info, names=distinct([...snap.业绩跟踪.map(r=>Nn(r.业务员)).filter(x=>!isPending(x)),...Object.keys(ids).filter(x=>/^费用明细\s*[-－—]/.test(x)).map(x=>x.replace(/^费用明细\s*[-－—]\s*/,''))]);
+ const coverage=[],entries=[];
+ let cursor=0;
+ async function next(){while(cursor<names.length){
+   let owner=names[cursor++], region=Nn(snap.业绩跟踪.find(r=>Nn(r.业务员)===owner)?.组别),name=Object.keys(ids).find(k=>/^费用明细\s*[-－—]/.test(k)&&k.replace(/^费用明细\s*[-－—]\s*/,"")===owner);
+   const meta={owner,region,status:"未建表或不可见",count:null,filled:0,button:null,linked:false};
+   coverage.push(meta);
+   if(!name)continue;
+   try{
+    const table=await base.getTableById(ids[name]);listen(table,ids[name]);
+    const fields=await table.getFieldMetaList(),ln=fields.find(f=>f.name==="客户关联");
+    if(!ln||!["费用类型","费用金额","所属月份"].every(n=>fields.some(f=>f.name===n))){meta.status="缺必要字段";continue}
+    meta.types=(fields.find(x=>x.name==="费用类型")?.property?.options||[]).map(o=>o.name);const linkTarget=ln.property?.tableId||ln.property?.table_id||ln.property?.linkedTableId;
+    if(linkTarget&&linkTarget!==ids[owner]){meta.status="关联表不符";continue}
+    const rows=await Ase(table,name), work=rows.filter(r=>["费用金额","费用类型","所属月份","客户关联","明细","备注","币种"].some(k=>Nn(r[k]))||r._links?.length);
+    let map=new Map(),ledgerOk=false;
+    try {
+      if(!ids[owner])throw Error();
+      const ledger=await base.getTableById(ids[owner]);listen(ledger,ids[owner]);
+      const columns=await ledger.getFieldMetaList();
+      meta.button=columns.some(x=>x.name==="费用发生"&&(x.type===3001||String(x.type).toLowerCase()==="button"||x.uiType==="Button"));
+      meta.linked=!!linkTarget||columns.some(x=>(x.property?.tableId||x.property?.table_id)===ids[name]);
+      if(work.length){const personal=await Ase(ledger,owner);map=new Map(personal.map(r=>[r._rid,r]));}
+      ledgerOk=true;
+    }catch{}
+    meta.count=work.length;
+    meta.status=!ledgerOk?"手工账不可读":!meta.linked?"关联待复核":meta.button?"有按钮 · 权限待验":"已关联 · 未见按钮";
+    for(let r of work){
+      const linked=r._links||[], customer=linked.length===1?map.get(linked[0]):null;
+      const custName=Nn(customer?.客户名称), key=Nn(customer?.客户编号), type=Nn(r.费用类型)||"未填写类型", amount=ho(r.费用金额);
+      const match=/^(?:2027[年\/-])?0?([1-9]|1[0-2])月?$/.exec(Nn(r.所属月份));
+      const month=match?+match[1]:0, rawCur=Nn(r.币种||r.货币||r.费用币种).toUpperCase();
+      let currency=({人民币:"CNY",美元:"USD",欧元:"EUR",港币:"HKD",英镑:"GBP",RMB:"CNY"})[rawCur]||rawCur||"币种待核";
+      const valid=!!month&&Je(amount)&&currency!=="币种待核";
+      if(valid&&custName&&Nn(r.费用类型))meta.filled++;
+      entries.push({id:r._rid, owner,region:Nn(customer?.区域)||region||"未分区",customer:custName||"客户待核",key:key||"待核/"+r._rid,type,month,amount,currency,group:classifyExpense(type),detail:Nn(r.明细||r.备注||r.费用说明),valid,table:ids[name],matched:!!custName})
+    }
+   }catch{meta.status="明细不可读";meta.count=null}
+ }}
+ await Promise.all([next(),next(),next()]);
+ return {entries:entries.sort((a,b)=>b.month-a.month||a.id.localeCompare(b.id)),coverage:coverage.sort((a,b)=>a.owner.localeCompare(b.owner))};
+}
+function classifyExpense(type){
+ if(["MDF","年度返利","返利","快闪活动","陈列/物料支持","样品/试用支持","展会/市场活动","渠道培训","KOL/红人探店","促销支持","联合活动","探店"].includes(type))return "主动";
+ if(["客诉/质量赔偿","客诉赔偿","质量赔偿","质量问题赔偿","赔偿贴补","贴补"].includes(type))return "被动";
+ return "未归类";
+}
+function drillButton(scope,value,label){return rn===2027?dBtn(scope,value,label,'route'):Dn(label)}
+function bookTable(rows){
+ return wi(["客户","负责人","大区","国家 / 地区","类型","业态","拆解目标","已填净额","达成率"],rows.map(c=>[
+ dBtn('profile',c.key,c.name),Dn(c.owner),Dn(c.region),Dn(c.country||"待补"),Dn(c.type||"未分类"),Dn(c.format||"未分类"),precise(c.target),precise(currentNet(c)),Vn(rr(currentNet(c),c.target))]),["20%","10%","7%","10%","13%","14%","9%","9%","8%"]);
+}
+function annualDrill(d){
+ let {zone,rep,search}=dashState,q=d.customers.filter(c=>(!zone||c.region===zone)&&(!rep||c.owner===rep)),m=d.pool.filter(x=>!zone||x.region===zone),posted=q.filter(hasPost);
+ let body=rep?bookTable(q.filter(c=>[c.key,c.name,c.country].join(' ').toLowerCase().includes(search.toLowerCase()))):
+ wi(["负责人 / 待交接账","具名户数","已填户数","客户年目标","已填净额","年达成率","目标余额","查看"],d.people.filter(p=>p.region===zone||q.some(c=>c.owner===p.name)).map(p=>{
+ let rows=q.filter(c=>c.owner===p.name),a=sumKnown(rows,currentNet),g=sumKnown(rows,c=>c.target);
+ return [dBtn('rep',p.name,p.name,'route'),rows.length,rows.filter(hasPost).length,precise(g),precise(a),Vn(rr(a,g)),precise(Jw(g,a)),dBtn('rep',p.name,'查看客户 ↗')]}));
+ let total=Sr(q,'target'),net=sumKnown(q,currentNet);
+ return '<div class="dbar">'+dBtn('back','all',vA[0][ni])+' › '+(zone?dBtn("zone",zone,zone+"团队"):"全部大区")+(rep?' › <strong>'+Dn(rep)+'</strong>':'')+'<span class="spacer"></span>'+(rep?'<input id="annual-search" placeholder="查客户、编号、国家" value="'+Dn(search)+'" aria-label="查客户">':'')+dBtn("back",rep&&zone?"team":"all","← 返回")+'</div>'+
+ Cl([["具名客户",q.length,"户","已填 "+posted.length+" 户"],["到户拆解",total,"万元",rep?"按客户所在大区归集":"另有市场任务 "+precise(Sr(m,"target"))+" 万元"],["已填净成交",net,"万元","未填不计作零"],["到户年达成率",rr(net,total),"%","净成交 ÷ 到户拆解目标"]])+
+ pane(rep?'客户明细':'区域团队',rep?'点客户看逐月目标与实绩':'点负责人查看客户 · 保留跨区业务员',body,'dlist');
+}
+function currentPlan(d){
+ const c=d.center;
+ for(let r of [c,...d.regions]){
+  let list=d.customers.filter(x=>r===c||x.region===r.name), jobs=d.pool.filter(x=>r===c||x.region===r.name);
+  let plan=[...list,...jobs].reduce((s,x)=>s+(sumKnown(x.monthly?.t||x.t)||0),0);
+  if(r===c)oo(plan,c.planned,'已拆任务逐月汇总');
+  r.assigned=r.target;r.target=+plan.toFixed(6);r.rate=rr(r.actual,r.target);r.gap=Jw(r.target,r.actual);
+ }
+ return d;
+}
+function feeView(d){
+ const f=dashState.fee,{coverage,entries}=d.fees||{coverage:[],entries:[]};
+ const month=f.month||Math.max(1,d.center.month||0,...entries.map(x=>x.month));
+ let cohort=entries.filter(x=>["owner","region","type","customer","currency"].every(k=>!f[k]||f[k]===(k==="customer"?x.key:x[k]))), year=cohort.filter(x=>x.month&&x.month<=month),period=year.filter(x=>x.month===month);
+ const bar='<div class="dbar feeBar">'+dSelect('f.month',Ba(i=>[i,i+' 月']),month,'截止月',false)+
+ dSelect('f.region',distinct([...d.regions.map(x=>x.name),...entries.map(x=>x.region)]),f.region,'大区')+
+ dSelect('f.owner',distinct(coverage.map(x=>x.owner)),f.owner,'负责人')+
+ dSelect('f.customer',[...new Map(entries.map(x=>[x.key,x.customer+" · "+x.owner+" · "+x.key])).entries()],f.customer,'客户')+
+ dSelect('f.type',distinct([...entries.map(x=>x.type),...coverage.flatMap(x=>x.types||[])]),f.type,'费用类型')+
+ dSelect('f.currency',distinct(entries.map(x=>x.currency)),f.currency,'币种')+
+ dBtn('clearFee','','重置')+'<span class="spacer"></span>'+dBtn('coverage','',coverage.filter(x=>x.button&&x.linked).length+'/'+coverage.length+' 有入口 · '+coverage.filter(x=>x.count>0).length+' 人已填 ↗')+'</div>';
+ const money=rows=>cGroup(rows.filter(x=>x.valid),x=>x.currency).map(([c,list])=>[c,list.reduce((s,x)=>s+Math.round(x.amount*100),0)/100]);
+ const formatMoney=([k,v])=>Dn(k)+' '+v.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const card=(title,list,hue,desc)=>{
+  const byCur=money(list),pending=list.filter(x=>!x.valid).length;
+  return '<article class="metric fcard" style="--ink:'+hue+'"><div class="label">'+title+'</div><div class="fmoney">'+(byCur.map(x=>'<div>'+formatMoney(x)+'</div>').join('')||'—')+'</div><div class="hint">'+desc+' · '+(pending?pending+' 笔待核，未计':list.length?list.length+' 笔':'未填或无匹配')+'</div></article>'
+ };
+ const cards='<div class="band">'+[card('本月费用',period,Jn,month+" 月"),card("年度累计",year,qr,"1–"+month+" 月"),card("主动营销支持",year.filter(x=>x.group==="主动"),wl,"1–"+month+" 月"),card("被动费用",year.filter(x=>x.group==="被动"),"#ffbe83","1–"+month+" 月")].join("")+'</div>';
+ let groups=["主动","被动","未归类"],colors=[Jn,"#ffc194","#a9afd0"];
+ const blank=msg=>'<div class="dzero">'+msg+'</div>';
+ const curves=money(year).map(([cur])=>{
+   let known=year.filter(x=>x.currency===cur&&x.valid);
+   let ticks=Array.from({length:month},(_,j)=>groups.map(g=>money(known.filter(x=>x.month===j+1&&x.group===g))[0]?.[1]??null)),max=Math.max(0.01,...ticks.flat().map(x=>Math.abs(x||0)));
+   return '<div class="trend"><strong>'+Dn(cur)+'</strong><div class="months">'+ticks.map((row,j)=>'<div class="mo"><div class="bars">'+row.map((v,i)=>'<div class="bar" title="'+Dn(groups[i]+' · '+(v==null?'未填':formatMoney([cur,v])))+'" style="height:'+(v==null?0:Math.max(2,Math.abs(v)/max*90))+'%;background:'+colors[i]+(v<0?';opacity:.52':'')+'"></div>').join('')+'</div><div>'+ (j+1)+'月</div><small>'+precise(sumKnown(row))+'</small></div>').join('')+'</div></div>';
+ }).join('');
+ const dist=cGroup(year,x=>x.type).map(([k,v])=>[dBtn("feeType",k,k),classifyExpense(k),v.length,money(v).map(formatMoney).join('<br>')||'—',v.filter(x=>!x.valid).length]);
+ let charts='<div class="dgrid feesCharts">'+pane("月度趋势",groups.map((x,i)=>qs('● '+x,colors[i])).join('　'),curves||blank(year.length?'暂无可按币种汇总的金额':'暂无填报记录，未按零绘制'))+pane("费用类型分布","1–"+month+" 月 · 点类型筛选",dist.length?wi(["实际类型","分类","笔数","原币金额","待核"],dist,["32%","16%","12%","26%","14%"]):blank("等待有效费用明细"))+'</div>';
+ const show=cohort.filter(x=>!x.month||x.month<=month);
+ let ledger=wi(["客户","负责人","大区","实际类型","分类","月份","原币金额","明细 / 待核原因"],show.map((x,i)=>[
+ dBtn("feeCust",x.key,x.customer),Dn(x.owner),Dn(x.region),dBtn("feeType",x.type,x.type),x.group,x.month?x.month+" 月":"待核",x.currency==="币种待核"?precise(x.amount)+" · 待核":Je(x.amount)?formatMoney([x.currency,x.amount]):"待填",dBtn('feeDetail',x.id,(!x.matched?"核对客户 · ":"")+(!x.month?"核对月份 · ":"")+(x.currency==="币种待核"?"缺币种 · ":"")+(x.detail||"查看记录 ↗"))]),["20%","10%","8%","15%","8%","7%","14%","18%"]);
+ return bar+cards+charts+pane("客户费用台账　<span class='tiny'>1–"+month+" 月及月份待核</span>",show.length+" 笔 · 金额按原币单位，未标币种仅列原值 · 当年未归类 "+year.filter(x=>x.group==="未归类").length+" 笔",show.length?ledger:blank('本筛选范围暂无费用记录。空白行、未配置和未填报均不作零费用。'),'dlist');
+}
+function showExpenseInfo(d,id){
+ let x=d.fees.entries.find(r=>r.id===id),list=d.fees.coverage;
+ let html=x?'<p>'+Dn(x.customer)+'　'+Dn(x.owner)+'　'+Dn(x.region)+'　'+(x.month?x.month+' 月':'月份待核')+'</p><p>'+Dn(x.type)+'　'+x.group+'　'+precise(x.amount)+' '+Dn(x.currency)+'</p><p>'+Dn(x.detail||'原始记录未提供补充说明')+'</p><p>关联编号 '+Dn(x.key)+'　明细记录 '+Dn(x.id)+'</p><a href="#" data-table="'+Dn(x.table)+'">打开原费用明细 ↗</a>':
+ wi(["负责人","组别","关联与入口","非空记录","可按币种汇总且要素完整"],list.map(x=>[Dn(x.owner),Dn(x.region),Dn(x.status),x.count==null?'不可核':x.count||'未填',x.count?x.filled:'—']))+
+ '<p>按本人手工账的费用发生按钮与明细关联检查结构。填写权限和本人提交需另行验证。空白行不计笔数，跨区费用按关联客户所在大区归集。</p><p>主动含 MDF、返利、快闪、陈列、样品、展会、培训、探店及促销。客诉或质量赔偿、贴补计被动。运费等用途不明的项目保留未归类。未知币种不汇总。月份按本年度的所属月份读取。</p>';
+ let card=document.createElement('div');card.id='monthDetails';card.className='detailBackdrop';
+ card.innerHTML='<div class="detailCard reviewModal" role="dialog" aria-modal="true"><div class="flex"><h2>'+(x?"费用明细":"费用配置与填写覆盖")+'</h2><button class="close" data-close="true" aria-label="关闭">×</button></div>'+html+'</div>';Xt("stage").appendChild(card);card.querySelector("button").focus()
+}
+const refLink=(url,title)=>'<a target="_blank" rel="noopener noreferrer" href="'+Dn(url)+'">'+Dn(title)+' ↗</a>';
+const regionalTrends="https://www.circana.com/post/circana-reveals-regional-toy-market-dynamics-across-europe-the-americas-and-asia-pacific";
+const contextRefs=[
+ ["全球","1,230 亿美元","2025 年全球玩具销售额，增长 8%。2026 年上半年监测市场销售额增长 14%，两组样本不同。","Circana · 2026 年 6 月","https://www.circana.com/post/global-toy-market-hits-123b-as-play-expands-across-ages-and-markets"],
+ ["欧洲","约 240 美元","2025 年 10 岁以下儿童人均年玩具支出。书店与礼赠渠道可跟踪家庭客群的套装转化。","Circana · 2026 年 8 月",regionalTrends],
+ ["美洲","43 亿美元","2025 年美国拼搭类玩具监测零售额，增长 15%。美国数据不外推整个美洲。","美国玩具协会 / Circana","https://www.toyassociation.org/ta/toys/research-and-data/data/us-sales-data.aspx"],
+ ["亚太","拼搭类销售额居首","澳大利亚玩具市场，Circana 2026 年 8 月报告。建议分别观察模型店与书店的补货表现。","Circana · 2026 年 8 月",regionalTrends],
+ ["中国","1,035.3 亿元","2025 年国内玩具零售额（不含潮玩），增长 5.8%。渠道比较需区分潮玩与传统玩具。","中国玩协 · 2026 白皮书","https://www.toy-cta.org/detail?id=37582"]
+];
+const rivals=[
+ ["Rolife","TGB07 书店","以经典书店场景和文学题材切入书架陈列。","比较书店渠道样品点亮、题材陈列和套装转化。","https://www.rolifeonline.com/products/rolife-bookstore-book-nook-tgb07"],
+ ["Tonecheer","智能书立系列","以传感互动增加拼装后的体验。","比较互动演示、门店试用、装配反馈和售后成本。","https://tonecheer.net/collections/book-nooks"]
+];
+function contextView(z){
+ const list=contextRefs.filter(x=>!z||x[0]==="全球"||x[0]===z);
+ return '<div class="dgrid reading">'+pane("市场大盘","历史公开资料 · 不代表本公司收入或书立市场规模",list.map(([a,b,c,l,url])=>'<div class="story"><b>'+a+'　'+b+'</b><p>'+c+'</p>'+refLink(url,l)+'</div>').join(''))+pane("竞品与渠道观察","品牌官网产品信息 · 无可核实区域销量",rivals.map(([a,b,c,l,url])=>'<div class="story"><b>'+a+'　'+b+'</b><p>'+c+'</p><p>跟踪建议　'+l+'</p>'+refLink(url,'产品来源')+'</div>').join('')+'<div class="story"><b>区域复核</b><p>所选范围　'+Dn(z||"全球")+'。按区域比较下方客户类型、渠道业态和可比净增减。竞品公开商品页不能证明当地铺货、销量或份额。</p>'+refLink(regionalTrends,"区域市场报告")+'</div>')+'</div>';
+}
+function comparable(list){
+ let delta=0,n=0,submitted=0;
+ for(let c of list)c.monthly.a.forEach((a,i)=>{if(Je(a)){submitted++;if(Je(c.monthly.p[i])){delta+=a-c.monthly.p[i];n++}}});
+ return {delta:n?+delta.toFixed(6):null,n,submitted};
+}
+function marketView(d){
+ const state=dashState,z=state.market,all=d.customers.filter(c=>!z||c.region===z),pool=d.pool.filter(c=>!z||c.region===z);
+ const bar='<div class="dbar">'+dSelect("market",d.regions.map(x=>x.name),z,"大区")+d.regions.map(x=>dBtn("market",x.name,x.name,x.name===z?'active':'')).join('')+dBtn('market','','全球',!z?'active':'')+'<span class="spacer"></span>'+(ni===2?dSelect("trend",["增量市场","存量持平","减量市场","待核"],state.trend,"净变化"):"")+badge(all.filter(hasPost).length+' / '+all.length+' 户已填',true)+'</div>';
+ if(ni===3)return bar+contextView(z);
+ const total=sumKnown(all,currentNet),growth=comparable(all),newRows=all.filter(c=>c.kind==="增量"),oldRows=all.filter(c=>c.kind==="存量");
+ const cards=Cl([["已填客户净额",total,"万元","截至 "+(d.center.month||"—")+" 月 · 不含未填"],["存量客户净额",sumKnown(oldRows,currentNet),"万元",oldRows.length+" 户存量档案"],["增量客户净额",sumKnown(newRows,currentNet),"万元",newRows.length+" 户增量档案"],["可比净增减",growth.delta,"万元",growth.n+" / "+growth.submitted+" 个已报客户月有同期数"]]);
+ const fn={type:c=>c.type||'未分类',format:c=>c.format||'未分类',country:c=>c.country||'待分国家',region:c=>c.region,kind:c=>c.kind||'待核',new:c=>c.region,old:c=>c.region};
+ if(state.dim){
+ let rows=all.filter(c=>fn[state.dim](c)===state.value&&(state.dim!=='new'||c.kind==='增量')&&(state.dim!=='old'||c.kind==='存量'));
+ return bar+cards+pane(dBtn("clearDim","","← 返回")+'　'+Dn(state.value)+'　'+({type:"类型",format:"业态",country:"市场",region:"大区",old:"存量",new:"增量",kind:"客户属性"}[state.dim]),rows.length+" 户 · 点客户查看逐月明细",bookTable(rows),'dlist')
+ }
+ const structures=(field,label)=>wi([label,"户数","已填","到户目标","净成交","增量客净额","可比增减"],cGroup(all,fn[field]).sort((a,b)=>a[0].localeCompare(b[0],"zh-CN")).map(([k,list])=>[dBtn(field,k,k),list.length,list.filter(hasPost).length,precise(sumKnown(list,c=>c.target)),precise(sumKnown(list,currentNet)),precise(sumKnown(list.filter(c=>c.kind==="增量"),currentNet)),precise(comparable(list).delta)]),['29%','8%','8%','15%','12%','15%','13%']);
+ let body=ni===0?'<div class="dgrid">'+pane("客户类型","保留连锁店、分销商等原标签",structures("type","类型"))+pane("客户业态","多业态以标签组合计一次",structures("format","业态"))+'</div>':'';
+ if(ni===1){
+  let rows=d.regions.filter(r=>!z||r.name===z).map(r=>{let list=all.filter(c=>c.region===r.name),old=list.filter(c=>c.kind==="存量"),fresh=list.filter(c=>c.kind==="增量"),jobs=pool.filter(j=>j.region===r.name);return [dBtn('region',r.name,r.name),dBtn("old",r.name,old.length+" 户"),precise(sumKnown(old,currentNet)),dBtn("new",r.name,fresh.length+" 户"),precise(sumKnown(fresh,currentNet)),list.length-old.length-fresh.length,precise(Sr(list,'target')),precise(Sr(jobs.filter(j=>j.kind==='增量'),'target')),precise(Sr(jobs.filter(j=>j.kind!=='增量'),'target')),precise(comparable(list).delta)]});
+  body='<div class="dstack">'+pane("分大区看存量与增量","按客户属性分组，点户数查客户",wi(["大区","存量","存量净额","增量","增量净额","属性待核","到户目标","开发任务","其他市场任务","可比增减"],rows))+pane("未分摊到客户的市场任务","按市场单列 · 不计入个人业绩",wi(["大区","市场","属性","全年任务","截至统计月目标"],pool.filter(j=>j.target>0).map(j=>[Dn(j.region),Dn(j.name),Dn(j.kind),precise(j.target),precise(sumKnown(j.t.slice(0,d.center.month)))])))+'</div>';
+ }
+ if(ni===2){
+  let groups=cGroup(all,fn.country).map(([k,rows])=>{
+    const g=comparable(rows),status=!g.n||g.n!==g.submitted?"待核":g.delta>0?"增量市场":g.delta<0?"减量市场":"存量持平";
+    return [status,dBtn("country",k,k),Dn(distinct(rows.map(x=>x.region)).join(' / ')),rows.filter(hasPost).length+" / "+rows.length,precise(Sr(rows,"target")),precise(sumKnown(rows,currentNet)),precise(sumKnown(rows.filter(c=>c.kind==="存量"),currentNet)),precise(sumKnown(rows.filter(c=>c.kind==="增量"),currentNet)),g.n+' / '+g.submitted,precise(g.delta)]
+  }).filter(x=>!state.trend||state.trend===x[0]).sort((a,b)=>a[0].localeCompare(b[0],"zh-CN")||a[1].localeCompare(b[1],"zh-CN"));
+  body=pane("全球市场变化","按已填客户同月净额差分增、平、减 · 缺同期列待核，仅反映内部样本",wi(["判定","国家 / 地区","大区","已填 / 总户","到户目标","净成交","存量净额","增量净额","可比 / 已报月","可比净增减"],groups),'dlist');
+ }
+ return bar+cards+body+'<div class="dnote">万元 · 本年与上年均有金额的同客同月才计净增减。未填不推为流失。连锁标签未证明直供。点标签查看客户。</div>';
+}
+let feeSerial=0, feeWaiting=false;
+async function loadFees(data){
+ const gen=++feeSerial;feeWaiting=true;
+ try{
+  const metas=await Hs.base.getTableMetaList();
+  const info={ids:Object.fromEntries(metas.map(x=>[x.name,x.id])),snap:{业绩跟踪:data.people.map(x=>({业务员:x.name,组别:x.region}))}};
+  const out=await fetchExpenses(Hs.base,info,nce);
+  if(gen===feeSerial&&Bo[rn]===data){out.time=new Date().toLocaleTimeString("zh-CN",{hour12:false});data.fees=out;Object.assign(Od,info.ids)}
+ }catch{if(gen===feeSerial)data.feeError=true}
+ finally{if(gen===feeSerial){feeWaiting=false;if(nr===2&&ni===2&&Bo[rn]===data)El()}}
+}
+function feePage(d){
+ if(d.feeError)return '<div class="dzero">费用读取失败，请检查明细表权限后刷新。未计为零。</div>';
+ if(!d.fees){if(!feeWaiting)loadFees(d);return '<div class="dzero">正在核对本人手工账、客户关联与费用明细…</div>'}
+ return feeView(d)
+}
+function reviewContent(d){
+ if(rn===2027){
+  if(nr===0&&(dashState.zone||dashState.rep))return annualDrill(d);
+  if(nr===1)return marketView(d);
+  if(nr===2&&ni===2)return feePage(d)
+ }
+ return ni?Zse(d):[Tse,_se,Bse,Lse][nr](d);
+}
+function reviewEvents(el){
+ let {review:k,val:v}=el.dataset,d=Bo[rn],s=dashState;
+ if(k===undefined)return false;xl();
+ if(k==='profile'){let c=d.customers.find(r=>r.key===v);if(c)gA({src:c},false);return true}
+ if(k==='coverage'||k==='feeDetail'){showExpenseInfo(d,k==='coverage'?null:v);return true}
+ if(k==='zone'||k==='back'){if(k==='zone'||v==='all')s.zone=k==='zone'?v:"";s.rep=s.search=""}
+ if(k==='rep'){s.rep=v;s.search=""}
+ if(k==='market'||k==='clearDim'){if(k==='market')s.market=v;s.dim=s.value=""}
+ if(["type","format","old","new","country","region"].includes(k)){s.dim=k;s.value=v}
+ if(k==="feeType")s.fee.type=v;
+ if(k==="feeCust")s.fee.customer=v;
+ if(k==="clearFee")for(let key in s.fee)s.fee[key]=key==="month"?0:"";
+ El();return true;
+}
+document.addEventListener('click',ev=>{
+ if(rn!==2027)return;
+ let btn=ev.target.closest('button[data-review]');
+ if(!btn&&!ev.target.closest('a,button,input,select')){
+   btn=ev.target.closest('tr,.regionHit')?.querySelector('button.route');
+ }
+ if(btn){ev.preventDefault();ev.stopImmediatePropagation();reviewEvents(btn);return}
+ if(ev.target.closest('[data-subview],[data-page]')){dashState.zone=dashState.rep=dashState.search=dashState.dim=dashState.value=""}
+},true);
+document.addEventListener('change',ev=>{
+ const key=ev.target.dataset.field;if(!key)return;xl();
+ if(key.startsWith('f.'))dashState.fee[key.slice(2)]=key==='f.month'?+ev.target.value:ev.target.value;
+ else{dashState[key]=ev.target.value;dashState.dim=dashState.value=""}
+ El()
+});
+document.addEventListener('focusin',ev=>{if(ev.target.matches('.dbar select,.dbar input'))xl()});
+document.addEventListener('input',ev=>{
+ if(ev.target.id!=='annual-search')return;
+ dashState.search=ev.target.value;let frag=document.createElement('div');frag.innerHTML=annualDrill(Bo[rn]);
+ Xt('view').querySelector('.dlist .dscroll').innerHTML=frag.querySelector('.dlist .dscroll').innerHTML
+});
+
+var Bo = {},
+  Xt = (e) => document.getElementById(e),
+  Jn = "#76ddff",
+  qr = "#439fff",
+  wl = "#8bc8ff",
+  Zl = "#d3f4ff";
+var Wu = [Jn, qr, wl, Zl],
+  Pse = ["经营概览", "客户与市场", "出货与对账", "月度达成"],
+  Dse = matchMedia("(prefers-reduced-motion:reduce)").matches,
+  $p = 0,
+  rn = 2027,
+  nr = 3,
+  ha = !1,
+  ei = 0,
+  sA = 0,
+  Nse = 0,
+  Vu = 0,
+  bd = 0,
+  o0 = 1,
+  Je = (e) => e !== null && e !== "" && e !== void 0 && Number.isFinite(+e),
+  Pt = (e, t = 1) =>
+    Je(e)
+      ? Number(e).toLocaleString("zh-CN", {
+          minimumFractionDigits: t,
+          maximumFractionDigits: t,
+        })
+      : "—",
+  Vn = (e) => (Je(e) ? Pt(e) + "%" : "—"),
+  bi = (e) => Pt(e, 0),
+  Dn = (e) =>
+    String(e ?? "").replace(
+      /[&<>"']/g,
+      (t) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[t],
+    ),
+  Sr = (e, t) => e.reduce((n, r) => n + (+r[t] || 0), 0),
+  rr = (e, t) => (Je(e) && t > 0 ? (e / t) * 100 : null),
+  ri = (e, t) => (Je(e) && Je(t) ? e - t : null),
+  i0 = (e) => Math.max(0, Math.min(100, e || 0)),
+  qs = (e, t) => `<span style="color:${t}">${e}</span>`,
+  ko = (e) => kd(e),
+  Op = (e, t) => `<i class="fill" style="width:${i0(e)}%;--clr:${t}"></i>`,
+  ex = (e, t) => `<div class="rail">${Op(e, t)}</div>`;
+function lr(e, t, n, r = Jn, o = "") {
+  return `<section class="box" style="--tone:${r}"><div class="h"><b>${e}</b><div class="sub">${t}</div></div>${n}${o ? `<div class="hint note">${o}</div>` : ""}</section>`;
+}
+function Xs(e, t, n = "1.52fr 1fr") {
+  return `<div class="row" style="grid-template-columns:${n}">${e + t}</div>`;
+}
+function wi(e, t, n = []) {
+  return t.length
+    ? `<table><thead><tr>${e.map((r, o) => `<th style="width:${n[o] || "auto"}">${r}</th>`).join("")}</tr></thead><tbody>${t.map((r) => `<tr>${r.map((o) => `<td>${o}</td>`).join("")}</tr>`).join("")}</tbody></table>`
+    : '<div class="blank">暂无符合条件的记录</div>';
+}
+function Gs(e, t, n) {
+  return `<div class="smallnav">${e.map((r, o) => `<button data-${t}="${o}" class="${o === n ? "on" : ""}">${r}</button>`).join("")}</div>`;
+}
+function tx(e) {
+  let t = "",
+    n = [];
+  function r() {
+    if (!n.length) return;
+    t += "M" + n[0].join(" ");
+    let o = n.slice(1).map(([u, s], d) => (s - n[d][1]) / (u - n[d][0])),
+      a = n.map((u, s) => {
+        if (!s) return o[0] || 0;
+        if (s === n.length - 1) return o[s - 1] || 0;
+        let d = o[s - 1],
+          f = o[s];
+        return d * f > 0 ? (2 * d * f) / (d + f) : 0;
+      });
+    for (let u = 1; u < n.length; u++) {
+      let [s, d] = n[u - 1],
+        [f, p] = n[u],
+        h = (f - s) / 3;
+      t +=
+        " C" + [s + h, d + a[u - 1] * h, f - h, p - a[u] * h, f, p].join(" ");
+    }
+    n = [];
+  }
+  return (
+    e.forEach((o) => {
+      o ? n.push(o) : r();
+    }),
+    r(),
+    t
+  );
+}
+function kd(e, t = !0, n = !0) {
+  if (!Je(e)) return '<span class="muted">—</span>';
+  let r = Math.abs(e),
+    o = r > 0 && r < 1 ? 2 : 1,
+    a = r > 0 && r < 0.005 ? "&lt;0.01" : Pt(r, o);
+  return (
+    '<span class="move ' +
+    (e > 0 ? "up" : e < 0 ? "down" : "flat") +
+    '">' +
+    (n && e !== 0
+      ? '<i aria-hidden="true">' + (e > 0 ? "▲" : "▼") + "</i>"
+      : "") +
+    (e > 0 ? "+" : e < 0 ? "−" : "") +
+    a +
+    (t ? "%" : "") +
+    "</span>"
+  );
+}
+function Rse(e, t, n, r, o = 0) {
+  let a = (e || []).filter(Je);
+  if (!a.length) return "";
+  let u = Math.min(0, ...a),
+    s = Math.max(0, ...a),
+    d = s - u || 1,
+    f = (k) => 5 + (102 * k) / Math.max(1, e.length - 1),
+    p = (k) => 48 - (40 * (k - u)) / d,
+    h = e.map((k, C) => (Je(k) ? [f(C), p(k)] : null)),
+    g = h
+      .map((k, C) =>
+        k
+          ? '<circle cx="' +
+            k[0] +
+            '" cy="' +
+            k[1] +
+            '" r="' +
+            (o === C + 1 ? 3.6 : 1.45) +
+            '" fill="' +
+            (o === C + 1 ? "#fff" : t) +
+            '" data-period="' +
+            (C + 1) +
+            '"/>'
+          : "",
+      )
+      .join(""),
+    v = tx(h),
+    x =
+      o && o <= e.length
+        ? '<path d="M' +
+          f(o - 1) +
+          ' 3V53" stroke="' +
+          t +
+          '" opacity=".52" stroke-dasharray="2 2"/>'
+        : "",
+    w = n.includes("目标")
+      ? "月目标"
+      : n.includes("成交")
+        ? "月净成交"
+        : "月度" + n,
+    S = 102 / Math.max(1, e.length - 1),
+    y = e
+      .map(
+        (k, C) =>
+          '<rect x="' +
+          Math.max(0, f(C) - S / 2) +
+          '" y="0" width="' +
+          S +
+          '" height="56" fill="transparent" data-tip="' +
+          (C + 1) +
+          " 月 \xB7 " +
+          w +
+          "　" +
+          (Je(k) ? Pt(k) + " " + r : "未报") +
+          '"/>',
+      )
+      .join("");
+  return (
+    '<svg class="spark" aria-label="' +
+    w +
+    '" viewBox="0 0 112 56">' +
+    x +
+    (u < 0 ? '<path d="M4 ' + p(0) + 'H108" stroke="#adcfe266"/>' : "") +
+    (v.includes(" C")
+      ? '<path fill="none" stroke="' +
+        t +
+        '" stroke-width="2.1" d="' +
+        v +
+        '" stroke-linecap="round"/>'
+      : "") +
+    g +
+    y +
+    "</svg>"
+  );
+}
+function Cl(e) {
+  return (
+    '<div class="band">' +
+    e
+      .map(
+        ([t, n, r, o, a], u) =>
+          `<div class="metric" style="--ink:${Wu[u]}"><div class="label">${t}</div><div class="num ${r === "%" && t.includes("同比") ? "market" : ""} ${t === "距月目标" && Je(n) && n > 0 ? "shortfall" : t === "超出月目标" ? "overTarget" : ""}" ${Je(n) ? `data-value="${+n}" data-places="${["户", "个", "个月", "月", "个国家"].includes(r) ? 0 : 1}"` : ""}><span>${r === "%" && t.includes("同比") && Je(n) ? kd(n, !1) : Je(n) ? Pt(n, ["户", "个", "个月", "月", "个国家"].includes(r) ? 0 : 1) : "—"}</span><small>${r}</small></div><div class="hint">${o}</div>${Rse(a, Wu[u], t, r, nr === 3 ? Mp() : 0)}</div>`,
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function pA(e, t, n, r, o, a, u, s = Jn, d = 848, f = "") {
+  if (!e.length) return lr(t, u, '<div class="blank">暂无出货数据</div>', s);
+  let p = ++Nse,
+    h = e.some((k) => Je(k[r])),
+    g = r === "actual",
+    v = "#8feaff",
+    x = "#568dcc",
+    w = g ? "目标" : "上年",
+    S = (k, C) => {
+      let F = e.flatMap((ue) => [ue[n], ue[r]]).filter(Je),
+        A = Math.min(0, ...F),
+        E = Math.max(0, ...F),
+        $ = (E - A || 1) / 4,
+        M = 10 ** Math.floor(Math.log10($)),
+        N =
+          ([1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5, 8, 10].find(
+            (ue) => ue * M >= $,
+          ) || 10) * M,
+        P = Math.floor(A / N) * N,
+        T = Math.max(P + N, Math.ceil(E / N) * N),
+        L = (ue) =>
+          Number(ue.toPrecision(8)).toLocaleString("zh-CN", {
+            maximumFractionDigits: 6,
+          }),
+        W = Math.max(47, Math.max(L(P).length, L(T).length) * 8 + 13),
+        q = 24,
+        V = C - (h ? 47 : 29),
+        U = (k - W - 3) / e.length,
+        Y = (ue) => W + U * (ue + 0.5),
+        H = (ue) => V - ((ue - P) * (V - q)) / (T - P),
+        J = H(0),
+        R = "",
+        ie = "",
+        j = "",
+        D = "",
+        Z = "",
+        ne = "",
+        fe = e.map((ue, be) => (Je(ue[r]) ? [Y(be), H(ue[r])] : null)),
+        xe = [],
+        de = (ue, be, me, ge = "") =>
+          '<text x="' +
+          ue +
+          '" y="' +
+          be +
+          '" text-anchor="middle" class="' +
+          ge +
+          '">' +
+          me +
+          "</text>";
+      for (let ue = 0; ue <= Math.round((T - P) / N); ue++) {
+        let be = P + N * ue,
+          me = Math.abs(be) < N * 1e-7,
+          ge = H(be);
+        R +=
+          '<path d="M' +
+          W +
+          " " +
+          ge +
+          "H" +
+          (k - 3) +
+          '" stroke="' +
+          (me ? "#8daabe66" : "#97b7cb37") +
+          '" ' +
+          (me ? "" : 'stroke-dasharray="2 4"') +
+          '/><text x="' +
+          (W - 7) +
+          '" y="' +
+          (ge + 4) +
+          '" text-anchor="end">' +
+          (me ? "0" : L(be)) +
+          "</text>";
+      }
+      (h &&
+        (Z +=
+          '<text x="' +
+          (W - 7) +
+          '" y="' +
+          (C - 4) +
+          '" text-anchor="end" class="refValue">' +
+          w +
+          "</text>"),
+        e.forEach((ue, be) => {
+          let me = Y(be),
+            ge = ue[n],
+            Oe = ue[r],
+            $e = Math.min(U * 0.52, 58),
+            Ie = ue.month,
+            Ve = ' data-period="' + Ie + '"';
+          if (
+            ((Z += de(me, C - (h ? 25 : 5), Ie + "月", "tickMonth")), Je(ge))
+          ) {
+            let ze = H(ge);
+            ((ie +=
+              "<rect" +
+              Ve +
+              ' x="' +
+              (me - $e / 2) +
+              '" y="' +
+              Math.min(ze, J) +
+              '" width="' +
+              $e +
+              '" height="' +
+              Math.abs(J - ze) +
+              '" rx="2.2" fill="url(#g' +
+              p +
+              ')" class="comparison"/>'),
+              (ie +=
+                '<path d="M' +
+                (me - $e / 2 + 1) +
+                " " +
+                ze +
+                "h" +
+                ($e - 2) +
+                '" stroke="' +
+                x +
+                '" stroke-width="1.6"/>'),
+              h || (D += de(me, ze - 9, Pt(ge), "chosen refOnly")));
+          }
+          if (
+            (h && (Z += de(me, C - 4, Pt(ge), "refValue")),
+            be && Ie !== e[be - 1].month + 1 && xe.push(null),
+            xe.push(fe[be]),
+            fe[be])
+          ) {
+            let ze = fe[be][1],
+              Ge = [fe[be - 1], fe[be + 1]].filter(Boolean),
+              rt =
+                Ge.length && Ge.every((st) => st[1] < ze - 3) && ze + 24 <= V,
+              Fe = Ge.reduce((st, ce) => Math.min(st, ce[1]), ze),
+              Ne = Math.min(18, (ze - Fe) * Math.min(0.48, 23 / U)),
+              Dt = rt ? ze + 20 : Math.max(13, ze - 11 - Ne);
+            (!rt &&
+              Ne > 5 &&
+              (D +=
+                '<path d="M' +
+                me +
+                " " +
+                (ze - 5) +
+                "V" +
+                (Dt + 4) +
+                '" stroke="#9addff88"/>'),
+              (j +=
+                "<circle" +
+                Ve +
+                ' cx="' +
+                me +
+                '" cy="' +
+                ze +
+                '" r="3.9" stroke="' +
+                v +
+                '" stroke-width="2.2" fill="#142435"/>'),
+              (D += de(me, Dt, Pt(Oe), "chosen lineValue")));
+          }
+          let Be = [
+            Ie + " 月",
+            a + "　" + (Je(Oe) ? Pt(Oe) + " " + u : "未报"),
+            o + "　" + (Je(ge) ? Pt(ge) + " " + u : "—"),
+          ];
+          (Je(ue.rate) && Be.push("达成率　" + Vn(ue.rate)),
+            Je(ue.yoy) && Be.push("同比　" + Vn(ue.yoy)),
+            Je(ue.mom) && Be.push("环比　" + Vn(ue.mom)),
+            (ne +=
+              "<rect" +
+              Ve +
+              ' x="' +
+              (me - U / 2) +
+              '" y="0" height="' +
+              C +
+              '" width="' +
+              U +
+              '" fill="#fff" class="hit" data-tip="' +
+              Be.join("&#10;") +
+              '" aria-label="' +
+              Be.join("，") +
+              '"/>'));
+        }));
+      let ye = tx(xe),
+        le = ye.includes(" C")
+          ? '<path d="' +
+            ye +
+            '" fill="none" stroke="' +
+            v +
+            '" stroke-width="2.7" class="draw seriesLine" stroke-linejoin="round" stroke-linecap="round" style="animation:none;stroke-dasharray:none"/>'
+          : "";
+      return (
+        '<svg viewBox="0 0 ' +
+        k +
+        " " +
+        C +
+        '" preserveAspectRatio="none" data-line="' +
+        r +
+        '" data-bar="' +
+        n +
+        '"><defs><linearGradient id="g' +
+        p +
+        '" x1="0" y1="0" x2="0" y2="1"><stop stop-color="' +
+        x +
+        '" stop-opacity="' +
+        (h ? ".56" : ".86") +
+        '"/><stop offset="1" stop-color="' +
+        x +
+        '" stop-opacity=".11"/></linearGradient></defs>' +
+        R +
+        ie +
+        le +
+        j +
+        D +
+        Z +
+        ne +
+        "</svg>"
+      );
+    };
+  l0.push(S);
+  let y =
+    '<div class="legend trendKeys"><span class="key lineKey">' +
+    a +
+    (h ? "" : "（待报）") +
+    '</span><span class="key barKey">' +
+    o +
+    "</span>" +
+    u +
+    "</div>";
+  return lr(t, y, '<div class="graph">' + S(d, 205) + "</div>", s, f);
+}
+function zu(e, t) {
+  return [...e].sort(
+    (n, r) =>
+      (+r[t] || 0) - (+n[t] || 0) ||
+      String(n.name).localeCompare(String(r.name), "zh-CN"),
+  );
+}
+function Fp(e, t) {
+  return `<em>${String(e).padStart(2, "0")}</em>${Dn(t)}`;
+}
+var Yl = (e, t) => (Je(e) && Je(t) && t > 0 ? (e / t - 1) * 100 : null);
+function Tse(e) {
+  let t = e.center,
+    n = t.month > 0 && Je(t.actual),
+    r = e.months.map((k) =>
+      n && k.month <= t.month && Je(k.actual)
+        ? k
+        : { ...k, actual: null, rate: null, yoy: null, mom: null },
+    ),
+    o = zu(e.people, n ? "actual" : "target"),
+    a = o.slice(bd * 10, bd * 10 + 10),
+    u = r.find((k) => k.month === t.month),
+    d =
+      Je(t.unphased) && Math.abs(t.unphased) >= 0.05
+        ? "累计含未拆至月份的 " + Pt(t.unphased) + " 万元。"
+        : "",
+    f =
+      n && u && Je(u.actual)
+        ? t.month +
+          " 月同比 " +
+          ko(u.yoy) +
+          "　环比 " +
+          ko(u.mom) +
+          "　\xB7　缺少可比数据时留空。"
+        : "",
+    p = Cl([
+      [
+        rn===2027?"全年已拆解":"年度目标",
+        t.target,
+        "万元",
+        rn===2027?"总览下达 "+Pt(t.assigned)+" · 差 "+precise(t.assigned-t.target):"月度已拆解　"+Pt(t.planned),
+        r.map((k) => k.target),
+      ],
+      [
+        "累计净成交",
+        t.actual,
+        "万元",
+        n
+          ? Je(t.yoy)
+            ? "累计同比　" + ko(t.yoy)
+            : "累计同比暂无可比基数"
+          : "等待业务填报",
+        r.map((k) => k.actual),
+      ],
+      [
+        rn===2027?"拆解目标达成率":"年度达成率",
+        t.rate,
+        "%",
+        n ? "成交客户　" + bi(t.count) + " 户" : "按年度下达目标计算",
+      ],
+      [
+        rn===2027?(n?"距拆解目标":"下达与拆解差额"):n?"年度目标缺口":"待拆分目标",
+        n ? t.gap : ri(t.assigned??t.target, t.planned),
+        "万元",
+        n ? "上年全年　" + Pt(t.prior) : "下达目标与月度拆解的差额",
+      ],
+    ]),
+    h = pA(
+      r,
+      '月度目标与净成交<button class="jump" data-page="3">分月查看 ↗</button>',
+      "target",
+      "actual",
+      "月目标",
+      "净成交",
+      "万元",
+      Jn,
+      860,
+      n
+        ? d + f
+        : "暂未填报净成交。点击任一月份，查看大区、业务员、国家及客户的月目标。",
+    ),
+    g = lr(
+      "区域进度",
+      rn===2027?"拆解 / 实际 · 万元":"目标 / 实际　\xB7　万元",
+      '<div class="opt">' +
+        e.regions
+          .map(
+            (k, C) =>
+              `<div class="regionHit"><div class="flex"><b style="width:88px">${drillButton("zone",k.name,k.name)}</b><span>${Pt(k.target)}　<span class="subtle">/</span>　${Pt(k.actual)}</span><span style="width:125px;text-align:right">${qs(Vn(n ? k.rate : rr(k.target, t.target)), Wu[C])}</span></div>${ex(n ? k.rate : rr(k.target, t.target), Wu[C])}</div>`,
+          )
+          .join("") +
+        "</div>",
+      qr,
+      n
+        ? "点大区看团队，点负责人看客户。按拆解目标计算。"
+        : "右侧为各区域目标占中心年度目标的比例。",
+    ),
+    v = lr(
+      "业务员业绩",
+      Gs(["前十位", "其余团队"], "grp", bd),
+      '<div class="tables">' +
+        [0, 5]
+          .map((k) =>
+            a.slice(k, k + 5).length
+              ? wi(
+                  ["业务员", "目标", "实际", "达成率"],
+                  a
+                    .slice(k, k + 5)
+                    .map((C, F) => [
+                      rn===2027?drillButton("rep",C.name,C.name):Fp(bd*10+F+k+1,C.name),
+                      Pt(C.target),
+                      Pt(C.actual),
+                      qs(Vn(C.rate), C.rate >= 100 ? Jn : Zl),
+                    ]),
+                  ["34%", "22%", "22%", "22%"],
+                )
+              : "",
+          )
+          .join("") +
+        "</div>",
+      Jn,
+      n
+        ? "单位为万元，按个人净成交金额排序。"
+        : "按已分配到客户的目标排序，市场任务未分摊到个人。",
+    ),
+    x = n ? t.old : Sr(e.customers, "target"),
+    w = n ? t.new : ri(t.planned, x),
+    S = Je(x) && Je(w) ? x + w : null,
+    y = lr(
+      n ? "存量与增量贡献" : "目标分解",
+      "万元",
+      `<div class="opt"><div class="split">${[x, w].map((k, C) => `<div><div class="hint">${(n ? ["存量客户", "增量客户"] : ["客户任务", "市场任务"])[C]}</div><div class="big">${qs(Pt(k), [Jn, qr][C])}</div></div>`).join("")}</div><div><div class="rail" style="height:14px">${Op(rr(x, S), Jn) + Op(rr(w, S), qr)}</div><div class="flex spaced"><span>${Vn(rr(x, S))}</span><span>${Vn(rr(w, S))}</span></div></div><div class="flex"><span class="hint">${n ? "可归属客户净额" : "上年全年实绩"}</span><b>${Pt(n ? t.named : t.prior)}</b><span class="hint">${n ? (Je(t.adjust) && t.adjust !== 0 ? "历史调节" : "累计达成率") : "目标增长"}</span><b>${n ? (Je(t.adjust) && t.adjust !== 0 ? Pt(t.adjust) : Vn(t.ytdRate)) : Vn(Yl(t.target, t.prior))}</b></div></div>`,
+      wl,
+    );
+  return p + Xs(h, g) + Xs(v, y);
+}
+function _se(e) {
+  let t = e.customers,
+    n = e.center.month > 0 && Je(e.center.actual) && Je(e.center.count),
+    r = e.center.month === 12,
+    o = t.filter((y) => y.prior > 0),
+    a = o.filter((y) => y.actual > 0),
+    u = o.filter((y) => Je(y.actual) && y.actual <= 0),
+    s = a
+      .filter((y) => y.actual < y.prior)
+      .map((y) => ({ ...y, decline: y.prior - y.actual })),
+    d = e.center.count,
+    f = n && a.length + u.length === o.length,
+    p = Cl([
+      ["累计成交客户", d, "户", "具名客户　" + bi(t.length) + " 户"],
+      [
+        "增量成交",
+        e.center.newCount,
+        "户",
+        n ? "占成交户数　" + Vn(rr(e.center.newCount, d)) : "等待业务填报",
+      ],
+      [
+        "上年成交客户留存率",
+        f ? rr(a.length, o.length) : null,
+        "%",
+        "上年成交　" + bi(o.length) + " 户",
+      ],
+      [
+        "未复购客户上年净额",
+        f ? Sr(u, "prior") : null,
+        "万元",
+        f ? "尚未复购　" + bi(u.length) + " 户" : "尚未统计复购",
+      ],
+    ]),
+    h = lr(
+      "客户留存",
+      "本年累计净额大于零计入复购",
+      wi(
+        [
+          "首单年",
+          "首单基数",
+          "已复购",
+          "未复购",
+          "首单留存率",
+          "成交客户复购 / 基数",
+        ],
+        e.cohorts.map((y) => [
+          y.year,
+          y.base,
+          bi(n ? y.kept : null),
+          bi(n ? ri(y.base, y.kept) : null),
+          `<div class="mini">${Op(n ? y.rate : 0, Jn)}</div>${Vn(n ? y.rate : null)}`,
+          y.activeBase
+            ? '<span class="hint">' +
+              bi(n ? y.activeKept : null) +
+              " / " +
+              bi(y.activeBase) +
+              "</span>　" +
+              qs(Vn(n ? y.activeRate : null), qr)
+            : "—",
+        ]),
+        ["14%", "14%", "12%", "12%", "23%", "25%"],
+      ),
+      Jn,
+      "缺首单年 " +
+        t.filter((y) => !y.year).length +
+        " 户，年份待核 " +
+        t.filter((y) => y.dateConflict).length +
+        " 户。2023 年仅有首单记录。",
+    ),
+    g = ["S", "A", "B"].map((y) =>
+      t.filter(
+        (k) =>
+          k.level === y && (!$p || k.kind === ($p === 1 ? "存量" : "增量")),
+      ),
+    ),
+    v = lr(
+      "重点客户分级",
+      Gs(["全部", "存量", "增量"], "seg", $p),
+      wi(
+        ["等级", "标记户数", "年度目标", "净额", "成交户数"],
+        g.map((y, k) => [
+          qs("SAB"[k], Wu[k]),
+          y.length,
+          Pt(Sr(y, "target")),
+          n && y.some((C) => Je(C.actual)) ? Pt(Sr(y, "actual")) : "—",
+          n && y.some((C) => Je(C.actual))
+            ? y.filter((C) => C.actual > 0).length
+            : "—",
+        ]),
+      ),
+      qr,
+      `仅含已标注的 ${g.flat().length} 户 S / A / B 客户，缺少等级的客户不作推断。`,
+    ),
+    x = n
+      ? [
+          zu(u, "prior"),
+          r ? zu(s, "decline") : zu(a, "actual"),
+          zu(
+            t.filter((y) => y.actual > 0),
+            "actual",
+          ),
+        ][Vu]
+      : zu(t, "target"),
+    w = lr(
+      "客户跟进",
+      n
+        ? Gs(["未复购", r ? "复购减少" : "已复购", "成交前列"], "mode", Vu)
+        : "按客户年度目标排序",
+      wi(
+        [
+          "客户名称",
+          "业务员",
+          "上年全年",
+          n ? "累计净额" : "年度目标",
+          n && r ? "变化" : "等级",
+        ],
+        x
+          .slice(0, 5)
+          .map((y, k) => [
+            `<span title="${Dn(y.name)}">${Fp(k + 1, y.name)}</span>`,
+            Dn(y.owner),
+            Pt(y.prior),
+            Pt(n ? y.actual : y.target),
+            n && r ? kd(ri(y.actual, y.prior), !1, !1) : Dn(y.level || "—"),
+          ]),
+        ["38%", "17%", "16%", "16%", "13%"],
+      ),
+      wl,
+      n
+        ? r
+          ? "以可归属的客户净额比较，金额单位为万元。"
+          : "本年累计至 " +
+            e.center.month +
+            " 月，上年全年金额仅供参考，单位为万元。"
+        : "尚无本年实绩，暂不判断客户是否续约。",
+    ),
+    S = lr(
+      "重点市场",
+      "万元",
+      wi(
+        ["国家", "目标", "净额", "增量净额", "成交户数"],
+        zu(
+          e.nations.filter((y) => y.name !== "待分国家"),
+          n ? "actual" : "target",
+        )
+          .slice(0, 5)
+          .map((y, k) => [
+            Fp(k + 1, y.name),
+            Pt(y.target),
+            Pt(y.actual),
+            Pt(y.new),
+            bi(y.count),
+          ]),
+        ["26%", "19%", "18%", "19%", "18%"],
+      ),
+      Zl,
+      rn === 2027
+        ? "不含待分国家，详见国家前十。"
+        : "只计具名客户，不含未分配调节额。",
+    );
+  return p + Xs(h, v, "1.32fr 1fr") + Xs(w, S, "1.32fr 1fr");
+}
+function Bse(e) {
+  let t = e.finance,
+    n = t.month > 0,
+    r = n
+      ? t.month
+      : Math.max(
+          0,
+          ...t.months
+            .filter((S) => Je(S.priorAmt) || Je(S.priorQty))
+            .map((S) => S.month),
+        ),
+    o = t.months
+      .filter((S) => S.month <= r)
+      .map((S) => (n ? S : { ...S, amt: null, qty: null })),
+    a = o.filter((S) =>
+      n ? Je(S.amt) || Je(S.qty) : Je(S.priorAmt) || Je(S.priorQty),
+    ),
+    u = a.filter((S) => (o0 ? S.month <= 6 : S.month >= 7)),
+    s = n ? `截至 ${t.month} 月` : "等待财务出表",
+    d = n && t.compare ? "上年 1–" + t.compare + " 月　" : "上年已报　",
+    f = (S, y, k) =>
+      n &&
+      t.compare > 0 &&
+      o.length >= t.compare &&
+      o.slice(0, t.compare).every((C) => Je(C[S]) && Je(C[y])) &&
+      Je(t[S])
+        ? t[k]
+        : null,
+    p = n && t.compare ? "同比截至 " + t.compare + " 月" : s,
+    h = Cl([
+      ["渠道出货额", t.amt, "万元", d + Pt(t.priorAmt), o.map((S) => S.amt)],
+      ["渠道金额同比", f("amt", "priorAmt", "amtYoy"), "%", p],
+      ["渠道出货量", t.qty, "万件", d + Pt(t.priorQty), o.map((S) => S.qty)],
+      ["渠道销量同比", f("qty", "priorQty", "qtyYoy"), "%", p],
+    ]),
+    g = (S) => {
+      let y = S ? "amt" : "qty",
+        k = S ? "priorAmt" : "priorQty";
+      return pA(
+        o.map((C) => ({ ...C, yoy: Yl(C[y], C[k]) })),
+        S ? "渠道出货额" : "渠道出货量",
+        k,
+        y,
+        "上年同期",
+        "本年出货",
+        S ? "万元" : "万件",
+        S ? Jn : qr,
+        714,
+        n
+          ? "按财务出表月份展示，缺少同期数据的月份不计算同比。"
+          : "仅展示上年已出表月份，尚未计入本年出货。",
+      );
+    },
+    v = Math.max(...[t.business, t.dept, t.amt].filter(Je), 1),
+    x = lr(
+      "同期业务与财务对照",
+      (t.recon ? "业务与部门至 " + t.recon + " 月" : "业务与部门待齐报") +
+        "　\xB7　万元",
+      `<div class="opt">${[
+        ["业务净成交", t.recon ? t.business : null, Jn],
+        ["财务部门口径", t.dept, qr],
+        ["财务渠道口径" + (n ? " \xB7 至 " + t.month + " 月" : ""), t.amt, Zl],
+      ]
+        .map(
+          ([S, y, k]) =>
+            `<div><div class="flex"><span>${S}</span><b>${Pt(y)}</b></div>${ex(rr(y, v), k)}</div>`,
+        )
+        .join(
+          "",
+        )}<div class="flex"><span class="hint">业务净成交减财务部门金额</span><span class="big">${kd(t.recon && Je(t.business) && Je(t.dept) ? t.diff : null, !1)}</span></div></div>`,
+      Zl,
+    ),
+    w = lr(
+      rn===2027?"月度出货明细":"月度出货核对",
+      Gs(["上半年", "下半年"], "half", o0 ? 0 : 1),
+      u.length
+        ? wi(
+            [
+              "月份",
+              n ? "渠道额" : "上年渠道额",
+              n ? "渠道量" : "上年渠道量",
+              "件均价",
+              "金额同比",
+              "销量同比",
+            ],
+            u.map((S) => {
+              let y = n ? S.amt : S.priorAmt,
+                k = n ? S.qty : S.priorQty;
+              return [
+                S.month + " 月",
+                Pt(y),
+                Pt(k),
+                Pt(Je(y) && k > 0 ? y / k : null),
+                ko(n ? Yl(y, S.priorAmt) : null),
+                ko(n ? Yl(k, S.priorQty) : null),
+              ];
+            }),
+          )
+        : '<div class="blank">本时段暂无出货报表</div>',
+      qr,
+      "金额为万元，销量为万件，件均价为元。渠道与部门为两个统计口径，不可相加。",
+    );
+  return h+Xs(g(!0),g(!1),"1fr 1fr")+(rn===2027?w:Xs(x,w,"1fr 1.36fr"));
+}
+var a0 = [0, 3, 1, 2],
+  cA = ["中心", "区域", "业务员", "国家", "客户", "市场任务"],
+  wd = 0,
+  Ht = 2,
+  Tn = "",
+  Ys = "",
+  Xl = "",
+  xd = "",
+  Hu = "smart",
+  ji = 0,
+  hA = [];
+var Mp = () => wd || Bo[rn].center.month || 1,
+  nx = '<span class="muted">—</span>';
+function Gt(e) {
+  return Je(e) ? Pt(e, e !== 0 && Math.abs(e) < 1 ? 2 : 1) : nx;
+}
+var dA = (e, t) => (Je(e) && t > 0 ? 100 * (e / t - 1) : null);
+function rx(e, t) {
+  let n = t - 1,
+    r = e.monthly,
+    o = e.posted && !e.posted[n] ? null : r.a[n],
+    a = r.t[n],
+    u = r.p[n],
+    s = n === 0 ? e.lastDec : e.posted && !e.posted[n - 1] ? null : r.a[n - 1];
+  return {
+    name: e.name,
+    owner: e.owner,
+    region: e.region,
+    country: e.country,
+    billing: e.billing,
+    level: e.level,
+    src: e,
+    t: a,
+    a: o,
+    p: u,
+    last: s,
+    pending: e.pending,
+    rate: e.pending ? null : rr(o, a),
+    diff: e.pending ? null : ri(o, a),
+    yoy: dA(o, u),
+    mom: dA(o, s),
+  };
+}
+function jse(e) {
+  return {
+    name: e.month + " 月",
+    t: e.target,
+    a: e.actual,
+    p: e.prior,
+    rate: rr(e.actual, e.target),
+    last: e.prev,
+    diff: ri(e.actual, e.target),
+    yoy: e.yoy,
+    mom: e.mom,
+    month: e.month,
+  };
+}
+function u0(e) {
+  return Je(e)
+    ? `<span class="miniProgress">${Op(e, e >= 100 ? Jn : e >= 80 ? Zl : "#ffac96")}</span>${qs(Vn(e), e >= 100 ? Jn : e >= 80 ? Zl : "#ffac96")}`
+    : nx;
+}
+function mA(e) {
+  return kd(e, !1);
+}
+function bl(e) {
+  let t = e.filter(Je);
+  return t.length ? t.reduce((n, r) => n + r, 0) : null;
+}
+function Lse(e) {
+  let t = Mp(),
+    n = e.months[t - 1],
+    r = Je(n.actual),
+    o = rn === 2026 && t <= 8,
+    a = bl(e.customers.map((E) => E.monthly.t[t - 1])) || 0,
+    u =
+      rn === 2027
+        ? Sr(
+            e.pool.map((E) => ({ t: E.t[t - 1] })),
+            "t",
+          )
+        : n.target - a,
+    s = e.customers.filter((E) => E.monthly.a[t - 1] > 0).length,
+    d = ri(n.actual, n.target),
+    f = t + " 月 \xB7 中心目标",
+    p = rr(n.actual, n.target),
+    h = Math.max(1, ...e.months.map((E) => E.target)),
+    g =
+      '<div class="monthstrip">' +
+      e.months
+        .map((E) => {
+          let $ = Je(E.actual);
+          return `<button class="${E.month === t ? "on " : ""}${$ ? "reported" : ""}" data-month="${E.month}" aria-pressed="${E.month === t}" data-tip="${E.month} 月中心目标　${Pt(E.target)} 万元&#10;净成交　${$ ? Pt(E.actual) + " 万元" : "待填报"}&#10;达成率　${Vn(E.rate)}"><span class="mname">${E.month} 月</span><b style="color:${$ ? (E.rate >= 100 ? Jn : Zl) : E.month === t ? Jn : "#c7e5ff"}">${$ ? Vn(E.rate) : Pt(E.target)}</b><span class="mbar"><i style="width:${i0($ ? E.rate : rr(E.target, h))}%;${$ ? "background:" + (E.rate >= 100 ? Jn : Zl) : ""}"></i></span></button>`;
+        })
+        .join("") +
+      "</div>",
+    v = Cl([
+      [
+        f,
+        n.target,
+        "万元",
+        "占全年目标　" + Vn(rr(n.target, e.center.target)),
+        e.months.map((E) => E.target),
+      ],
+      [
+        "当月净成交",
+        n.actual,
+        "万元",
+        r
+          ? "正净额客户　" + s + " 户"
+          : Je(n.prior)
+            ? "上年同月　" + Pt(n.prior) + " 万元"
+            : "等待业务填报",
+        e.months.map((E) => E.actual),
+      ],
+      [
+        "当月达成率",
+        p,
+        "%",
+        r
+          ? "同比　" + ko(n.yoy) + "　　环比　" + ko(n.mom)
+          : t <= 8
+            ? "上年中国区未分月，中心同比留空"
+            : "同比、环比待填报",
+      ],
+      [
+        Je(d) && d > 0 ? "超出月目标" : "距月目标",
+        Je(d) ? Math.abs(d) : null,
+        "万元",
+        o
+          ? "中国 1–8 月未拆至月份"
+          : r
+            ? Je(n.prev)
+              ? (t === 1 ? "上年 12 月　" : "上月净成交　") +
+                Pt(n.prev) +
+                " 万元"
+              : "上月无可比数据"
+            : t === 1
+              ? "上年 12 月　" + Pt(n.prev) + " 万元"
+              : "年度下达　" + Pt(e.center.target) + " 万元",
+      ],
+    ]),
+    x = e.regions.map((E) => rx(E, t)),
+    w = lr(
+      "大区达成",
+      "目标　 /　 净成交　 /　 达成率",
+      x
+        .map(
+          (E, $) =>
+            `<button class="area ${Tn ? (Tn === E.name ? "chosen" : "off") : ""}" data-area="${Dn(E.name)}" data-tip="查看${Dn(E.name)}团队&#10;同比　${Vn(E.yoy)}　环比　${Vn(E.mom)}&#10;实际减目标　${Pt(E.diff)} 万元"><span class="flex"><b>${Dn(E.name)}<span class="arr">›</span></b><span>${Gt(E.t)}</span><span>${Gt(E.a)}</span><span>${Je(E.rate) ? qs(Vn(E.rate), Wu[$]) : nx}</span></span>${ex(r ? E.rate : rr(E.t, n.target), Wu[$])}</button>`,
+        )
+        .join("") +
+        `<div class="mMeta"><span>${r ? "进度条表示达成率" : "未报时，色条表示目标占比"}</span><button style="color:var(--a)" data-area="">${Tn ? "返回全部大区" : "点大区查看团队"} ↗</button></div>`,
+      qr,
+    ),
+    S = n.target - a,
+    y = i0(rr(a, n.target)),
+    k = rn === 2027 ? "市场任务" : "未分到户",
+    C = lr(
+      "本月目标构成",
+      "万元",
+      `<div class="spinSummary"><div class="wheel" style="background:conic-gradient(${Jn} 0% ${y}%,${qr} ${y}% 100%)"><div><small>已到客户</small>${Vn(rr(a, n.target))}</div></div><div class="wLegend"><span class="flex"><button data-dim="4" class="key" style="--key:${Jn}">客户目标 ›</button><b>${Pt(a)}</b></span><span class="flex"><button data-dim="${rn === 2027 ? "5" : "0"}" class="key" style="--key:${qr}">${k} ›</button><b>${Pt(rn === 2027 ? u : S)}</b></span><span class="flex"><span class="hint">本月有目标客户</span><b>${e.customers.filter((E) => E.monthly.t[t - 1] > 0).length} 户</b></span></div></div><div class="mMeta">${rn === 2027 ? "市场任务单列，不计入个人与客户目标。" : "区域、个人含历史调节，客户按具名金额。"}</div>`,
+      Jn,
+    ),
+    F = cA
+      .slice(0, rn === 2027 ? 6 : 5)
+      .map(
+        (E, $) =>
+          `<button data-dim="${$}" class="${Ht === $ ? "sel" : ""}">${E}</button>`,
+      )
+      .join(""),
+    A = `<section class="box lookup" style="--tone:${wl}"><div class="h"><b>${Ht === 0 ? "中心逐月达成" : t + " 月 \xB7 " + cA[Ht] + (Ht === 5 ? "分解" : "达成")}</b><div class="bNav">${F}</div></div><div class="mFilters"><input id="msearch" type="search" placeholder="搜名称、编号、国家或业务员" autocomplete="off" maxlength="80" value="${Dn(xd)}" aria-label="查找明细"><select id="msort" aria-label="排序">${[
+      ["smart", Ht === 0 ? "按月份" : r ? "按净成交" : "按目标"],
+      ["t", "目标最高"],
+      ["diff", "缺口最大"],
+      ...(Ht === 5
+        ? []
+        : [
+            ["low", "只看有缺口"],
+            ["unfiled", "有目标待报"],
+          ]),
+      ["rate", "达成率最高"],
+      ["a", "成交最高"],
+      ["region", "按大区分组"],
+    ]
+      .map(
+        ([E, $]) =>
+          `<option value="${E}" ${Hu === E ? "selected" : ""}>${$}</option>`,
+      )
+      .join(
+        "",
+      )}</select>${Tn ? `<button class="mBadge" data-clear="zone">${Dn(Tn)} \xD7</button>` : ""}${Xl ? `<button class="mBadge" data-clear="filter">${Dn(Xl)} \xD7</button>` : ""}<span class="sumTag" id="msum"></span></div><div id="mtable"></div><div class="lookupEnd"><span id="mnote" class="noteText"></span><div id="mpager" class="pagn"></div></div></section>`;
+  return g + v + Xs(`<div class="mSide">${w + C}</div>`, A);
+}
+function zse(e) {
+  let t = Mp(),
+    n = t - 1;
+  if (Ht === 0) return e.months.map(jse);
+  if (Ht === 5)
+    return e.pool
+      .filter((o) => !Tn || o.region === Tn)
+      .map((o) => ({
+        ...o,
+        name: [o.name, o.kind].filter(Boolean).join(" \xB7 "),
+        t: o.t[n],
+        total: o.target,
+        weight: rr(o.t[n], e.months[n].target),
+        src: {
+          ...o,
+          name: [o.name, o.kind].filter(Boolean).join(" \xB7 "),
+          monthly: { t: o.t, a: Array(12).fill(null), p: Array(12).fill(null) },
+        },
+      }));
+  let r = [null, e.regions, e.people, e.nations, e.customers][Ht].filter(
+    (o) => !Tn || o.region === Tn,
+  );
+  if ((Ht === 3 || Ht === 2) && Tn) {
+    let u = function (d) {
+        return (
+          a.has(d) ||
+            a.set(d, {
+              name: d,
+              region: Tn,
+              pending: o && rn === 2027 && d === "待分国家",
+              monthly: {
+                t: Array(12).fill(null),
+                a: Array(12).fill(null),
+                p: Array(12).fill(null),
+              },
+            }),
+          a.get(d)
+        );
+      },
+      s = function (d, f) {
+        for (let p of ["t", "a", "p"])
+          for (let h = 0; h < 12; h++) {
+            let g = d[p]?.[h];
+            Je(g) && (f.monthly[p][h] = (f.monthly[p][h] || 0) + g);
+          }
+      },
+      o = Ht === 3,
+      a = new Map();
+    o || r.forEach((d) => u(d.name));
+    for (let d of e.customers.filter((f) => f.region === Tn)) {
+      let f = o ? d.billing || d.country || "待分国家" : d.owner;
+      (!o &&
+        rn === 2026 &&
+        !a.has(f) &&
+        !d.monthly.t.some((p) => p) &&
+        !d.monthly.a.some(Je)) ||
+        s(d.monthly, u(f));
+    }
+    if (o)
+      for (let d of (e.pool || []).filter((f) => f.region === Tn))
+        s({ t: d.t }, u(d.country || "待分国家"));
+    else
+      for (let d of (e.adjust || []).filter((f) => f.region === Tn))
+        s(d, u(d.owner));
+    r = Array.from(a.values()).map((d) => ({ ...d, lastDec: d.monthly.p[11] }));
+  }
+  return r
+    .filter(
+      (o) =>
+        !Ys ||
+        (Ys === "billing" ? o.billing || o.country || "待分国家" : o[Ys]) ===
+          Xl,
+    )
+    .map((o) => rx(o, t));
+}
+function s0() {
+  if (nr !== 3 || ni) return;
+  let e = Bo[rn],
+    t = Mp() - 1,
+    n = Je(e.months[t].actual),
+    r = xd.trim().toLowerCase(),
+    o = zse(e).filter(
+      (k) =>
+        !r ||
+        [
+          k.name,
+          k.owner,
+          k.region,
+          k.country,
+          k.level,
+          k.src?.key,
+          k.src?.type,
+          k.src?.format,
+          k.src?.source,
+          k.src?.kind,
+        ].some((C) => (C || "").toLowerCase().includes(r)),
+    ),
+    a = Hu === "smart" ? (Ht === 0 ? "month" : n && Ht !== 5 ? "a" : "t") : Hu;
+  if (
+    (a === "low" &&
+      ((o = o.filter((k) => Je(k.a) && k.t > 0 && k.diff < 0)), (a = "diff")),
+    a === "unfiled" && ((o = o.filter((k) => !Je(k.a) && k.t > 0)), (a = "t")),
+    a === "region")
+  ) {
+    let k = e.regions.map((C) => C.name);
+    o.sort(
+      (C, F) =>
+        (k.indexOf(C.region) < 0 ? 99 : k.indexOf(C.region)) -
+          (k.indexOf(F.region) < 0 ? 99 : k.indexOf(F.region)) ||
+        (F.t || 0) - (C.t || 0),
+    );
+  } else
+    a !== "month" &&
+      o.sort((k, C) =>
+        Je(k[a]) && Je(C[a])
+          ? (a === "diff" ? 1 : -1) * (k[a] - C[a]) || (C.t || 0) - (k.t || 0)
+          : Je(k[a])
+            ? -1
+            : Je(C[a])
+              ? 1
+              : 0,
+      );
+  let u = Math.max(1, Math.ceil(o.length / 9));
+  ((ji = Math.min(Math.max(ji, 0), u - 1)), (hA = o));
+  let s = o.slice(ji * 9, ji * 9 + 9),
+    d = bl(o.map((k) => k.t)),
+    f = bl(o.map((k) => k.a)),
+    p = Ht === 5,
+    h = o.filter((k) => k.pending),
+    g = o.filter((k) => !k.pending),
+    v = h.length ? rr(bl(g.map((k) => k.a)), bl(g.map((k) => k.t))) : rr(f, d);
+  Xt("msum").innerHTML =
+    `${h.length ? "含待分 " + Gt(bl(h.map((k) => k.t))) : Ht === 0 ? "分月合计" : Tn || Xl || xd || Hu === "low" || Hu === "unfiled" ? "筛选合计" : "合计"}　目标 <strong>${Gt(d)}</strong>${p ? "" : `净成交 <strong>${Gt(f)}</strong>${h.length ? "已分达成" : "达成"} <strong>${Vn(v)}</strong>`}`;
+  let x = p
+      ? ["市场任务", "区域", "国家", "本月目标", "占中心月目标", "年度目标"]
+      : [
+          ["月份", "区域", "业务员", "国家", "客户"][Ht],
+          ["", "", "大区", "", "业务员"][Ht],
+          "目标",
+          "净成交",
+          "达成率",
+          "实际－目标",
+          "同比",
+          "环比",
+        ],
+    w = Ht === 4 || Ht === 2,
+    S = rn === 2027 && !p;
+  (S && x.splice(3, 0, "上年同月"), !p && !w && x.splice(1, 1));
+  let y = s.map((k, C) => {
+    let F = ji * 9 + C,
+      A = k.src,
+      E = [
+        k.name,
+        k.region,
+        k.country,
+        k.owner,
+        k.level,
+        A?.type,
+        A?.format,
+        A?.source,
+        A?.key,
+      ]
+        .filter(Boolean)
+        .join(" \xB7 "),
+      $ = `<button class="drill" data-row="${F}" title="${Dn(E)}">${Fp(F + 1, k.name)} <span style="color:${Jn};font-size:13px">›</span></button>`;
+    if (p)
+      return [
+        $,
+        Dn(k.region),
+        Dn(k.country),
+        Gt(k.t),
+        Vn(k.weight),
+        Gt(k.total),
+      ];
+    let M = Ht === 4 ? k.owner : k.region;
+    return [
+      $,
+      ...(w
+        ? [`<span class="hint" title="${Dn(M)}">${Dn(M || "—")}</span>`]
+        : []),
+      Gt(k.t),
+      ...(S ? [Gt(k.p)] : []),
+      `<span class="mCell">${Gt(k.a)}</span>`,
+      u0(k.rate),
+      mA(k.diff),
+      ko(k.yoy),
+      ko(k.mom),
+    ];
+  });
+  if (
+    ((Xt("mtable").innerHTML = y.length
+      ? wi(
+          x,
+          y,
+          p
+            ? ["26%", "12%", "20%", "13%", "16%", "13%"]
+            : S
+              ? w
+                ? ["18%", "11%", "9%", "10%", "9%", "13%", "12%", "9%", "9%"]
+                : ["17%", "10%", "11%", "11%", "15%", "13%", "11%", "12%"]
+              : w
+                ? ["20%", "12%", "9%", "10%", "16%", "13%", "10%", "10%"]
+                : ["22%", "12%", "12%", "17%", "15%", "11%", "11%"],
+        )
+      : '<div class="blank" style="height:320px">没有匹配项，可更换关键词或取消筛选。</div>'),
+    (Xt("mnote").textContent = [
+      rn === 2027
+        ? "点月份看当月团队。1–8 月上年中国区未分月，中心同比留空。"
+        : "点月份看当月团队。中国区 1–8 月合并额不分摊，百分比仅按已拆金额。",
+      "点大区看业务员。同比按可归属客户的上年同月金额计算。",
+      rn === 2027
+        ? "点业务员看其客户。待交接单列，未分配的市场任务不计个人目标。"
+        : "点业务员看其客户。个人含历史调节，客户明细只含具名实绩。",
+      rn === 2026
+        ? "点国家看客户。国家按具名实绩汇总，未分配的历史调节单列。"
+        : "点国家看客户。跨国市场任务列入待分国家，不拆给单个国家。",
+      "点客户查看 12 个月明细。无目标或缺少比较基数时，比率留空。",
+      "点市场看全年分解。任务尚未分配到客户，不计算个人达成率。",
+    ][Ht]),
+    Ht === 3 &&
+      rn === 2027 &&
+      (Xt("mnote").textContent =
+        "待分国家含客户及市场待分目标，单列且不计达成率。同比按现归属。"),
+    Ht === 2 &&
+      Tn &&
+      (Xt("mnote").textContent =
+        rn === 2027
+          ? "按客户所在大区汇总，跨区业务员只计本区。另有市场任务。"
+          : "本区个人含历史调节，点业务员查看具名客户。"),
+    Ht === 2 &&
+      rn === 2027 &&
+      !Tn &&
+      (Xt("mnote").textContent =
+        "个人含跨区客户，不含市场任务。同比按当前客户归属。"),
+    Ht === 4 &&
+      (Xt("mnote").textContent =
+        rn === 2027
+          ? "同比按客户编号匹配上年。未报、缺基数或无目标时，相应比率留空。"
+          : "原账空白保留为 —，明确填零保留为 0。点击客户查看逐月明细。"),
+    Ht === 4 && Xl && rn === 2027 && !xd && Hu === "smart" && Ys === "billing")
+  ) {
+    let k = bl(
+      e.pool
+        .filter((C) => (!Tn || C.region === Tn) && C.country === Xl)
+        .map((C) => C.t[t]),
+    );
+    k &&
+      (Xt("mnote").textContent =
+        "本表仅含具名客户，另有市场任务 " + Gt(k) + " 万元。");
+  }
+  Xt("mpager").innerHTML =
+    `<span>${o.length} 项</span><button aria-label="上页" data-step="-1" ${ji ? "" : "disabled"}>‹</button><span>${ji + 1} / ${u}</span><button aria-label="下页" data-step="1" ${ji + 1 < u ? "" : "disabled"}>›</button>`;
+}
+function gA(e, t = Ht === 5) {
+  let n = Bo[rn],
+    r = e.src,
+    a =
+      n.links[
+        t
+          ? "市场任务"
+          : r.owner?.includes("（")
+            ? Object.keys(n.links).find(
+                (f) =>
+                  f.startsWith("历史归属") &&
+                  f.includes(r.owner.split("（")[0]),
+              )
+            : r.owner
+      ] || n.links.经营总表,
+    u = n.months.map((f, p) => rx(r, p + 1)),
+    s = wi(
+      t
+        ? ["月份", "目标", "占当月中心目标", "占本市场全年目标"]
+        : [
+            "月份",
+            "目标",
+            "净成交",
+            "达成率",
+            "实际－目标",
+            "上年同月",
+            "同比",
+            "环比",
+          ],
+      u.map((f, p) =>
+        t
+          ? [
+              p + 1 + " 月",
+              Gt(f.t),
+              Vn(rr(f.t, n.months[p].target)),
+              Vn(rr(f.t, r.target)),
+            ]
+          : [
+              p + 1 + " 月",
+              Gt(f.t),
+              Gt(f.a),
+              u0(f.rate),
+              mA(f.diff),
+              Gt(f.p),
+              ko(f.yoy),
+              ko(f.mom),
+            ],
+      ),
+      t ? [] : ["9%", "11%", "12%", "17%", "15%", "12%", "12%", "12%"],
+    ),
+    d = document.createElement("div");
+  ((d.className = "detailBackdrop"),
+    (d.id = "monthDetails"),
+    (d.innerHTML = `<div class="detailCard" role="dialog" aria-modal="true"><div class="flex"><h2 title="${Dn(r.name)}">${Dn(r.name)}</h2><a class="ledgerLink" href="#" data-table="${Dn(a)}">${t ? "飞书市场任务" : rn === 2027 ? "打开对应手工账" : "查看历史账本"} ↗</a><button class="close" data-close="true" aria-label="关闭">\xD7</button></div><div class="subline">${[rn + " 年", r.region, r.country, r.owner, r.kind, r.level ? "等级 " + r.level : "", r.year ? "首单 " + r.year + " 年" : ""].filter(Boolean).map(Dn).join("　\xB7　")}　　 年度目标　${Pt(r.target)} 万元${t ? "" : "　　 累计净成交　" + Pt(r.actual) + " 万元"}</div>${
+      !t && (r.key || r.type || r.source || r.format)
+        ? '<div class="profileFacts">' +
+          [
+            ["客户编号", r.key],
+            ["类型", r.type],
+            ["业态", r.format],
+            ["来源", r.source],
+          ]
+            .map(
+              ([f, p]) =>
+                '<span title="' +
+                Dn(p || "待补") +
+                '">' +
+                f +
+                "　<b>" +
+                Dn(p || "待补") +
+                "</b></span>",
+            )
+            .join("") +
+          "</div>"
+        : ""
+    }${s}<div class="mMeta">${t ? "按市场任务原始分月金额展示。" : "金额为万元。未填报的月份留空，负数为净冲销。"}　按 Esc 返回</div></div>`),
+    Xt("stage").appendChild(d),
+    d.querySelectorAll("tbody tr")[Mp() - 1].classList.add("current"),
+    d.querySelector(".close").focus());
+}
+function xl() {
+  ((ha = !1), (ei = 0), Pp());
+}
+function Li(e = !0) {
+  ((xd = ""), (Hu = "smart"), (ji = 0), e && (Ys = Xl = ""));
+}
+function Hse(e) {
+  let t = e.target.closest(".hit");
+  if (nr === 0 && t) {
+    ((wd = +t.dataset.period), (Ht = 2), (Tn = ""), Li(), xl(), Ap(3));
+    return;
+  }
+  if (e.target.id === "monthDetails" || e.target.closest("[data-close]")) {
+    Xt("monthDetails")?.remove();
+    return;
+  }
+  let n = e.target.closest("button");
+  if (!n) return;
+  let r = n.dataset;
+  if (
+    (r.year && rn !== +r.year && ((Tn = ""), (Ht = 2), (wd = 0), Li()),
+    r.page === "3" && (xl(), nr !== 3 && ((Ht = 2), (Tn = ""), Li())),
+    !!["month", "area", "dim", "step", "clear", "row"].some(
+      (o) => r[o] !== void 0,
+    ))
+  ) {
+    if (
+      (e.stopImmediatePropagation(),
+      xl(),
+      r.month && ((wd = +r.month), (ji = 0), Ht === 0 && ((Ht = 2), Li())),
+      r.area !== void 0 && ((Tn = r.area === Tn ? "" : r.area), (Ht = 2), Li()),
+      r.dim !== void 0 && ((Ht = +r.dim), Ht <= 1 && (Tn = ""), Li()),
+      r.step)
+    ) {
+      ((ji += +r.step), s0());
+      return;
+    }
+    if (
+      (r.clear && (r.clear === "zone" && (Tn = ""), Li()), r.row !== void 0)
+    ) {
+      let o = hA[+r.row];
+      if (!o) return;
+      if (Ht === 4 || Ht === 5) {
+        gA(o);
+        return;
+      }
+      (Li(),
+        Ht === 0
+          ? ((wd = o.month), (Ht = 2), (Tn = ""))
+          : Ht === 1
+            ? ((Tn = o.name), (Ht = 2))
+            : ((Ys = Ht === 2 ? "owner" : "billing"), (Xl = o.name), (Ht = 4)));
+    }
+    El();
+  }
+}
+document.addEventListener("click", Hse, !0);
+document.addEventListener("input", (e) => {
+  e.target.id === "msearch" && (xl(), (xd = e.target.value), (ji = 0), s0());
+});
+document.addEventListener("change", (e) => {
+  e.target.id === "msort" && (xl(), (Hu = e.target.value), (ji = 0), s0());
+});
+document.addEventListener("focusin", (e) => {
+  ["msearch", "msort"].includes(e.target.id) && xl();
+});
+document.addEventListener(
+  "keydown",
+  (e) => {
+    if (Xt("monthDetails")) {
+      (e.key === "Escape" && Xt("monthDetails").remove(),
+        e.stopImmediatePropagation());
+      return;
+    }
+    ["INPUT", "SELECT"].includes(e.target.tagName) &&
+      e.stopImmediatePropagation();
+  },
+  !0,
+);
+var vA = [
+    ["全年总览", "区域差额", "团队贡献"],
+    ["客户总览", "存量与增量", "客户前十", "国家前十"],
+    ["出货对账", "量价与同比"],
+    ["当月明细", "逐月对照"],
+  ],
+  ni = 0,
+  Ip = 0,
+  yl = 0,
+  Us = (e, t) => bl(e.map(t)),
+  Jw = (e, t) => (Je(e) && Je(t) ? e - t : null),
+  ti = (e, t, n = Jn) =>
+    '<div class="amountCell"><i style="--len:' +
+    i0(rr(Math.abs(e), t)) +
+    "%;--col:" +
+    n +
+    '"></i>' +
+    Gt(e) +
+    "</div>",
+  Ed = (e) => Math.max(1, ...e.filter(Je).map((t) => Math.abs(t))),
+  r0 = (e) => kd(e, !1),
+  Ws = (e, t) => (Je(e) && t > 0 ? e / t : null);
+function Vse(e) {
+  let t = [
+    "总览下达 " +
+      Pt(e.center.assigned??e.center.target) +
+      " 万　\xB7　实际拆解 " +
+      Pt(e.center.planned) +
+      " 万"+(rn===2027?" · 差 "+precise(e.center.assigned-e.center.target)+" 万":""),
+    "按客户编号统计　\xB7　" + e.customers.length + " 条具名记录",
+    e.finance.month
+      ? "财务截至 " +
+        e.finance.month +
+        " 月　\xB7　业务与部门对账至 " +
+        (e.finance.recon || "—") +
+        " 月"
+      : "财务独立出表　\xB7　上年同期供参考",
+    (rn === 2026 ? "中国区 1–8 月未分月" : "同比按当前客户归属") +
+      "　\xB7　金额单位 万元",
+  ][nr];
+  return (
+    '<div class="reportTabs">' +
+    (rn===2027&&nr===1?["客户结构","存量与增量","全球市场变化","市场大盘与竞品"]:rn===2027&&nr===2?["出货概览","量价与同比","费用支持"]:vA[nr])
+      .map(
+        (n, r) =>
+          '<button data-subview="' +
+          r +
+          '" aria-pressed="' +
+          (r === ni) +
+          '">' +
+          n +
+          "</button>",
+      )
+      .join("") +
+    '</div><div class="reportStamp">' +
+    (rn===2027&&nr===2?(ni===2?"费用按原币展示 · 金额单位为元或原币基本单位":"出货按财务已报月份统计"):t) +
+    "</div>"
+  );
+}
+var Cd = (e, t) => e + '<div class="reportArea">' + t + "</div>",
+  yA = (e, t) => '<div class="twin">' + e + t + "</div>";
+function Wse(e, t) {
+  let n = e.center,
+    r = n.month > 0,
+    o = rn === 2026,
+    a = t ? e.people : e.regions,
+    u = (E) => (o ? E.named : E.actual),
+    s = (E) =>
+      o || n.month === 12
+        ? E.prior
+        : Us(E.monthly.p.slice(0, n.month), ($) => $),
+    d = (E) => (r ? Jw(u(E), s(E)) : null),
+    f = (E) => (r ? Us(E.monthly.t.slice(0, n.month), ($) => $) : null),
+    p = (E) => Jw(E.actual, E.target),
+    h = Us(e.pool, (E) => E.target),
+    g = Cl([
+      [
+        t ? "到户目标合计" : rn===2027?"大区实际拆解":"大区年度目标",
+        Sr(a, "target"),
+        "万元",
+        t && !o ? "市场任务另列　" + Pt(h) : "总览下达　" + Pt(n.assigned??n.target),
+      ],
+      [
+        "累计净成交",
+        n.actual,
+        "万元",
+        r ? "年度达成　" + Vn(n.rate) : "等待业务填报",
+      ],
+      [
+        t ? "有目标的账本" : "有目标大区",
+        a.filter((E) => E.target > 0).length,
+        "个",
+        t ? "含待分与交接账　" + a.length + " 项" : "以客户所在大区为准",
+      ],
+      [
+        "已达年度目标",
+        r ? a.filter((E) => E.rate >= 100 && E.target > 0).length : null,
+        "个",
+        r ? "未设目标不计算达成率" : "未报时不判断完成情况",
+      ],
+    ]),
+    v = Ed(a.map((E) => E.target)),
+    x = Ed(a.map((E) => E.actual)),
+    w = o ? "具名同比" : "同客同比",
+    S = [
+      t ? "业务员" : "大区",
+      ...(t ? ["分组"] : []),
+      "年目标",
+      "累计净成交",
+      "年达成",
+      "实际－年目标",
+      ...(o
+        ? ["本年具名", "上年具名"]
+        : ["已拆至当月", "进度差", "上年同客全年"]),
+      "同比增减",
+      w,
+      "成交户",
+      "增量户",
+    ],
+    k = (
+      t
+        ? [...a].sort((E, $) => {
+            let M = (N) => {
+              let P = e.regions.findIndex((T) => T.name === N.region);
+              return P < 0 ? 9 : P;
+            };
+            return M(E) - M($) || ($.target || 0) - (E.target || 0);
+          })
+        : a
+    ).map((E) => [
+      drillButton(t?"rep":"zone",E.name,E.name),
+      ...(t ? [Dn(E.region)] : []),
+      ti(E.target, v, qr),
+      ti(E.actual, x),
+      u0(E.rate),
+      r0(p(E)),
+      ...(o
+        ? [Gt(E.named), Gt(E.prior)]
+        : [Gt(f(E)), r0(Jw(E.actual, f(E))), Gt(E.prior)]),
+      r0(d(E)),
+      ko(r ? Yl(u(E), s(E)) : null),
+      bi(E.count),
+      bi(E.newCount),
+    ]),
+    C = o
+      ? "年度实绩含历史调节，同比增减和同比率按具名客户计算。无上年正基数时不算增长率。"
+      : "同客同比按当前归属和上年已拆同月累计计算。进度差为净成交减累计已拆目标。",
+    F = lr(
+      t ? "团队年度进度与客户贡献" : "大区年度进度与客户贡献",
+      "金额单位　万元",
+      wi(
+        S,
+        k,
+        t
+          ? [
+              "12%",
+              "7%",
+              "9%",
+              "9%",
+              "9%",
+              "10%",
+              ...(o ? ["8%", "8%"] : ["7%", "7%", "9%"]),
+              "8%",
+              "8%",
+              "5%",
+              "5%",
+            ]
+          : [],
+      ),
+      Jn,
+      C,
+    );
+  if (t) return Cd(g, F);
+  let A = e.regions.map((E) => {
+    let $ = e.customers.filter((W) => W.region === E.name),
+      M = e.pool.filter((W) => W.region === E.name),
+      N = Sr($, "target"),
+      P = Us(E.monthly.t, (W) => W),
+      T = Us(E.monthly.a, (W) => W),
+      L = Sr($, "actual");
+    return [
+      drillButton("zone",E.name,E.name),
+      Gt(N),
+      Gt(o ? ri(E.target, N) : Sr(M, "target")),
+      Gt(P),
+      Gt(ri(E.assigned??E.target, P)),
+      Gt(T),
+      Gt(ri(E.actual, T)),
+      Gt(r ? L : null),
+      Gt(r ? ri(E.actual, L) : null),
+    ];
+  });
+  return Cd(
+    g,
+    '<div class="stack">' +
+      F +
+      lr(
+        "从总目标到客户账本",
+        "年度拆解与实绩核对　\xB7　万元",
+        wi(
+          [
+            "大区",
+            "客户年目标",
+            o ? "目标调节" : "市场年任务",
+            "月目标合计",
+            "目标未拆",
+            "月实绩合计",
+            "实绩未拆",
+            "具名净额",
+            "实绩调节",
+          ],
+          A,
+        ),
+        wl,
+        "未拆金额解释年度与分月差异，调节金额解释中心与具名客户差异。两项不相加。",
+      ) +
+      "</div>",
+  );
+}
+function Use(e) {
+  let t = e.months,
+    n = t.filter((p) => Je(p.actual)),
+    r = Sr(t, "target"),
+    o = Us(n, (p) => p.actual),
+    a = Us(n, (p) => p.target),
+    u = Ed(t.map((p) => p.actual)),
+    s = Ed(t.map((p) => p.target)),
+    d = Cl([
+      ["全年已拆目标", r, "万元", "下达待拆　" + Pt(ri(e.center.target, r))],
+      ["已报月净成交", o, "万元", "已报月份　" + n.length + " / 12"],
+      ["已报月达成率", rr(o, a), "%", "已报月目标　" + Pt(a)],
+      [
+        "已达标月数",
+        n.length
+          ? n.filter((p) => p.target > 0 && p.actual >= p.target).length
+          : null,
+        "个月",
+        "未报月不参与达标判断",
+      ],
+    ]),
+    f = t.map((p) => [
+      '<button class="monthLink" data-gomonth="' +
+        p.month +
+        '">' +
+        p.month +
+        " 月　›</button>",
+      ti(p.target, s, qr),
+      ti(p.actual, u),
+      u0(p.rate),
+      r0(ri(p.actual, p.target)),
+      Gt(p.prior),
+      ko(p.yoy),
+      Gt(p.prev),
+      ko(p.mom),
+      Je(p.actual)
+        ? rn === 2026 && p.month < 9
+          ? "不含中国"
+          : "已填报"
+        : "未填报",
+    ]);
+  return Cd(
+    d,
+    lr(
+      "全年逐月对照",
+      "点击月份查看当月团队　\xB7　万元",
+      wi(
+        [
+          "月份",
+          "月目标",
+          "月净成交",
+          "达成率",
+          "实际－目标",
+          "上年同月",
+          "同比",
+          "前月净额",
+          "环比",
+          "范围",
+        ],
+        f,
+        ["9%", "12%", "12%", "12%", "11%", "9%", "10%", "9%", "9%", "7%"],
+      ),
+      Jn,
+      rn === 2026
+        ? "2025 年无完整分月实绩。9 月起纳入中国区，9 月环比留空。1–8 月合并额只进入全年指标。"
+        : "上年中国区 1–8 月仅有合并数，中心 1–8 月不计算同比。未报与真实填零分开显示。",
+    ),
+  );
+}
+function qse(e) {
+  let t = e.center,
+    n = t.month > 0,
+    r = e.customers,
+    o = rn === 2026,
+    a = Cl([
+      [
+        "存量成交",
+        n ? r.filter((f) => f.kind === "存量" && f.actual > 0).length : null,
+        "户",
+        "按账本客户属性分组",
+      ],
+      ["增量成交", t.newCount, "户", "净成交大于零"],
+      [
+        "增量金额占比",
+        rr(t.new, t.actual),
+        "%",
+        n ? "增量净额　" + Pt(t.new) + " 万元" : "等待填报",
+      ],
+      [
+        "户均净成交",
+        Ws(t.actual, t.count),
+        "万元",
+        "中心净成交 \xF7 正净额户数",
+      ],
+    ]),
+    u = e.regions.map((f) => [f.name, r.filter((p) => p.region === f.name)]),
+    s = ["S", "A", "B", "其他等级", "未标级"].map((f, p) => [
+      f,
+      r.filter((h) =>
+        p < 3
+          ? h.level === f
+          : p === 3
+            ? h.level && !["S", "A", "B"].includes(h.level)
+            : !h.level,
+      ),
+    ]);
+  function d(f) {
+    let p = Ed(f.map(([, g]) => Sr(g, "actual"))),
+      h = Ed(f.map(([, g]) => Sr(g, "target")));
+    return wi(
+      [
+        "分组",
+        "客户数",
+        "客户年目标",
+        "上年全年",
+        "存量净额",
+        "增量净额",
+        "具名合计",
+        "成交户",
+        "增量户",
+        "增量占比",
+      ],
+      f.map(([g, v]) => {
+        let x = n
+            ? Sr(
+                v.filter((y) => y.kind === "存量"),
+                "actual",
+              )
+            : null,
+          w = n
+            ? Sr(
+                v.filter((y) => y.kind === "增量"),
+                "actual",
+              )
+            : null,
+          S = n ? Sr(v, "actual") : null;
+        return [
+          Dn(g),
+          v.length,
+          ti(Sr(v, "target"), h, qr),
+          Gt(bl(v.map((y) => y.prior))),
+          Gt(x),
+          Gt(w),
+          ti(S, p),
+          bi(n ? v.filter((y) => y.actual > 0).length : null),
+          bi(
+            n
+              ? v.filter((y) => y.kind === "增量" && y.actual > 0).length
+              : null,
+          ),
+          Vn(rr(w, S)),
+        ];
+      }),
+    );
+  }
+  return Cd(
+    a,
+    '<div class="stack">' +
+      lr(
+        "各大区存量与增量",
+        "具名客户　\xB7　万元",
+        d(u),
+        Jn,
+        o
+          ? "此处只列归属客户的金额。中心另含历史调节，未分配到客户。"
+          : "客户年目标不含市场任务。上年全年按本年客户归属汇总。",
+      ) +
+      lr(
+        "客户等级与贡献",
+        "按客户编号统计　\xB7　万元",
+        d(s),
+        wl,
+        "存量和增量取自账本标签，首单年份单独用于留存。未标级客户单列。",
+      ) +
+      "</div>",
+  );
+}
+function Gse(e, t) {
+  let n = e.center,
+    r = n.month > 0,
+    o = e.customers,
+    a = e.nations.filter((F) => F.name !== "待分国家"),
+    u = o.filter((F) => F.prior > 0),
+    s = u.filter((F) => Je(F.actual) && F.actual <= 0),
+    d = u
+      .filter((F) => F.actual > 0)
+      .map((F) => {
+        let A = n.month === 12 ? F.prior : bl(F.monthly.p.slice(0, n.month));
+        return { ...F, basis: A, fall: ri(A, F.actual) };
+      })
+      .filter((F) => F.fall > 0),
+    f = Sr(a, "target"),
+    p =
+      rn === 2027
+        ? ri(n.planned, f)
+        : Sr(
+            e.nations.filter((F) => F.name === "待分国家"),
+            "target",
+          ),
+    h = a
+      .filter((F) => F.target > 0 && Je(F.actual) && F.target > F.actual)
+      .map((F) => ({ ...F, short: F.target - F.actual })),
+    g = a.filter((F) => F.new > 0),
+    v = Cl(
+      t
+        ? [
+            ["已分国家年目标", f, "万元", "按国家进度汇总"],
+            [
+              "待分国家目标",
+              p,
+              "万元",
+              rn === 2027 ? "含到户与跨国任务，单列" : "具名待分客户",
+            ],
+            [
+              "年度目标未达",
+              r ? h.length : null,
+              "个国家",
+              "仅统计有目标的明确国家",
+            ],
+            [
+              "增量贡献为正",
+              r ? g.length : null,
+              "个国家",
+              "按增量客户净额判断",
+            ],
+          ]
+        : [
+            ["上年成交", u.length, "户", "按上年全年净额大于零"],
+            [
+              "尚未复购",
+              r ? s.length : null,
+              "户",
+              r ? "上年净额　" + Pt(Sr(s, "prior")) + " 万元" : "待本年填报",
+            ],
+            ["复购回落", r ? d.length : null, "户", "两期净成交均大于零"],
+            [
+              "回落金额",
+              r ? Sr(d, "fall") : null,
+              "万元",
+              n.month === 12 ? "按两年全年对比" : "上年同期仅含可拆金额",
+            ],
+          ],
+    ),
+    x = (F, A, E, $, M = !1) => {
+      let N = zu(
+        F.filter((T) => T[A] > 0),
+        A,
+      ).slice(0, 10);
+      if (!N.length)
+        return (
+          '<div class="blank">' +
+          (r ? "本期没有符合条件的记录" : "本年尚未填报，暂不排名") +
+          "</div>"
+        );
+      let P = N[0][A];
+      return wi(
+        E,
+        N.map((T, L) => [
+          '<button class="topLink" data-profile="' +
+            Dn(t ? T.name : T.key) +
+            '" data-scope="' +
+            (t ? "country" : "customer") +
+            '" title="' +
+            Dn(
+              [T.name, T.key, T.country, T.owner]
+                .filter(Boolean)
+                .join(" \xB7 "),
+            ) +
+            '">' +
+            Fp(L + 1, T.name) +
+            " ›</button>",
+          ...$(T, P),
+        ]),
+        M
+          ? ["34%", "20%", "15%", "15%", "16%"]
+          : t
+            ? ["28%", "18%", "19%", "18%", "17%"]
+            : ["37%", "20%", "20%", "23%"],
+      );
+    },
+    w = r ? (Ip === 1 ? "target" : "actual") : "target",
+    y = x(
+      t ? a : o,
+      w,
+      t
+        ? ["国家", "年目标", "净成交", "达成率", "成交户"]
+        : ["客户", "业务员", "年目标", "净成交"],
+      (F, A) =>
+        t
+          ? [
+              w === "target" ? ti(F.target, A, qr) : Gt(F.target),
+              w === "actual" ? ti(F.actual, A) : Gt(F.actual),
+              Vn(F.rate),
+              bi(F.count),
+            ]
+          : [
+              Dn(F.owner),
+              w === "target" ? ti(F.target, A, qr) : Gt(F.target),
+              w === "actual" ? ti(F.actual, A) : Gt(F.actual),
+            ],
+    ),
+    k = lr(
+      (t ? "国家" : "客户") + (w === "actual" ? "成交" : "目标") + "前十",
+      r ? Gs(["净成交", "年目标"], "rankby", Ip) : "按年度目标",
+      y,
+      Jn,
+      t
+        ? "点击国家查看客户，市场任务另列。"
+        : "点击客户查看逐月账本。按客户编号分列同名客户。",
+    ),
+    C;
+  if (r)
+    if (t) {
+      let F = yl ? g : h,
+        A = yl ? "new" : "short";
+      C = lr(
+        "重点市场前十",
+        Gs(["年度缺口", "增量贡献"], "rankother", yl),
+        x(
+          F,
+          A,
+          ["国家", "年目标", "净成交", "达成率", yl ? "增量净额" : "剩余目标"],
+          (E, $) => [Gt(E.target), Gt(E.actual), Vn(E.rate), ti(E[A], $)],
+        ),
+        wl,
+        "按所选指标的正值降序排列。年度缺口为全年目标减累计净额。",
+      );
+    } else
+      C = lr(
+        "重点跟进前十",
+        Gs(["未复购", "复购回落"], "rankother", yl),
+        yl
+          ? x(
+              d,
+              "fall",
+              ["客户", "业务员", "上年同期", "本年", "回落额"],
+              (F, A) => [
+                Dn(F.owner),
+                Gt(F.basis),
+                Gt(F.actual),
+                ti(F.fall, A, qr),
+              ],
+              !0,
+            )
+          : x(
+              s,
+              "prior",
+              ["客户", "业务员", "上年全年", "本年净额"],
+              (F, A) => [Dn(F.owner), ti(F.prior, A), Gt(F.actual)],
+            ),
+        wl,
+        yl
+          ? "按两期正净额客户的减少额排序。"
+          : "按上年全年净额排序，仅列本年净额未转正的客户。",
+      );
+  else if (t) {
+    let F = a.map((A) => ({
+      ...A,
+      pool: Sr(
+        e.pool.filter((E) => E.country === A.name),
+        "target",
+      ),
+    }));
+    C = lr(
+      "已分国家的市场任务前十",
+      "万元",
+      x(
+        F,
+        "pool",
+        ["国家", "年目标", "客户任务", "市场任务", "市场占比"],
+        (A, E) => [
+          Gt(A.target),
+          Gt(A.target - A.pool),
+          ti(A.pool, E, qr),
+          Vn(rr(A.pool, A.target)),
+        ],
+      ),
+      wl,
+      "未报时展示市场任务，填报后可切换年度缺口和增量贡献。",
+    );
+  } else
+    C = lr(
+      "上年成交前十",
+      "按当前归属　\xB7　万元",
+      x(u, "prior", ["客户", "业务员", "上年净额", "今年目标"], (F, A) => [
+        Dn(F.owner),
+        ti(F.prior, A),
+        Gt(F.target),
+      ]),
+      wl,
+      "本年未填报，不把上年成交客户判为未复购。",
+    );
+  return Cd(v, yA(k, C));
+}
+function Yse(e, t, n, r, o) {
+  let a = [r, o],
+    u = 700,
+    s = 208,
+    d = a.flatMap((C) => C.v).filter(Je);
+  if (!d.length) return lr(t, n, '<div class="blank">尚无可比数据</div>');
+  let f = Math.min(0, ...d),
+    p = Math.max(0, ...d),
+    h = Math.max(0.1, Math.ceil((p - f) / 4)),
+    g = Math.floor(f / h) * h,
+    v = Math.max(g + h, Math.ceil(p / h) * h),
+    x = (C) => 63 + ((u - 86) * C) / Math.max(1, e.length - 1),
+    w = (C) => s - 29 - ((C - g) * (s - 45)) / (v - g),
+    S = "",
+    y = "",
+    k = "";
+  for (let C = g; C <= v + 1e-5; C += h) {
+    let F = Math.round(C * 100) / 100;
+    S +=
+      '<text x="45" y="' +
+      (w(F) + 4) +
+      '" text-anchor="end">' +
+      F +
+      '</text><path d="M52 ' +
+      w(F) +
+      'H696" stroke="' +
+      (F === 0 ? "#a0c6e588" : "#91b6cb44") +
+      '" stroke-dasharray="3 4"/>';
+  }
+  for (let C of a) {
+    let F = C.v.map((E, $) => (Je(E) ? [x($), w(E)] : null)),
+      A = tx(F);
+    (A.includes(" C") &&
+      (y +=
+        '<path d="' +
+        A +
+        '" fill="none" stroke="' +
+        C.color +
+        '" stroke-width="2.5"/>'),
+      F.forEach((E, $) => {
+        E &&
+          (y +=
+            '<circle data-period="' +
+            e[$].month +
+            '" data-series="' +
+            C.name +
+            '" cx="' +
+            E[0] +
+            '" cy="' +
+            E[1] +
+            '" r="3.5" stroke="' +
+            C.color +
+            '" stroke-width="2" fill="#142535"/>');
+      }));
+  }
+  return (
+    e.forEach((C, F) => {
+      let A =
+          C.month +
+          " 月" +
+          a
+            .map(
+              ($) =>
+                "&#10;" + $.name + "　" + (Je($.v[F]) ? Pt($.v[F]) + n : "—"),
+            )
+            .join(""),
+        E = (u - 86) / Math.max(1, e.length - 1);
+      k +=
+        '<text x="' +
+        x(F) +
+        '" y="202" text-anchor="middle">' +
+        C.month +
+        '月</text><rect x="' +
+        Math.max(0, x(F) - E / 2) +
+        '" width="' +
+        Math.min(u - x(F) + E / 2, E) +
+        '" height="208" class="hit" fill="white" data-tip="' +
+        A +
+        '"/>';
+    }),
+    lr(
+      t,
+      '<div class="legend">' +
+        a
+          .map(
+            (C) =>
+              '<span class="key" style="--key:' +
+              C.color +
+              '">' +
+              C.name +
+              "</span>",
+          )
+          .join("") +
+        " " +
+        n +
+        "</div>",
+      '<div class="graph compare"><svg viewBox="0 0 700 208" preserveAspectRatio="none">' +
+        S +
+        y +
+        k +
+        "</svg></div>",
+      qr,
+    )
+  );
+}
+function Xse(e) {
+  let t = e.finance,
+    n = t.month > 0,
+    r =
+      t.month ||
+      Math.max(
+        0,
+        ...t.months
+          .filter((f) => Je(f.priorAmt) || Je(f.priorQty))
+          .map((f) => f.month),
+      ),
+    o = t.months
+      .slice(0, r)
+      .map((f) => ({
+        ...f,
+        price: n ? Ws(f.amt, f.qty) : null,
+        last: Ws(f.priorAmt, f.priorQty),
+        aYoY: n ? Yl(f.amt, f.priorAmt) : null,
+        qYoY: n ? Yl(f.qty, f.priorQty) : null,
+      })),
+    a = Cl([
+      [
+        "渠道累计件均",
+        n ? Ws(t.amt, t.qty) : null,
+        "元",
+        "累计出货额 \xF7 累计件数",
+      ],
+      [
+        "上年件均",
+        Ws(t.priorAmt, t.priorQty),
+        "元",
+        n && t.compare ? "同期至 " + t.compare + " 月" : "按上年已报月份",
+      ],
+      [
+        "可比件均同比",
+        n && t.compare
+          ? Yl(
+              Ws(
+                Sr(o.slice(0, t.compare), "amt"),
+                Sr(o.slice(0, t.compare), "qty"),
+              ),
+              Ws(t.priorAmt, t.priorQty),
+            )
+          : null,
+        "%",
+        "按两年同期累计量加权",
+      ],
+      ["可比月数", t.compare || 0, "个月", "财务与业务分别截止"],
+    ]),
+    u = (f, p, h, g, v, x) =>
+      Yse(
+        o,
+        f,
+        p,
+        { name: g, color: Jn, v: o.map((w) => w[h]) },
+        { name: x, color: "#5794ff", v: o.map((w) => w[v]) },
+      ),
+    s = yA(
+      u("出货额与出货量同比", "%", "aYoY", "金额", "qYoY", "数量"),
+      u("渠道件均价", "元／件", "price", "本年", "last", "上年"),
+    ),
+    d = (f) =>
+      wi(
+        ["月份", "本年件均", "上年件均", "件均同比", "金额同比", "销量同比"],
+        f.map((p) => [
+          p.month + " 月",
+          Gt(p.price),
+          Gt(p.last),
+          ko(Yl(p.price, p.last)),
+          ko(p.aYoY),
+          ko(p.qYoY),
+        ]),
+      );
+  return Cd(
+    a,
+    '<div class="stack">' +
+      s +
+      lr(
+        "分月量价",
+        "件均价单位为元　\xB7　只对比相同月份",
+        '<div class="tables">' +
+          d(o.slice(0, 6)) +
+          (o.length > 6 ? d(o.slice(6)) : "") +
+          "</div>",
+        Jn,
+        "同比基数须为正。未报月不填零，全年件均按总金额和总件数计算。",
+      ) +
+      "</div>",
+  );
+}
+function Zse(e) {
+  return nr === 0
+    ? Wse(e, ni === 2)
+    : nr === 1
+      ? ni === 1
+        ? qse(e)
+        : Gse(e, ni === 3)
+      : nr === 2
+        ? Xse(e)
+        : Use(e);
+}
+function Kse(e) {
+  let t = e.dataset,
+    n = Bo[rn];
+  if(nr===2&&t.subview==="2"&&rn===2027){delete n.fees;delete n.feeError;}
+  if (t.subview !== void 0)
+    return (xl(), (ni = +t.subview), (Ip = yl = 0), El(), !0);
+  if (t.rankby !== void 0 || t.rankother !== void 0)
+    return (
+      xl(),
+      t.rankby !== void 0 ? (Ip = +t.rankby) : (yl = +t.rankother),
+      El(),
+      !0
+    );
+  if (t.gomonth !== void 0)
+    return (xl(), (wd = +t.gomonth), (Ht = 2), (Tn = ""), Li(), Ap(3), !0);
+  if (t.profile !== void 0) {
+    if ((xl(), t.scope === "country"))
+      ((Ht = 4), (Tn = ""), Li(), (Ys = "billing"), (Xl = t.profile), Ap(3));
+    else {
+      let r = n.customers.find((o) => o.key === t.profile);
+      r && gA({ src: r }, !1);
+    }
+    return !0;
+  }
+  return !1;
+}
+var l0 = [];
+function Jse() {
+  document.querySelectorAll("#view .graph").forEach((t, n) => {
+    let r = t.clientWidth,
+      o = t.clientHeight;
+    if (r < 240 || o < 100 || !l0[n]) return;
+    let a = r + "x" + o;
+    t.dataset.fit !== a && ((t.dataset.fit = a), (t.innerHTML = l0[n](r, o)));
+  });
+}
+function c0() {
+  let e = Math.max(1, innerWidth),
+    t = Math.max(1, innerHeight),
+    n = e / t < 1.055,
+    r = Xt("shell"),
+    o = Xt("stage");
+  document.body.classList.toggle("mobile", n);
+  let a = n ? e / 860 : Math.min(e / 1480, t / 900),
+    u = e / a,
+    s = t / a;
+  ((o.style.width = u + "px"),
+    (o.style.height = n ? "auto" : s + "px"),
+    (o.style.minHeight = s + "px"),
+    (o.style.transform = "scale(" + a + ")"),
+    o.classList.toggle("wide", !n && u >= 1810),
+    o.classList.toggle("tall", !n && s >= 1030),
+    o.style.setProperty(
+      "--column",
+      Math.max(420, Math.min(u * 0.281, 720)) + "px",
+    ),
+    o.style.setProperty("--tallExtra", Math.max(0, s - 900) + "px"),
+    o.style.setProperty(
+      "--baseHead",
+      Math.min(112, 89 + 0.06 * (s - 900)) + "px",
+    ),
+    o.style.setProperty(
+      "--bandH",
+      Math.min(162, 124 + 0.12 * (s - 900)) + "px",
+    ),
+    o.style.setProperty(
+      "--monthH",
+      Math.min(118, 91 + 0.08 * (s - 900)) + "px",
+    ),
+    o.style.setProperty("--areaH", 303 + Math.max(0, s - 900) * 0.43 + "px"),
+    o.style.setProperty(
+      "--donut",
+      Math.min(
+        168,
+        118 + Math.max(0, s - 900) * 0.1 + Math.max(0, u - 1600) * 0.05,
+      ) + "px",
+    ),
+    (r.style.width = "100%"),
+    (r.style.height =
+      (n ? Math.max(t, Math.ceil(o.offsetHeight * a)) : t) + "px"),
+    Jse());
+}
+function El() {
+  let e = Bo[rn];
+  if (!e) {
+    Xt("view").textContent = "正在读取飞书底表…";
+    return;
+  }
+  ((Xt("tabs").innerHTML = a0
+    .map(
+      (n, r) =>
+        `<button class="${nr === n ? "on" : ""}" data-page="${n}"><i>0${r + 1}</i>${n===2&&rn===2027?"出货与费用":Pse[n]}</button>`,
+    )
+    .join("")),
+    (Xt("years").innerHTML =
+      '<button class="on" disabled>' +
+      rn +
+      ' 年</button><button data-sync title="重新读取飞书底表。更新归属前需先复核小满团队客户">刷新</button>'),
+    (Xt("subnav").innerHTML = Vse(e)),
+    Xt("view").classList.toggle("monthly", nr === 3 && !ni),
+    Xt("view").classList.toggle("analytical", !!ni),
+    (l0.length = 0),
+    (Xt("view").classList.toggle("review",rn===2027&&(nr===1||nr===2&&ni===2||nr===0&&!!(dashState.zone||dashState.rep)))),
+    (Xt("view").innerHTML=reviewContent(e)),
+    nr === 3 && !ni && s0(),
+    (Xt("tip").style.display = "none"),
+    (Xt("asof").textContent =
+      `${rn} 年　\xB7　${nr === 2 ? (e.finance.month ? "财务截至 " + e.finance.month + " 月" : "财务尚未出表") : e.center.month ? "业务截至 " + e.center.month + " 月" : "业务尚未填报"}　　更新于 ${Bo.updated || ""}`),
+    (Xt("notice").textContent = ni
+      ? vA[nr][ni] + "　\xB7　金额单位 万元"
+      : nr === 3
+        ? "万元 \xB7 月份卡显示达成率，未报月显示目标"
+        : nr === 2
+          ? "业务与财务按同期间对照"
+          : nr === 1
+            ? "客户按编号统计，累计净额为正计成交"
+            : "金额单位 \xB7 万元"));
+  if(rn===2027){
+    if(nr===1)Xt("notice").textContent=ni===3?"外部行业资料 · 见来源及期间":"金额单位 · 万元";
+    if(nr===2)Xt("notice").textContent=ni===2?"原币分列 · 未填不计零":"按已出表月份显示";
+    if(nr===2&&ni===2)Xt("asof").textContent="2027 年费用 · "+(e.fees?"读取于 "+e.fees.time:"按需读取");
+    if(nr!==2&&new Date().getFullYear()<rn)Xt("asof").textContent="预填待核 · "+Xt("asof").textContent;
+  }
+  let t = Xt("view");
+  (t.classList.remove("enter"), t.offsetWidth, t.classList.add("enter"), c0());
+}
+function Pp() {
+  (document.body.classList.toggle("paused", !ha),
+    (Xt("play").innerHTML =
+      `<svg viewBox="0 0 20 20"><path d="${ha ? "M4 2H8V18H4ZM12 2H16V18H12Z" : "M4 2L18 10L4 18Z"}"/></svg>`),
+    (Xt("play").title = ha ? "暂停轮播（空格）" : "继续轮播（空格）"),
+    Xt("play").setAttribute("aria-label", Xt("play").title));
+}
+function Qw(e) {
+  Ap(a0[(a0.indexOf(nr) + e + 4) % 4]);
+}
+function Ap(e) {dashState.zone=dashState.rep=dashState.search=dashState.dim=dashState.value="";
+  ((ni = Ip = yl = 0),
+    e === 3 && ha && ((Ht = 2), (Tn = ""), Li()),
+    (nr = e),
+    (ei = 0),
+    (bd = Vu = 0),
+    (o0 = 1),
+    El());
+}
+document.addEventListener("click", (e) => {
+  let t = e.target.closest("button");
+  if (!t) return;
+  let n = t.dataset;
+  if (!Kse(t)) {
+    if (t.id === "play") {
+      ((ha = !ha), Pp());
+      return;
+    }
+    if (t.id === "full") {
+      document.fullscreenElement
+        ? document.exitFullscreen()
+        : document.documentElement.requestFullscreen?.().catch(() => {});
+      return;
+    }
+    if ((n.year && ((rn = +n.year), ($p = 0)), n.year || n.page !== void 0)) {
+      Ap(n.page === void 0 ? nr : +n.page);
+      return;
+    }
+    (n.seg !== void 0 && ($p = +n.seg),
+      n.mode !== void 0 && (Vu = +n.mode),
+      n.grp !== void 0 && (bd = +n.grp),
+      n.half !== void 0 && (o0 = +n.half ? 0 : 1),
+      (ei = 0),
+      El());
+  }
+});
+document.addEventListener("keydown", (e) => {
+  Bo[rn] &&
+    (e.key === "ArrowRight" && Qw(1),
+    e.key === "ArrowLeft" && Qw(-1),
+    e.code === "Space" &&
+      e.target.tagName !== "BUTTON" &&
+      (e.preventDefault(), (ha = !ha), Pp()));
+});
+document.addEventListener("pointermove", (e) => {
+  let t = Xt("tip"),
+    n = e.target.dataset?.tip;
+  ((t.style.display = n ? "block" : "none"),
+    n &&
+      ((t.textContent = n),
+      (t.style.left =
+        Math.min(e.clientX + 14, innerWidth - t.offsetWidth - 8) + "px"),
+      (t.style.top =
+        Math.min(e.clientY + 14, innerHeight - t.offsetHeight - 8) + "px")));
+});
+var n0 = Xt("dust").getContext("2d"),
+  Qse = Array.from({ length: 76 }, (e, t) => [
+    Math.random() * 1600,
+    Math.random() * 900,
+    0.1 + Math.random() * 0.24,
+    Wu[t % 4],
+  ]),
+  fA = 0;
+function bA(e) {
+  if (
+    ha &&
+    !document.hidden &&
+    ((ei += Math.min(e - (sA || e), 90)),
+    ei > 2e4 && Qw(1),
+    !ni &&
+      nr === 3 &&
+      ei > 6800 &&
+      ei < 6900 &&
+      Ht === 2 &&
+      ((Ht = 3), Li(), El()),
+    !ni &&
+      nr === 3 &&
+      ei > 13400 &&
+      ei < 13500 &&
+      Ht === 3 &&
+      ((Ht = 4), Li(), El()),
+    nr === 1 &&
+      Bo[rn].center.month &&
+      ei >= 6700 &&
+      Vu === 0 &&
+      ei < 6900 &&
+      ((Vu = 1), El()),
+    nr === 1 &&
+      Bo[rn].center.month &&
+      ei >= 13400 &&
+      Vu === 1 &&
+      ei < 13600 &&
+      ((Vu = 2), El()),
+    e - fA > 40 && !Dse)
+  ) {
+    ((fA = e), n0.clearRect(0, 0, 1600, 900));
+    for (let n of Qse)
+      ((n[0] = (n[0] + n[2]) % 1600),
+        (n0.fillStyle = n[3]),
+        (n0.globalAlpha = 0.35 + 0.22 * Math.cos(e / 1300 + n[1])),
+        n0.fillRect(n[0], n[1], 2.7, 1.6));
+  }
+  ((sA = e), (Xt("progress").style.transform = `scaleX(${ei / 2e4})`));
+  let t = `0${a0.indexOf(nr) + 1} / 04　${ha ? Math.ceil((2e4 - ei) / 1e3) + "s" : "暂停"}`;
+  (Xt("counter").textContent !== t && (Xt("counter").textContent = t),
+    requestAnimationFrame(bA));
+}
+window.addEventListener("resize", c0);
+document.addEventListener("fullscreenchange", () => requestAnimationFrame(c0));
+Pp();
+c0();
+requestAnimationFrame(bA);
+function wA(e, t, n) {feeSerial++;feeWaiting=false;
+  ((rn = e),
+    (Bo[e] = t),
+    (Bo.updated = n),
+    Xt("monthDetails")?.remove(),
+    (Xt("shell").hidden = !1),
+    (Xt("gate").hidden = !0),
+    El());
+}
+function ox() {
+  return (
+    !!Xt("monthDetails") || !!document.activeElement?.closest(".dbar") ||
+    ["msearch", "msort"].includes(document.activeElement?.id)
+  );
+}
+function ix(e) {
+  (Xt("monthDetails")?.remove(), (ha = !1), Pp(), Xt("view").replaceChildren());
+  for (let t of Object.keys(Bo)) delete Bo[t];
+  ((Xt("shell").hidden = !0),
+    (Xt("gate").hidden = !1),
+    (Xt("tip").style.display = "none"),
+    (Xt("hint").textContent = e));
+}
+function Dp(e) {if(nr===2&&ni===2&&Bo[rn]?.fees){Xt("asof").textContent="2027 年费用 · 读取于 "+Bo[rn].fees.time;return;}
+  if (!Bo[rn]) return;
+  let t = Bo[rn],
+    n =
+      nr === 2
+        ? t.finance.month
+          ? "财务截至 " + t.finance.month + " 月"
+          : "财务尚未出表"
+        : t.center.month
+          ? "业务截至 " + t.center.month + " 月"
+          : "业务尚未填报";
+  (e.startsWith("已核对 ") && (Bo.updated = e.slice(4)),
+    (Xt("asof").textContent = (new Date().getFullYear()<rn?"预填待核 · ":"")+rn + " 年　\xB7　" + n + "　　" + e));
+}
+var ax = !1,
+  lx = !1,
+  sx,
+  Od = {},
+  ux = "",
+  Sd = !1,
+  xA = 0,
+  ece = (e) => {
+    Sd || (document.getElementById("hint").textContent = e);
+  },
+  EA = () => {
+    try {
+      Hs.dashboard?.state && Hs.dashboard.setRendered().catch(() => {});
+    } catch {}
+  },
+  cx = new Map();
+function tce() {
+  let e = Hs.dashboard,
+    t = e?.state;
+  if (t !== "Create" && t !== "Config") return;
+  let n = document.createElement("aside");
+  n.style.cssText =
+    "display:flex;gap:12px;align-items:center;padding:0 14px;color:#d8e6f0;background:#20262d;border-top:1px solid #607787;position:fixed;bottom:0;left:0;right:0;z-index:95;font:13px/1.5 system-ui;height:48px";
+  let r = document.createElement("span"),
+    o = document.createElement("button");
+  ((o.type = "button"),
+    (o.style.cssText =
+      "margin-left:auto;color:#0b2835;background:#a2e6ff;border:1px solid #d2f4ff;padding:5px 14px;border-radius:5px;font-size:14px;font-weight:600;flex-shrink:0"),
+    (r.textContent = "只读联动当前多维表格 \xB7 仅保存组件设置"));
+  let a = t === "Create" ? "添加到当前仪表盘" : "保存组件设置";
+  ((o.textContent = a),
+    (o.onclick = async (u) => {
+      if ((u.stopPropagation(), !Sd || !Od.中心总览)) {
+        r.textContent = "请等待读取完成后再添加";
+        return;
+      }
+      ((o.disabled = !0), (o.textContent = "保存中…"));
+      try {
+        if (
+          (await e.saveConfig({
+            dataConditions: [
+              {
+                tableId: Od.中心总览,
+                dataRange: { type: "ALL" },
+                groups: [],
+                series: "COUNTA",
+              },
+            ],
+            customConfig: { layout: "ice", start: "monthly" },
+          })) === !1
+        )
+          throw Error("declined");
+        ((o.textContent = "已保存"),
+          (r.textContent = "经营大屏 \xB7 请返回仪表盘查看"));
+      } catch {
+        ((o.disabled = !1),
+          (o.textContent = a),
+          (r.textContent = "未能保存，请核对仪表盘编辑权限"));
+      }
+    }),
+    n.append(r, o),
+    document.body.append(n));
+}
+document.addEventListener("fullscreenerror", () => {
+  let e = document.createElement("div");
+  ((e.textContent =
+    "请先切回当前飞书标签页，再点全屏。也可使用仪表盘的放大按钮。"),
+    (e.style.cssText =
+      "position:fixed;top:42px;right:8px;max-width:88vw;z-index:99;color:#ddf5ff;background:#263540;border:1px solid #85daf8;border-radius:5px;padding:8px 12px;font-size:13px"),
+    document.body.append(e),
+    setTimeout(() => e.remove(), 5e3));
+});
+function $d(e = 1500) {
+  (clearTimeout(sx),
+    (sx = setTimeout(() => {
+      document.hidden || d0(!1);
+    }, e)));
+}
+function nce(e, t) {
+  if (cx.has(t)) return;
+  let n = [];
+  for (let r of ["onRecordAdd", "onRecordModify", "onRecordDelete"])
+    try {
+      let o = e[r](() => $d());
+      typeof o == "function" && n.push(o);
+    } catch {}
+  cx.set(t, n);
+}
+async function d0(e) {
+  if (ax) {
+    lx = !0;
+    return;
+  }
+  if (!e && ox()) {
+    $d(3e3);
+    return;
+  }
+  ax = !0;
+  let t = () => new Date().toLocaleTimeString("zh-CN", { hour12: !1 });
+  (e && Sd && Dp("正在核对各表…"), ece("正在读取完整记录，并核对各月汇总…"));
+  try {
+    let n,
+      r = await Promise.race([
+        aA(Hs.base, nce),
+        new Promise((d, f) => {
+          n = setTimeout(
+            () =>
+              f(
+                new Error("服务未返回，请在飞书多维表格的「自定义插件」中打开"),
+              ),
+            45e3,
+          );
+        }),
+      ]).finally(() => clearTimeout(n)),
+      o = r.y===2027?currentPlan(uA(r)):uA(r),
+      a = ["欧洲", "美洲", "亚太", "中国"];
+    o.regions.sort((d, f) => a.indexOf(d.name) - a.indexOf(f.name));
+    for (let d of [o.customers, o.people, o.nations, o.pool])
+      d.sort(
+        (f, p) =>
+          f.name.localeCompare(p.name, "zh-CN") ||
+          String(f.key || f.owner || f.region).localeCompare(
+            String(p.key || p.owner || p.region),
+            "zh-CN",
+          ),
+      );
+    let u = JSON.stringify(o),
+      s =
+        t() +
+        " \xB7 " +
+        o.customers.length +
+        " 条具名 / " +
+        r.snap.经营总表.length +
+        " 行";
+    if (!e && ox()) {
+      $d(3e3);
+      return;
+    }
+    if(Sd&&ux===u&&!e&&r.y===2027&&nr===2&&ni===2&&!feeWaiting)loadFees(Bo[rn]);
+    (!Sd || ux !== u || e ? wA(r.y, o, s) : Dp("已核对 " + s),
+      (xA = 0),
+      EA(),
+      (Sd = !0),
+      (Od = r.ids),
+      (ux = u));
+  } catch (n) {
+    ((Sd = !1), (Od = {}), (ux = ""));
+    let r = String(n?.message || "");
+    (ix(
+      /^(经营|区域|年度|业务员|财务|中心|缺少|无法读取|统计月|具名|请从|客户|金额|历史|市场|月度|国家|服务|\d+月)/.test(
+        r,
+      )
+        ? r
+        : "飞书未返回完整数据，请确认当前为多维表格的自定义插件窗口。",
+    ),
+      EA(),
+      ++xA <= 2 && $d(2600));
+  } finally {
+    ((ax = !1), lx && ((lx = !1), $d()));
+  }
+}
+document.addEventListener(
+  "click",
+  async (e) => {
+    let t = e.target.closest("[data-sync],#openbase,[data-table]");
+    if (!t) return;
+    if (
+      (e.preventDefault(),
+      e.stopImmediatePropagation(),
+      t.hasAttribute("data-sync"))
+    ) {
+      CA && d0(!0);
+      return;
+    }
+    let n = t.dataset.table || Od.经营总表;
+    if (!(!n || !Object.values(Od).includes(n)))
+      try {
+        (await Hs.ui.switchToTable(n)) || Dp("请在左侧打开对应底表");
+      } catch {
+        Dp("请在左侧打开对应底表");
+      }
+  },
+  !0,
+);
+var CA =
+  window.parent !== window &&
+  /(^|\.)(feishu\.cn|larksuite\.com|feishu\.com|larkoffice\.com)$/i.test(
+    (() => {
+      try {
+        return new URL(
+          document.referrer || window.location.ancestorOrigins?.[0],
+        ).hostname;
+      } catch {
+        return "";
+      }
+    })(),
+  );
+if (!CA)
+  ((document.querySelector("#gate [data-sync]").hidden = !0),
+    ix(
+      "请在飞书多维表格的自定义插件内打开。单独打开这个文件不会显示任何业务数据。",
+    ));
+else {
+  tce();
+  let e = setInterval(() => {
+    document.hidden || d0(!1);
+  }, 3e4);
+  (document.addEventListener("visibilitychange", () => {
+    document.hidden || $d(300);
+  }),
+    window.addEventListener(
+      "pagehide",
+      () => {
+        (clearInterval(e), clearTimeout(sx));
+        for (let t of cx.values()) for (let n of t) n();
+      },
+      { once: !0 },
+    ),
+    d0(!0));
+}
+
+})();
