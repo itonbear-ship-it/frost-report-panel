@@ -2109,6 +2109,15 @@ const feeLink=value=>{
 async function fetchExpenses(base,info,listen){
  const {ids,snap}=info, names=distinct([...snap.业绩跟踪.map(r=>Nn(r.业务员)).filter(x=>!isPending(x)),...Object.keys(ids).filter(x=>/^费用明细\s*[-－—]/.test(x)).map(x=>x.replace(/^费用明细\s*[-－—]\s*/,''))]);
  const coverage=[],entries=[];
+ // An SDK may omit buttons from field metadata. The separate dated field check
+ // does not confer or assert that any user can submit a form.
+ const audit=(async()=>{try{
+   const tableId=ids["使用说明"];if(!tableId)return;
+   const notes=await Ase(await base.getTableById(tableId),"使用说明");
+   const line=notes.find(r=>Nn(r.主题).endsWith("费用支持"));
+   const match=Nn(line?.填报与查看).match(/^已核对费用发生按钮及客户关联（(\d{4}-\d{2}-\d{2})）\s*(.+)$/);
+   if(match)return {time:match[1],names:new Set(match[2].split('、'))};
+ }catch{} })();
  let cursor=0;
  async function next(){while(cursor<names.length){
    let owner=names[cursor++], region=Nn(snap.业绩跟踪.find(r=>Nn(r.业务员)===owner)?.组别),name=Object.keys(ids).find(k=>/^费用明细\s*[-－—]/.test(k)&&k.replace(/^费用明细\s*[-－—]\s*/,"")===owner);
@@ -2127,13 +2136,13 @@ async function fetchExpenses(base,info,listen){
       if(!ids[owner])throw Error();
       const ledger=await base.getTableById(ids[owner]);listen(ledger,ids[owner]);
       const columns=await ledger.getFieldMetaList();
-      meta.button=columns.some(x=>x.name==="费用发生"&&(x.type===3001||String(x.type).toLowerCase()==="button"||x.uiType==="Button"));
+      meta.button=columns.some(x=>x.name==="费用发生");
       meta.linked=!!linkTarget||columns.some(x=>(x.property?.tableId||x.property?.table_id)===ids[name]);
       if(work.length){const personal=await Ase(ledger,owner);map=new Map(personal.map(r=>[r._rid,r]));}
       ledgerOk=true;
     }catch{}
     meta.count=work.length;
-    meta.status=!ledgerOk?"手工账不可读":!meta.linked?"关联待复核":meta.button?"有按钮 · 权限待验":"已关联 · 未见按钮";
+    meta.status=!ledgerOk?"手工账不可读":!meta.linked?"关联待复核":meta.button?"有按钮 · 权限待验":"已关联 · 入口待核";
     for(let r of work){
       const linked=r._links||[], customer=linked.length===1?map.get(linked[0]):null;
       const custName=Nn(customer?.客户名称), key=Nn(customer?.客户编号), type=Nn(r.费用类型)||"未填写类型", amount=ho(r.费用金额);
@@ -2142,11 +2151,15 @@ async function fetchExpenses(base,info,listen){
       let currency=({人民币:"CNY",美元:"USD",欧元:"EUR",港币:"HKD",英镑:"GBP",RMB:"CNY"})[rawCur]||rawCur||"币种待核";
       const valid=!!month&&Je(amount)&&currency!=="币种待核";
       if(valid&&custName&&Nn(r.费用类型))meta.filled++;
-      entries.push({id:r._rid, owner,region:Nn(customer?.区域)||region||"未分区",customer:custName||"客户待核",key:key||"待核/"+r._rid,type,month,amount,currency,group:classifyExpense(type),detail:Nn(r.明细||r.备注||r.费用说明),valid,table:ids[name],matched:!!custName})
+      entries.push({id:r._rid, owner,region:Nn(customer?.区域)||"区域待核",customer:custName||"客户待核",key:key||"待核/"+r._rid,type,month,amount,currency,group:classifyExpense(type),detail:Nn(r.明细||r.备注||r.费用说明),valid,table:ids[name],matched:!!custName})
     }
    }catch{meta.status="明细不可读";meta.count=null}
  }}
  await Promise.all([next(),next(),next()]);
+ const checked=await audit;
+ for(const c of coverage){
+   if(c.status==="已关联 · 入口待核"&&checked?.names.has(c.owner))c.status="已关联 · "+checked.time+" 核过按钮";
+ }
  return {entries:entries.sort((a,b)=>b.month-a.month||a.id.localeCompare(b.id)),coverage:coverage.sort((a,b)=>a.owner.localeCompare(b.owner))};
 }
 function classifyExpense(type){
@@ -2168,7 +2181,7 @@ function annualDrill(d){
  let total=Sr(q,'target'),net=sumKnown(q,currentNet);
  return '<div class="dbar">'+dBtn('back','all',vA[0][ni])+' › '+(zone?dBtn("zone",zone,zone+"团队"):"全部大区")+(rep?' › <strong>'+Dn(rep)+'</strong>':'')+'<span class="spacer"></span>'+(rep?'<input id="annual-search" placeholder="查客户、编号、国家" value="'+Dn(search)+'" aria-label="查客户">':'')+dBtn("back",rep&&zone?"team":"all","← 返回")+'</div>'+
  Cl([["具名客户",q.length,"户","已填 "+posted.length+" 户"],["到户拆解",total,"万元",rep?"按客户所在大区归集":"另有市场任务 "+precise(Sr(m,"target"))+" 万元"],["已填净成交",net,"万元","未填不计作零"],["到户年达成率",rr(net,total),"%","净成交 ÷ 到户拆解目标"]])+
- pane(rep?'客户明细':'区域团队',rep?'点客户看逐月目标与实绩':'点负责人查看客户 · 保留跨区业务员',body,'dlist');
+ pane(rep?'客户明细':'区域团队',rep?'点客户看逐月目标与实绩':'按客户大区，含跨区负责人 · 点姓名看客户',body,'dlist');
 }
 function currentPlan(d){
  const c=d.center;
@@ -2190,7 +2203,7 @@ function feeView(d){
  dSelect('f.customer',[...new Map(entries.map(x=>[x.key,x.customer+" · "+x.owner+" · "+x.key])).entries()],f.customer,'客户')+
  dSelect('f.type',distinct([...entries.map(x=>x.type),...coverage.flatMap(x=>x.types||[])]),f.type,'费用类型')+
  dSelect('f.currency',distinct(entries.map(x=>x.currency)),f.currency,'币种')+
- dBtn('clearFee','','重置')+'<span class="spacer"></span>'+dBtn('coverage','',coverage.filter(x=>x.button&&x.linked).length+'/'+coverage.length+' 有入口 · '+coverage.filter(x=>x.count>0).length+' 人已填 ↗')+'</div>';
+ dBtn('clearFee','','重置')+'<span class="spacer"></span>'+dBtn('coverage','',coverage.filter(x=>x.linked).length+'/'+coverage.length+' 已关联 · '+coverage.filter(x=>x.count>0).length+' 人已填 ↗')+'</div>';
  const money=rows=>cGroup(rows.filter(x=>x.valid),x=>x.currency).map(([c,list])=>[c,list.reduce((s,x)=>s+Math.round(x.amount*100),0)/100]);
  const formatMoney=([k,v])=>Dn(k)+' '+v.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
  const card=(title,list,hue,desc)=>{
@@ -2210,13 +2223,14 @@ function feeView(d){
  const show=cohort.filter(x=>!x.month||x.month<=month);
  let ledger=wi(["客户","负责人","大区","实际类型","分类","月份","原币金额","明细 / 待核原因"],show.map((x,i)=>[
  dBtn("feeCust",x.key,x.customer),Dn(x.owner),Dn(x.region),dBtn("feeType",x.type,x.type),x.group,x.month?x.month+" 月":"待核",x.currency==="币种待核"?precise(x.amount)+" · 待核":Je(x.amount)?formatMoney([x.currency,x.amount]):"待填",dBtn('feeDetail',x.id,(!x.matched?"核对客户 · ":"")+(!x.month?"核对月份 · ":"")+(x.currency==="币种待核"?"缺币种 · ":"")+(x.detail||"查看记录 ↗"))]),["20%","10%","8%","15%","8%","7%","14%","18%"]);
- return bar+cards+charts+pane("客户费用台账　<span class='tiny'>1–"+month+" 月及月份待核</span>",show.length+" 笔 · 金额按原币单位，未标币种仅列原值 · 当年未归类 "+year.filter(x=>x.group==="未归类").length+" 笔",show.length?ledger:blank('本筛选范围暂无费用记录。空白行、未配置和未填报均不作零费用。'),'dlist');
+ const unread=coverage.filter(x=>x.count===null).length;
+ return bar+(unread?'<div class="dnote">有 '+unread+' 人未能读取，以下只统计可见记录。请点右上角检查覆盖情况。</div>':'')+cards+charts+pane("客户费用台账　<span class='tiny'>1–"+month+" 月及月份待核</span>",show.length+" 笔 · 金额按原币单位，未标币种仅列原值 · 当年未归类 "+year.filter(x=>x.group==="未归类").length+" 笔",show.length?ledger:blank('本筛选范围暂无费用记录。空白行、未配置和未填报均不作零费用。'),'dlist');
 }
 function showExpenseInfo(d,id){
  let x=d.fees.entries.find(r=>r.id===id),list=d.fees.coverage;
  let html=x?'<p>'+Dn(x.customer)+'　'+Dn(x.owner)+'　'+Dn(x.region)+'　'+(x.month?x.month+' 月':'月份待核')+'</p><p>'+Dn(x.type)+'　'+x.group+'　'+precise(x.amount)+' '+Dn(x.currency)+'</p><p>'+Dn(x.detail||'原始记录未提供补充说明')+'</p><p>关联编号 '+Dn(x.key)+'　明细记录 '+Dn(x.id)+'</p><a href="#" data-table="'+Dn(x.table)+'">打开原费用明细 ↗</a>':
  wi(["负责人","组别","关联与入口","非空记录","可按币种汇总且要素完整"],list.map(x=>[Dn(x.owner),Dn(x.region),Dn(x.status),x.count==null?'不可核':x.count||'未填',x.count?x.filled:'—']))+
- '<p>按本人手工账的费用发生按钮与明细关联检查结构。填写权限和本人提交需另行验证。空白行不计笔数，跨区费用按关联客户所在大区归集。</p><p>主动含 MDF、返利、快闪、陈列、样品、展会、培训、探店及促销。客诉或质量赔偿、贴补计被动。运费等用途不明的项目保留未归类。未知币种不汇总。月份按本年度的所属月份读取。</p>';
+ '<p>客户关联按本次读取检查。插件未返回按钮时引用《使用说明》标注日期的字段核查结果。填写权限和本人提交需另行验证。空白行不计笔数，跨区费用按关联客户所在大区归集。</p><p>主动含 MDF、返利、快闪、陈列、样品、展会、培训、探店及促销。客诉或质量赔偿、贴补计被动。运费等用途不明的项目保留未归类。未知币种不汇总。月份按本年度的所属月份读取。</p>';
  let card=document.createElement('div');card.id='monthDetails';card.className='detailBackdrop';
  card.innerHTML='<div class="detailCard reviewModal" role="dialog" aria-modal="true"><div class="flex"><h2>'+(x?"费用明细":"费用配置与填写覆盖")+'</h2><button class="close" data-close="true" aria-label="关闭">×</button></div>'+html+'</div>';Xt("stage").appendChild(card);card.querySelector("button").focus()
 }
@@ -2235,7 +2249,7 @@ const rivals=[
 ];
 function contextView(z){
  const list=contextRefs.filter(x=>!z||x[0]==="全球"||x[0]===z);
- return '<div class="dgrid reading">'+pane("市场大盘","历史公开资料 · 不代表本公司收入或书立市场规模",list.map(([a,b,c,l,url])=>'<div class="story"><b>'+a+'　'+b+'</b><p>'+c+'</p>'+refLink(url,l)+'</div>').join(''))+pane("竞品与渠道观察","品牌官网产品信息 · 无可核实区域销量",rivals.map(([a,b,c,l,url])=>'<div class="story"><b>'+a+'　'+b+'</b><p>'+c+'</p><p>跟踪建议　'+l+'</p>'+refLink(url,'产品来源')+'</div>').join('')+'<div class="story"><b>区域复核</b><p>所选范围　'+Dn(z||"全球")+'。按区域比较下方客户类型、渠道业态和可比净增减。竞品公开商品页不能证明当地铺货、销量或份额。</p>'+refLink(regionalTrends,"区域市场报告")+'</div>')+'</div>';
+ return '<div class="dgrid reading">'+pane("市场大盘","历史公开资料 · 不代表本公司收入或书立市场规模",list.map(([a,b,c,l,url])=>'<div class="story"><b>'+a+'　'+b+'</b><p>'+c+'</p>'+refLink(url,l)+'</div>').join(''))+pane("竞品与渠道观察","品牌官网产品信息 · 无可核实区域销量",rivals.map(([a,b,c,l,url])=>'<div class="story"><b>'+a+'　'+b+'</b><p>'+c+'</p><p>跟踪建议　'+l+'</p>'+refLink(url,'产品来源')+'</div>').join('')+'<div class="story"><b>区域复核</b><p>所选范围　'+Dn(z||"全球")+'。在客户结构与全球市场变化页比较业态、客户类型与可比净增减。竞品公开商品页不能证明当地铺货、销量或份额。</p>'+refLink(regionalTrends,"区域市场报告")+'</div>')+'</div>';
 }
 function comparable(list){
  let delta=0,n=0,submitted=0;
@@ -4696,6 +4710,7 @@ function El() {
             ? "客户按编号统计，累计净额为正计成交"
             : "金额单位 \xB7 万元"));
   if(rn===2027){
+    if(nr===0)Xt("notice").textContent="万元 · 归属以飞书核对记录为准，刷新不直连小满";
     if(nr===1)Xt("notice").textContent=ni===3?"外部行业资料 · 见来源及期间":"金额单位 · 万元";
     if(nr===2)Xt("notice").textContent=ni===2?"原币分列 · 未填不计零":"按已出表月份显示";
     if(nr===2&&ni===2)Xt("asof").textContent="2027 年费用 · "+(e.fees?"读取于 "+e.fees.time:"按需读取");
