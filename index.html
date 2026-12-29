@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow,nosnippet"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="./dashboard.js?rev=annual3" defer></script><meta name="color-scheme" content="dark">
+<html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow,nosnippet"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="./dashboard.js?rev=channels4" defer></script><meta name="color-scheme" content="dark">
 <title>B2B业务中心 · 飞书插件</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:#020c1a;color:#f0faff;font:16px/1.35 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}body{overflow:hidden}
@@ -401,6 +401,16 @@ button.dlink{border:0;text-align:left;background:none;box-shadow:none;color:#82e
 footer [data-timing]{color:#80dffa;font-size:13px;border:0;background:none;padding:3px;cursor:pointer}
 #readStats{background:#112130;color:#d0eafa;max-width:94vw;width:660px;border:1px solid #38667a;border-radius:12px;padding:18px;box-shadow:0 16px 60px #0009}
 #readStats::backdrop{background:#02101ab8}#readStats>div{display:flex;align-items:center;justify-content:space-between}#readStats button{color:#80e1ff;border:1px solid #579bb8;background:none;padding:6px 12px;border-radius:6px;cursor:pointer}#readStats pre{font-size:13px;max-height:65vh;overflow:auto;line-height:1.7;white-space:pre-wrap}
+</style><style>
+.tagged{color:#d8f5ff}.dpanel .needs,.dpanel button.needs{color:#ffce8b}.noMatch{color:#91acc5}
+.rawTag{display:block;color:#a4bed2;font-size:13px;line-height:1.4;margin:3px 0 0;font-weight:400}
+.classMeter{height:3px;background:#253c53;border-radius:5px;margin:1px 0 5px}
+.classMeter i{display:block;height:100%;background:linear-gradient(90deg,#3687ff,#58e4f3);border-radius:5px}
+.taxPanel table :is(th,td){font-size:15px!important;line-height:1.25!important;padding:6px 5px!important;min-height:0!important}
+.taxPanel td:first-child,.taxPanel th:first-child{text-align:left}
+.taxPanel td:not(:first-child),.taxPanel th:not(:first-child){text-align:right}
+.taxPanel tr:has(.noMatch){color:#7790a5}.taxPanel tr:has(.needs){background:#e3a33e08}
+.taxPanel .dscroll{scrollbar-gutter:stable}
 </style></head>
 <body><section id="gate" aria-live="polite"><div><small>B2B业务中心</small><h2>月度达成</h2><p id="hint">正在读取飞书底表，核对中心及各大区合计…</p><button data-sync>重新读取</button> <button type="button" data-timing>读取详情</button></div></section><div id="shell" hidden><div id="stage">
 <canvas id="dust" width="1600" height="900"></canvas><div class="laser"></div>
