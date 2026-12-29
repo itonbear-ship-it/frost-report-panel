@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow,nosnippet"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
-<title>经营中心 · 飞书插件</title>
+<title>B2B业务中心 · 飞书插件</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:#020c1a;color:#f0faff;font:16px/1.35 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}body{overflow:hidden}
 :root{--a:#76ddff;--b:#439fff;--c:#8bc8ff;--d:#d3f4ff;--g:#79a8c7;--line:#ffffff15;--muted:#a9cbe4}
@@ -283,7 +283,14 @@ body:not(.mobile) #stage.wide .box{padding-inline:25px}
 #stage .move.up,#stage .metric .num.overTarget span{color:#ff6c79!important;text-shadow:0 0 12px #ff354522}
 #stage .move.down,#stage .metric .num.shortfall span{color:#40e7a4!important;text-shadow:0 0 12px #13c88c22}
 #stage .move.flat{color:#b8c3d0!important}
-#stage .metric .num.market small:has(+*){color:inherit}
+#stage .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;line-height:1.2}
+#stage .brand img{display:block;object-fit:contain;flex-shrink:0;user-select:none}
+#stage .brand .wordmark{filter:brightness(0) invert(1) drop-shadow(0 0 4px #81d5ff22);width:137px;height:43px}
+#stage .brand .honeybee{margin-right:-5px;filter:drop-shadow(0 1px 3px #0008) drop-shadow(0 0 5px #a1deff30)}
+#stage .brand span{font-size:21px;padding-left:15px;margin-left:5px;letter-spacing:1px;font-weight:600;color:#e5f4ff}
+#stage.wide .brand span{font-size:23px}
+.mobile #stage .brand span{font-size:19px}
+.mobile #stage .brand .wordmark{width:119px}
 #stage .num.market:has(.move.down) small{color:#40e7a4}
 #stage .num.market:has(.move.up) small{color:#ff6c79}
 #stage .metric .hint .move{font-size:1.045em}
@@ -300,9 +307,9 @@ body.mobile #view .row{min-width:0}
 #gate small{color:#81dcff}#gate h2{font-size:32px;margin-top:12px}
 #gate button{border:1px solid #3397d5;color:#abecff;background:#0a3557;border-radius:5px;padding:8px 18px;font-size:14px;margin-top:14px}
 #years .on{opacity:1}#asof{font-size:12px}#gate{background:radial-gradient(ellipse at 50% 0%,#30373f,#0d0f12 77%);min-height:100dvh}#gate>div{background:linear-gradient(130deg,#24292e,#181b20);border-color:#a0b4c444;border-top:2px solid #74d8fa;box-shadow:0 15px 35px #0004}#gate p{font-size:16px;color:#d1d8df}#gate button{background:#2e414d;border-color:#71caeca0;color:#c6f3ff}</style></head>
-<body><section id="gate" aria-live="polite"><div><small>B2B　 /　 经营中心</small><h2>月度达成</h2><p id="hint">正在读取飞书底表，核对中心及各大区合计…</p><button data-sync>重新读取</button></div></section><div id="shell" hidden><div id="stage">
+<body><section id="gate" aria-live="polite"><div><small>B2B业务中心</small><h2>月度达成</h2><p id="hint">正在读取飞书底表，核对中心及各大区合计…</p><button data-sync>重新读取</button></div></section><div id="shell" hidden><div id="stage">
 <canvas id="dust" width="1600" height="900"></canvas><div class="laser"></div>
-<header><div class="brand"><svg viewBox="0 0 48 48" fill="none" stroke-width="3.5" stroke-linejoin="round"><path d="M23 22 6 14 8 6 17 6 24 19 31 6 40 6 42 14 25 22" stroke="#f5f6fa"/><path d="M7 23 24 31 41 23M10 33 24 41 38 33" stroke="#91ecff"/></svg><strong>CuteBee</strong><span>B2B 经营中心</span></div>
+<header><div class="brand"><img class="honeybee" alt="" src="honeybee.png" width="62" height="60"><img class="wordmark" alt="CuteBee" src="wordmark.png" width="135" height="40"><span>B2B业务中心</span></div>
 <nav id="tabs"></nav><div class="actions"><div id="years" class="controls"></div><button class="icon" id="play" aria-label="暂停轮播"></button><button class="icon" id="full" title="全屏" aria-label="切换全屏"><svg viewBox="0 0 20 20"><path d="M1 8V1H8V3H3V8ZM12 1H19V8H17V3H12ZM1 12H3V17H8V19H1ZM17 12H19V19H12V17H17Z"/></svg></button></div></header>
 <main id="view"></main><footer><div class="flex"><div class="status" id="asof"></div><a href="#" id="openbase" >经营总表 ↗</a></div><div class="flex"><span id="notice"></span><div class="progress"><i id="progress"></i></div><span class="counter" id="counter"></span></div></footer></div></div><div id="tip"></div>
-<script src="./dashboard.js?rev=live4" defer></script></body></html>
+<script src="./dashboard.js?rev=live5" defer></script></body></html>
