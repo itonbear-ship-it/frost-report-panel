@@ -244,6 +244,56 @@ header,.lookup .h,.mFilters,.lookupEnd,.mSide .h{min-width:0}
 .mobile .profileFacts{grid-template-columns:repeat(2,minmax(0,1fr));font-size:18px}
 .mFilters input::placeholder{color:#aebac7}
 .monthstrip .mname:after{opacity:.75}
+/* Fill the actual Feishu tile. Graphics are redrawn at their layout width. */
+body:not(.mobile) #shell{width:100%;height:100vh;overflow:hidden;position:relative}
+#stage{grid-template-columns:minmax(0,1fr)}
+#stage #dust{width:100%;height:100%}
+body:not(.mobile) #stage{grid-template-rows:var(--baseHead,89px) minmax(0,1fr) 39px}
+body:not(.mobile) #view:not(.monthly){grid-template-rows:var(--bandH,124px) minmax(0,1.065fr) minmax(0,1fr)}
+body:not(.mobile) #view.monthly{grid-template-rows:var(--monthH,91px) var(--bandH,124px) minmax(0,1fr)}
+body:not(.mobile) #view.monthly>.row{grid-template-columns:var(--column,448px) minmax(0,1fr)!important}
+body:not(.mobile) #view.monthly .mSide{grid-template-rows:var(--areaH,303px) minmax(0,1fr)}
+body:not(.mobile) .mSide .area{flex:1;display:flex;flex-direction:column;justify-content:center;margin-top:0}
+body:not(.mobile) .mSide .area>.flex,body:not(.mobile) .mSide .area>.rail{width:100%}
+body:not(.mobile) .mSide .wheel{width:var(--donut);height:var(--donut)}
+body:not(.mobile) .mSide .spinSummary{justify-content:space-between}
+body:not(.mobile) #mtable td{height:calc(37px + var(--tallExtra)*.062)}
+body:not(.mobile) .metric{display:flex;flex-direction:column;justify-content:center}
+body:not(.mobile) .metric .spark{top:50%;transform:translateY(-50%);max-width:30%}
+body:not(.mobile) #stage.wide .metric .spark{width:146px;height:65px;right:24px}
+body:not(.mobile) #stage.wide .box{padding-inline:25px}
+#stage.wide .monthstrip button{padding-inline:18px}
+#stage.wide .mSide .area .flex{font-size:18px}
+#stage.wide .mSide .mMeta,#stage.wide .mMeta,#stage.wide .noteText,#stage.wide .hint,#stage.wide .key{font-size:15px}
+#stage.wide .lookup .h b,#stage.tall .lookup .h b{font-size:21px}
+#stage.wide nav{font-size:20px;gap:44px}
+#stage.wide #mtable td,#stage.wide #mtable td button,#stage.wide .bNav button{font-size:17px}
+#stage.wide #mtable th{font-size:16px}
+#stage.wide .mFilters input{width:290px}
+#stage.tall .metric{justify-content:space-evenly}
+#stage.tall #mtable td,#stage.tall #mtable td button{font-size:17px}
+#stage.tall .mSide .area .flex{font-size:18px}
+#stage.tall .monthstrip button{display:flex;justify-content:space-evenly;flex-direction:column}
+#stage.tall .area .rail{height:7px;margin-top:12px}
+#stage.tall .mSide .mMeta{font-size:14px}
+#stage.tall .metric .spark{max-width:26%}
+#stage.tall .metric .label,#stage.tall .mFilters input{font-size:17px}
+#stage .move{font-weight:650;font-variant-numeric:tabular-nums;font-style:normal;display:inline-flex;align-items:center;white-space:nowrap;gap:.19em;letter-spacing:-.02em}
+#stage .move i{font-style:normal;font-size:.67em;line-height:1}
+#stage .move.up,#stage .metric .num.overTarget span{color:#ff6c79!important;text-shadow:0 0 12px #ff354522}
+#stage .move.down,#stage .metric .num.shortfall span{color:#40e7a4!important;text-shadow:0 0 12px #13c88c22}
+#stage .move.flat{color:#b8c3d0!important}
+#stage .metric .num.market small:has(+*){color:inherit}
+#stage .num.market:has(.move.down) small{color:#40e7a4}
+#stage .num.market:has(.move.up) small{color:#ff6c79}
+#stage .metric .hint .move{font-size:1.045em}
+#stage .num.market .move{font-size:.88em}
+#stage .lookup td .move{max-width:100%;font-size:.94em}
+#stage .lookup td:has(.move){padding-left:2px;padding-right:3px}
+#stage .profileFacts{margin-bottom:12px}
+body.mobile #shell{overflow:hidden}
+body.mobile #stage{min-height:100%;grid-template-columns:minmax(0,1fr)}
+body.mobile #view .row{min-width:0}
 @media (prefers-reduced-motion:reduce){#stage *,#stage *:after,#stage *:before{animation:none!important}}
 [hidden]{display:none!important}#gate{display:grid;place-items:center;min-height:100vh;font-size:16px;background:radial-gradient(ellipse at 30% 0%,#0c3657,#030e20 75%);line-height:1.7;padding:20px;box-sizing:border-box}
 #gate>div{background:#061d35;border:1px solid #23638b;border-radius:12px;padding:32px;max-width:480px;color:#d9f6ff}
@@ -255,4 +305,4 @@ header,.lookup .h,.mFilters,.lookupEnd,.mSide .h{min-width:0}
 <header><div class="brand"><svg viewBox="0 0 48 48" fill="none" stroke-width="3.5" stroke-linejoin="round"><path d="M23 22 6 14 8 6 17 6 24 19 31 6 40 6 42 14 25 22" stroke="#f5f6fa"/><path d="M7 23 24 31 41 23M10 33 24 41 38 33" stroke="#91ecff"/></svg><strong>CuteBee</strong><span>B2B 经营中心</span></div>
 <nav id="tabs"></nav><div class="actions"><div id="years" class="controls"></div><button class="icon" id="play" aria-label="暂停轮播"></button><button class="icon" id="full" title="全屏" aria-label="切换全屏"><svg viewBox="0 0 20 20"><path d="M1 8V1H8V3H3V8ZM12 1H19V8H17V3H12ZM1 12H3V17H8V19H1ZM17 12H19V19H12V17H17Z"/></svg></button></div></header>
 <main id="view"></main><footer><div class="flex"><div class="status" id="asof"></div><a href="#" id="openbase" >经营总表 ↗</a></div><div class="flex"><span id="notice"></span><div class="progress"><i id="progress"></i></div><span class="counter" id="counter"></span></div></footer></div></div><div id="tip"></div>
-<script src="./dashboard.js?rev=ice3" defer></script></body></html>
+<script src="./dashboard.js?rev=live4" defer></script></body></html>
