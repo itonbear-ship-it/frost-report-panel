@@ -1524,17 +1524,58 @@ function Sp(e) {
 function Nn(e) {
   return String(Sp(e) ?? "").trim();
 }
-async function Ase(e,t) {
+// Local measurements only. No field values, table IDs, record IDs or URLs.
+const meter=(()=>{
+ const now=()=>Math.round(performance.now()),key=Math.random().toString(36).slice(2,8);
+ const boot=now(),asset=performance.getEntriesByType?.("resource")?.find(x=>x.initiatorType==="script" && x.name.includes("/dashboard.js"));
+ const info=[key,boot,Math.round(asset?.startTime||0),Math.round(asset?.responseEnd||0)],runs=[];
+ const out=(name,...args)=>{if(window.parent!==window)console.info("[read-timing]",JSON.stringify([key,now(),name,...args]))};
+ let seq=0,active,ui,unit;
+ function paint(){
+   if(!ui?.open)return;
+   ui.querySelector("pre").textContent="本窗口 "+key+"　脚本请求 "+info[2]+"–"+info[3]+" ms　开始执行 "+boot+" ms\n时间从插件导航开始算，单位毫秒。并行阶段有重叠。\n"+
+    [...runs].reverse().map(x=>"第 "+x.no+" 轮 · "+x.reason+"　起点 "+x.start+"　"+(x.end?x.result+" "+(x.end-x.start)+" ms":"读取中")+"\n"+
+    x.steps.map(([tag,a,b,err])=>tag.padEnd(12)+"　"+a+" → "+(b==null?"…":b+"　用时 "+(b-a))+(err?"　未完成":"")).join("\n")+"\n"+
+    x.notes.map(([t,e])=>t+" "+e).join("　")).join("\n\n")
+ }
+ function begin(reason){
+   const x={no:++seq,reason,start:now(),steps:[],notes:[]};active=x;
+   if(runs.length>4)runs.splice(1,1);runs.push(x);out("start",x.no,reason);paint();return x;
+ }
+ function mark(x,v){if(!x)return;x.notes.push([now(),v]);out("tick",x.no,v);paint()}
+ function finish(x,v){x.result=v;x.end=now();out("end",x);paint()}
+ function step(x,name){
+  if(!x)return ()=>{};
+  const row=[name,now()];x.steps.push(row);paint();return bad=>{row.push(now(),+(!!bad));paint()}
+ }
+ async function read(x,name,fn){const done=step(x,name);try{const result=await fn();done();return result}catch(e){done(true);throw e}}
+ function attach(){
+   const show=()=>{if(!ui){
+     ui=document.createElement("dialog");ui.id="readStats";
+     ui.innerHTML='<div><strong>读取详情</strong><button type="button">关闭</button></div><pre></pre>';
+     ui.querySelector("button").onclick=()=>ui.close();document.body.append(ui);
+   }ui.showModal();paint()};
+   document.querySelectorAll("[data-timing]").forEach(b=>b.onclick=show);
+   out("boot",info);
+   addEventListener("pagehide",()=>out("hide",active?.no));
+ }
+ return {begin,mark,finish,read,step,attach,note:v=>mark(active,v),key};
+})();
+
+async function Ase(e,t,trace) {
+ let ip=0,rp=0;
+ const read=(k,fn)=>meter.read(trace,t+" · "+k,fn);
+
  const ids=async()=>{
   let o=new Set();
   if (typeof e.getRecordIdListByPage == "function") {
     let f = new Set(),
       p;
     for (;;) {
-      let h = await e.getRecordIdListByPage({
+      let h = await read("清单"+(++ip),()=>e.getRecordIdListByPage({
         pageSize: 200,
         ...(p != null ? { pageToken: p } : {}),
-      });
+      }));
       for (let g of h.recordIds){Sn(!o.has(g),t+"清单重复");o.add(g)}
       if (!h.hasMore) break;
       (Sn(
@@ -1544,17 +1585,17 @@ async function Ase(e,t) {
         (p = h.pageToken),
         f.add(p));
     }
-  } else for (let f of await e.getRecordIdList()) o.add(f);
+  } else for (let f of await read("清单",()=>e.getRecordIdList())) o.add(f);
   return o;
  };
  // Independent requests start together. Each token chain remains ordered.
  const opts={pageSize:t==="经营总表"?200:100};
- let [n,o,first]=await Promise.all([e.getFieldMetaList(),ids(),e.getRecordsByPage(opts).catch(async err=>{
-   if(opts.pageSize===100)throw err;opts.pageSize=100;return e.getRecordsByPage(opts)
+ let [n,o,first]=await Promise.all([read("字段",()=>e.getFieldMetaList()),ids(),read("数据"+(++rp),()=>e.getRecordsByPage(opts)).catch(async err=>{
+   if(opts.pageSize===100)throw err;opts.pageSize=100;return read("小页重试",()=>e.getRecordsByPage(opts))
  })]);
  const r=new Map(n.map(f=>[f.id,f.name])),a=new Map(),u=new Set();let s,d;
  for(;;){
-   let f=s==null?first:await e.getRecordsByPage({...opts,pageToken:s});
+   let f=s==null?first:await read("数据"+(++rp),()=>e.getRecordsByPage({...opts,pageToken:s}));
     (Sn(f && Array.isArray(f.records), t + "没有返回记录，请检查读取权限"),
       d == null && (d = Number(f.total)),
       Sn(
@@ -1602,8 +1643,8 @@ async function Ase(e,t) {
   }
   return [...a.values()];
 }
-async function aA(e, t = () => {}) {
-  let n = await e.getTableMetaList(),
+async function aA(e, t = () => {},trace) {
+  let n = await meter.read(trace,"表目录",()=>e.getTableMetaList()),
     r = Object.fromEntries(n.map((s) => [s.name, s.id])),
     o = Object.create(null);
   async function a(s) {
@@ -1611,8 +1652,8 @@ async function aA(e, t = () => {}) {
       Object.hasOwn(r, s),
       "无法读取「" + s + "」，请核对当前年度多维表格与访问权限",
     );
-    let d = await e.getTableById(r[s]);
-    (t(d, r[s]), (o[s] = await Ase(d, s)));
+    let d = await meter.read(trace,s+" · 取表",()=>e.getTableById(r[s]));
+    (t(d, r[s]), (o[s] = await Ase(d, s,trace)));
   }
   (await a("中心总览"),
     Sn(o.中心总览.length === 1, "中心总览应为一条年度记录"));
@@ -1620,7 +1661,7 @@ async function aA(e, t = () => {}) {
   Sn([2026, 2027].includes(u), "请从 2026 或 2027 年经营管理多维表格内打开");
   const tasks=["经营总表",...Ise.slice(1).filter(x=>x!=="经营总表"),u===2026?"历史调节":"市场任务"];
   let start=0,finish=0;
-  const worker=async()=>{while(start<tasks.length){const name=tasks[start++]; await a(name);finish++;
+  const worker=async()=>{while(start<tasks.length){const name=tasks[start++]; await a(name);finish++;meter.mark(trace,"已读"+finish);
    if(Xt("shell").hidden)ece("读取与校验 "+finish+" / "+tasks.length+" 张底表 · "+name+" 已读取")
   }};
   await Promise.all([worker(),worker(),worker()]);
@@ -4981,10 +5022,10 @@ document.addEventListener("fullscreenerror", () => {
     document.body.append(e),
     setTimeout(() => e.remove(), 5e3));
 });
-function $d(e = 1500) {
+function $d(e = 1500,why="变更") {
   (clearTimeout(sx),
     (sx = setTimeout(() => {
-      document.hidden || d0(!1);
+      document.hidden || d0(!1,why);
     }, e)));
 }
 function nce(e, t) {
@@ -4997,22 +5038,22 @@ function nce(e, t) {
     } catch {}
   cx.set(t, n);
 }
-async function d0(e) {
+async function d0(e,why="手动") {
   if (ax) {
-    lx = !0;
+    meter.note("排队"+why);lx = !0;
     return;
   }
   if (!e && ox()) {
     $d(3e3);
     return;
   }
-  ax = !0;
+  ax = !0;const trace=meter.begin(why);
   let t = () => new Date().toLocaleTimeString("zh-CN", { hour12: !1 });
   (e && Sd && Dp("正在核对各表…"), ece("正在读取完整记录，并核对各月汇总…"));
   try {
     let n,
       r = await Promise.race([
-        aA(Hs.base, nce),
+        aA(Hs.base, nce,trace),
         new Promise((d, f) => {
           n = setTimeout(
             () =>
@@ -5023,7 +5064,7 @@ async function d0(e) {
           );
         }),
       ]).finally(() => clearTimeout(n)),
-      o = r.y===2027?currentPlan(uA(r)):uA(r),
+      calc=meter.step(trace,"校验及汇总"),o = r.y===2027?currentPlan(uA(r)):uA(r),
       a = ["欧洲", "美洲", "亚太", "中国"];
     o.regions.sort((d, f) => a.indexOf(d.name) - a.indexOf(f.name));
     for (let d of [o.customers, o.people, o.nations, o.pool])
@@ -5043,19 +5084,20 @@ async function d0(e) {
         " 条具名 / " +
         r.snap.经营总表.length +
         " 行";
-    if (!e && ox()) {
-      $d(3e3);
+    calc();if (!e && ox()) {
+      meter.finish(trace,"交互中");$d(3e3);
       return;
     }
     if(Sd&&ux===u&&!e&&r.y===2027&&nr===2&&ni===2&&!feeWaiting)loadFees(Bo[rn]);
-    (!Sd || ux !== u || e ? wA(r.y, o, s) : Dp("已核对 " + s),
+    const painted=meter.step(trace,"更新界面");(!Sd || ux !== u || e ? wA(r.y, o, s) : Dp("已核对 " + s),
       (xA = 0),
       EA(),
       (Sd = !0),
       (Od = r.ids),
-      (ux = u));
+      (ux = u));painted();meter.finish(trace,"成功");
+    requestAnimationFrame(()=>meter.mark(trace,"下一帧"));
   } catch (n) {
-    ((Sd = !1), (Od = {}), (ux = ""));
+    meter.finish(trace,String(n?.message||"").startsWith("服务未")?"超时":"读取或核验失败");((Sd = !1), (Od = {}), (ux = ""));
     let r = String(n?.message || "");
     (ix(
       /^(经营|区域|年度|业务员|财务|中心|缺少|无法读取|统计月|具名|请从|客户|金额|历史|市场|月度|国家|服务|\d+月)/.test(
@@ -5065,9 +5107,9 @@ async function d0(e) {
         : "飞书未返回完整数据，请确认当前为多维表格的自定义插件窗口。",
     ),
       EA(),
-      ++xA <= 2 && $d(2600));
+      ++xA <= 2 && $d(2600,"重试"));
   } finally {
-    ((ax = !1), lx && ((lx = !1), $d()));
+    ((ax = !1), lx && ((lx = !1), $d(1500,"排队补读")));
   }
 }
 document.addEventListener(
@@ -5112,12 +5154,12 @@ if (!CA)
       "请在飞书多维表格的自定义插件内打开。单独打开这个文件不会显示任何业务数据。",
     ));
 else {
-  tce();
+  meter.attach();tce();
   let e = setInterval(() => {
-    document.hidden || d0(!1);
+    document.hidden || d0(!1,"定时");
   }, 3e4);
   (document.addEventListener("visibilitychange", () => {
-    document.hidden || $d(300);
+    document.hidden || $d(300,"返回");
   }),
     window.addEventListener(
       "pagehide",
@@ -5127,7 +5169,7 @@ else {
       },
       { once: !0 },
     ),
-    d0(!0));
+    d0(!0,"启动"));
 }
 
 })();
