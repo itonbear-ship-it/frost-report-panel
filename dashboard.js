@@ -1668,7 +1668,7 @@ async function aA(e, t = () => {},trace) {
     let d=handles.get(s);
     if(!d){
       d=await meter.read(trace,s+" · 取表",()=>e.getTableById(r[s]));
-      ensureCurrent(trace);handles.set(s,d);t(d,r[s]);
+      ensureCurrent(trace);handles.set(s,d);t(d,r[s],s);
     }
     let list=await Ase(d,s,trace);
     ensureCurrent(trace);
@@ -2443,7 +2443,7 @@ function evidenceLookup(rows,annual){
       ["客户名称","国家"].some(f=>!get(x,f)||get(x,f)!==get(row,f))||["待分国家","∅"].includes(get(x,"国家")))
      return pending("编号、主体、地区或年度需复核");
    const reason=get(x,"经营事实与边界"),src=get(x,"调查来源"),date=get(x,"核验日期");
-   if(!reason||!src||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||date>new Date(Date.now()+86400000).toISOString().slice(0,10))return pending("核验来源、事实或日期缺失");
+   if(!reason||!src||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||date>new Date(Date.now()+8*3600000).toISOString().slice(0,10))return pending("核验来源、事实或日期缺失");
    const label=get(x,"核验类型"),loc=get(x,"核验业态"),why=reason+" · "+date+" · "+src;
    if(get(x,"核验结论")!=="已核实"||!roles5.includes(label))return pending(why);
    return {type:{label,why,known:true},place:formats10.includes(loc)?{label:loc,tags:[loc],why:"调查核验 · "+date,known:true,verified:true}:null};
@@ -2484,7 +2484,8 @@ function tagSummary(all,key){
    return [cell,n||"—",n?list.filter(hasPost).length:"—",precise(sumKnown(list,c=>c.target)),precise(sumKnown(list,currentNet)),precise(sumKnown(list.filter(c=>c.kind==="增量"),currentNet)),precise(comparable(list).delta)]
  }),["28%","7%","7%","15%","13%","16%","14%"]);
  const info='<div class="classMeter"><i style="width:'+(all.length?100*known/all.length:0)+'%"></i></div>';
- return pane(types?"客户类型 · 五类":"客户业态 · 十类",(types?"调查已核 ":"可归类 ")+known+" / "+all.length+" 户　"+(types?"其余待核":"含原账归并"),info+body,'taxPanel');
+ const blocked=types&&all.length&&all.every(c=>tagsFor(c).type.why==="核验表未接入或不可读");
+ return pane(types?"客户类型 · 五类":"客户业态 · 十类",blocked?"核验表未接入或不可读 · 全部待核":(types?"调查已核 ":"可归类 ")+known+" / "+all.length+" 户　"+(types?"其余待核":"含原账归并"),info+body,'taxPanel');
 }
 function structureDetail(rows){
  return wi(["客户 / 编号","负责人","大区","客户类型","客户业态","到户目标","已填净额","达成率"],rows.map(c=>[
@@ -5205,12 +5206,31 @@ function $d(e = 1500,why="变更") {
       document.hidden || d0(!1,why);
     }, e)));
 }
-function nce(e, t) {
+// Review imports can arrive as a long stream of single-row events.
+// Keep this independent of sales edits, fee updates and timeout recovery.
+let reviewDue=null,reviewTimer;
+function cancelReview(){
+ clearTimeout(reviewTimer);reviewDue=null;
+}
+function queueReview(){
+ if(panelClosed)return;
+ const now=performance.now();
+ if(reviewDue===null)reviewDue=now+15000;
+ clearTimeout(reviewTimer);
+ reviewTimer=setTimeout(flushReview,Math.max(0,Math.min(4500,reviewDue-now)));
+}
+function flushReview(){
+ if(panelClosed||reviewDue===null||document.hidden)return;
+ if(ax||ox()){clearTimeout(reviewTimer);reviewTimer=setTimeout(flushReview,1300);return}
+ if(xA>0&&xA<=2)return;
+ d0(false,"核验表变更");
+}
+function nce(e, t, name) {
   if (cx.has(t)) return;
   let n = [];
   for (let r of ["onRecordAdd", "onRecordModify", "onRecordDelete"])
     try {
-      let o = e[r](() => $d());
+      let o = e[r](name==="客户身份核验"?queueReview:() => $d());
       typeof o == "function" && n.push(o);
     } catch {}
   cx.set(t, n);
@@ -5227,7 +5247,7 @@ async function d0(e,why="手动") {
   }
   if(panelClosed)return;
   if((why==="返回"||why==="定时")&&performance.now()-lastVerified<12000){armRefresh();return}
-  clearTimeout(sx);ax=true;readingTrace=meter.begin(why);const trace=readingTrace;
+  cancelReview();clearTimeout(sx);ax=true;readingTrace=meter.begin(why);const trace=readingTrace;
   clearTimeout(pulse);
   let show=()=>{
     if(!trace.end&&!trace.cancelled&&!panelClosed){
@@ -5351,6 +5371,7 @@ else if(!document.documentElement.hasAttribute("data-reading-mounted")) {
   (document.addEventListener("visibilitychange", () => {
     if(document.hidden){clearTimeout(pulse);return}
     if(ax||panelClosed)return;
+    if(reviewDue!==null&&!xA){flushReview();return}
     if(xA&&xA<=2){$d(300,"重试");return}
     if(!xA){
       if(performance.now()-lastVerified>=12000)$d(300,"返回");
@@ -5360,7 +5381,7 @@ else if(!document.documentElement.hasAttribute("data-reading-mounted")) {
     window.addEventListener(
       "pagehide",
       () => {
-        panelClosed=true;if(readingTrace)readingTrace.cancelled=true;
+        panelClosed=true;cancelReview();if(readingTrace)readingTrace.cancelled=true;
         (clearTimeout(pulse),clearTimeout(readingTrace?.pulse),clearTimeout(sx));
         for (let t of cx.values()) for (let n of t) n();
       },
