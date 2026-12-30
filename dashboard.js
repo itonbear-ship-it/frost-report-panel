@@ -1876,6 +1876,16 @@ function Mse(e) {
     diff: mr(Yt(t, "差额"), o),
   };
 }
+// Customer history belongs to the account. A change of the servicing rep
+// must not turn an existing customer into an acquisition. Do not infer a
+// handoff from a reserved slot or an unassigned former book.
+function handoverBasis(row,annual,books){
+ const kind=Nn(row.客户属性),prior=Nn(row.原经办人),owner=Nn(row.业务员);
+ const individual=v=>v&&!isPending(v)&&!["—","--","∅","待核","未填","未分配"].includes(v)&&!/[、,，]/.test(v);
+ const carried=!!(annual===2027&&Nn(row.客户编号)&&Nn(row.客户名称)&&Nn(row.客户名称)!=="∅"&&
+   individual(prior)&&individual(owner)&&owner!==prior&&books.has(owner));
+ return {kind:carried?"存量":kind,carried,reclassified:carried&&kind!=="存量"};
+}
 function uA({ y: e, snap: t, ids: n }) {
   let r = e === 2026,
     o = t.中心总览[0],
@@ -1924,7 +1934,7 @@ function uA({ y: e, snap: t, ids: n }) {
         "清空后的实绩","中心总览","区域进度","业绩跟踪","月度进度","国家进度");
     }
   }
-  const signed=evidenceLookup(t.客户身份核验,e);
+  const signed=evidenceLookup(t.客户身份核验,e),books=new Set(t.业绩跟踪.map(x=>Nn(x.业务员)));
   let s = u.map(($) => {
       let M = Yt($, "年度目标"),
         N = mr(Yt($, "累计净额"), a),
@@ -1956,7 +1966,7 @@ function uA({ y: e, snap: t, ids: n }) {
           country: W,
           billing: Nn($.汇总国家) || W || "待分国家",
           level: Nn($.等级),
-          kind: Nn($.客户属性),
+          ...handoverBasis($,e,books),
           year: ho($.首单年),
           identity:signed($),
           type: Nn($.类型),
@@ -2065,7 +2075,7 @@ function uA({ y: e, snap: t, ids: n }) {
           prior: Yt(P, "上年可归属") ?? Rn(L, (j) => j.prior),
           yoy: mr(Vs(P, "可归属同比"), a),
           count: mr(ho(P.成交户数), a),
-          newCount: mr(ho(P.增量成交户), a),
+          newCount: mr(!r&&L.some(j=>j.reclassified)?L.filter(j=>j.kind==="增量"&&j.actual>0).length:ho(P.增量成交户), a),
           new: mr(
             Rn(
               L.filter((j) => j.kind === "增量"),
@@ -2413,10 +2423,18 @@ function annualDrill(d){
  let total=Sr(q,'target'),net=sumKnown(q,currentNet);
  return '<div class="dbar">'+dBtn('back','all',vA[0][ni])+' › '+(zone?dBtn("zone",zone,zone+"团队"):"全部大区")+(rep?' › <strong>'+Dn(rep)+'</strong>':'')+'<span class="spacer"></span>'+(rep?'<input id="annual-search" placeholder="查客户、编号、国家" value="'+Dn(search)+'" aria-label="查客户">':'')+dBtn("back",rep&&zone?"team":"all","← 返回")+'</div>'+
  Cl([["具名客户",q.length,"户","已填 "+posted.length+" 户"],["到户拆解",total,"万元",hist?"调节目标另列 "+precise(sumKnown(adjustments,x=>x.target)):rep?"按客户所在大区归集":"另有市场任务 "+precise(Sr(m,"target"))+" 万元"],["已填净成交",net,"万元",hist?"另有实绩调节 "+precise(sumKnown(adjustments,x=>x.actual)):"未填不计作零"],["到户年达成率",rr(net,total),"%","净成交 ÷ 到户拆解目标"]])+
- pane(rep?'客户明细':'区域团队',hist?'历史归属 · 按客户大区，仅列具名，调节不分摊到户':rep?'点客户看逐月目标与实绩':'按客户大区，含跨区负责人 · 点姓名看客户',body,'dlist');
+ pane(rep?'客户明细':'区域团队',hist?'历史归属 · 按客户大区，仅列具名，调节不分摊到户':rep?'点客户看逐月目标与实绩':'按账载负责人查看 · 当前归属以小满跟进人为准',body,'dlist');
 }
 function currentPlan(d){
  const c=d.center;
+ if(c.month&&d.customers.some(x=>x.reclassified)){
+   const posted=d.customers.filter(x=>x.posted.some(Boolean));
+   const fresh=posted.filter(x=>x.kind==="增量");
+   c.old=Rn(posted.filter(x=>x.kind==="存量"),x=>x.actual)??0;
+   c.new=Rn(fresh,x=>x.actual)??0;
+   c.newCount=fresh.filter(x=>x.actual>0).length;
+ }
+
  for(let r of [c,...d.regions]){
   let list=d.customers.filter(x=>r===c||x.region===r.name), jobs=d.pool.filter(x=>r===c||x.region===r.name);
   let plan=[...list,...jobs].reduce((s,x)=>s+(sumKnown(x.monthly?.t||x.t)||0),0);
@@ -2689,7 +2707,7 @@ function marketView(d){
  }
  if(ni===1&&rn===2027){
   let rows=d.regions.filter(r=>!z||r.name===z).map(r=>{let list=all.filter(c=>c.region===r.name),old=list.filter(c=>c.kind==="存量"),fresh=list.filter(c=>c.kind==="增量"),jobs=pool.filter(j=>j.region===r.name);return [dBtn('region',r.name,r.name),dBtn("old",r.name,old.length+" 户"),precise(sumKnown(old,currentNet)),dBtn("new",r.name,fresh.length+" 户"),precise(sumKnown(fresh,currentNet)),list.length-old.length-fresh.length,precise(Sr(list,'target')),precise(Sr(jobs.filter(j=>j.kind==='增量'),'target')),precise(Sr(jobs.filter(j=>j.kind!=='增量'),'target')),precise(comparable(list).delta)]});
-  body='<div class="dstack">'+pane("分大区看存量与增量","按客户属性分组，点户数查客户",wi(["大区","存量","存量净额","增量","增量净额","属性待核","到户目标","开发任务","其他市场任务","可比增减"],rows))+pane("未分摊到客户的市场任务","点市场查逐月任务 · 不计入个人业绩",wi(["大区","市场","属性","全年任务","截至统计月目标"],pool.map(j=>[Dn(j.region),dBtn("job",d.pool.indexOf(j),j.name),Dn(j.kind),Je(j.target)?precise(j.target):"未填",precise(sumKnown(j.t.slice(0,d.center.month)))])))+'</div>';
+  body='<div class="dstack">'+pane("分大区看存量与增量","已转交客户仍计存量（老客户） · 点户数查客户",wi(["大区","存量","存量净额","增量","增量净额","属性待核","到户目标","开发任务","其他市场任务","可比增减"],rows))+pane("未分摊到客户的市场任务","点市场查逐月任务 · 不计入个人业绩",wi(["大区","市场","属性","全年任务","截至统计月目标"],pool.map(j=>[Dn(j.region),dBtn("job",d.pool.indexOf(j),j.name),Dn(j.kind),Je(j.target)?precise(j.target):"未填",precise(sumKnown(j.t.slice(0,d.center.month)))])))+'</div>';
  }
  if(ni===2){
   let groups=cGroup(all,fn.country).map(([k,rows])=>{
@@ -4091,11 +4109,12 @@ function gA(e, t = Ht === 5) {
     d = document.createElement("div");
   ((d.className = "detailBackdrop"),
     (d.id = "monthDetails"),
-    (d.innerHTML = `<div class="detailCard" role="dialog" aria-modal="true"><div class="flex"><h2 title="${Dn(r.name)}">${Dn(r.name)}</h2><a class="ledgerLink" href="#" data-table="${Dn(a)}">${t ? "飞书市场任务" : rn === 2027 ? "打开对应手工账" : "查看历史账本"} ↗</a><button class="close" data-close="true" aria-label="关闭">\xD7</button></div><div class="subline">${[rn + " 年", r.region, r.country, r.owner, r.kind, r.level ? "等级 " + r.level : "", r.year ? "首单 " + r.year + " 年" : ""].filter(Boolean).map(Dn).join("　\xB7　")}　　 年度目标　${rn===2027?precise(r.target):Pt(r.target)} 万元${t ? "" : "　　 累计净成交　" + (rn===2027?precise(currentNet(r)):Pt(r.actual)) + " 万元"}</div>${
+    (d.innerHTML = `<div class="detailCard" role="dialog" aria-modal="true"><div class="flex"><h2 title="${Dn(r.name)}">${Dn(r.name)}</h2><a class="ledgerLink" href="#" data-table="${Dn(a)}">${t ? "飞书市场任务" : rn === 2027 ? "打开对应手工账" : "查看历史账本"} ↗</a><button class="close" data-close="true" aria-label="关闭">\xD7</button></div><div class="subline">${[rn + " 年", r.region, r.country, rn===2027&&r.owner?"账载 "+r.owner:r.owner, r.kind, r.level ? "等级 " + r.level : "", r.year ? "首单 " + r.year + " 年" : ""].filter(Boolean).map(Dn).join("　\xB7　")}　　 年度目标　${rn===2027?precise(r.target):Pt(r.target)} 万元${t ? "" : "　　 累计净成交　" + (rn===2027?precise(currentNet(r)):Pt(r.actual)) + " 万元"}</div>${
       !t && (r.key || r.type || r.source || r.format)
         ? '<div class="profileFacts">' +
           [
             ["客户编号", r.key],
+            ...(rn===2027&&r.carried?[["转交口径","老客户 · 计入存量"]]:[]),
             ["类型", tagsFor(r).type.label],
             ["业态", tagsFor(r).format.label],
             ["来源", r.source],
@@ -4113,7 +4132,7 @@ function gA(e, t = Ht === 5) {
             .join("") +
           "</div>"
         : ""
-    }${!t&&r.key?tagEvidence(r):""}${s}<div class="mMeta">${rn===2027 ? "万元 · 目标未填不计入合计，0 表示数值零。净成交未填显示横线。" : t ? "按市场任务原始分月金额展示。" : "金额为万元。未填报的月份留空，负数为净冲销。"}　按 Esc 返回</div></div>`),
+    }${!t&&r.key?tagEvidence(r):""}${s}<div class="mMeta">${rn===2027 ? "当前归属以小满跟进人为准，大屏显示飞书账载结果。万元 · 目标未填不计入合计，净成交未填显示横线，0 为已填。" : t ? "按市场任务原始分月金额展示。" : "金额为万元。未填报的月份留空，负数为净冲销。"}　按 Esc 返回</div></div>`),
     Xt("stage").appendChild(d),
     d.querySelectorAll("tbody tr")[Mp() - 1].classList.add("current"),
     d.querySelector(".close").focus());
@@ -4495,7 +4514,7 @@ function qse(e) {
         "存量成交",
         n ? r.filter((f) => f.kind === "存量" && f.actual > 0).length : null,
         "户",
-        "按账本客户属性分组",
+        rn===2027?"已转交客户按存量统计":"按账本客户属性分组",
       ],
       ["增量成交", t.newCount, "户", "净成交大于零"],
       [
@@ -4588,7 +4607,7 @@ function qse(e) {
         "按客户编号统计　\xB7　万元",
         d(s),
         wl,
-        "存量和增量取自账本标签，首单年份单独用于留存。未标级客户单列。",
+        rn===2027?"老客户转交不计新增。首单年份只用于留存。当前归属以小满跟进人为准。":"存量和增量取自历史账本，首单年份单独用于留存。未标级客户单列。",
       ) +
       "</div>",
   );
