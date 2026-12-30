@@ -2226,7 +2226,7 @@ function uA({ y: e, snap: t, ids: n }) {
 }
 // Management views use the current Base and inherit the viewer's existing access.
 // Never cache business records outside the plugin, or send them to the static host.
-const dashState = {zone:"", rep:"", search:"", market:"", groupType:"调查优先＋业务补充", picks:{type:[],format:[]}, match:"任一符合", dim:"", value:"", trend:"", fee:{month:0,region:"",owner:"",customer:"",type:"",currency:"",entry:""}};
+const dashState = {zone:"", rep:"", search:"", market:"", groupType:"调查优先＋业务补充", picks:{type:[],format:[]}, focus:"", match:"任一符合", dim:"", value:"", trend:"", fee:{month:0,region:"",owner:"",customer:"",type:"",currency:"",entry:""}};
 const option=(v,label,sel)=>'<option value="'+Dn(v)+'"'+(String(v)===String(sel)?' selected':'')+'>'+Dn(label)+'</option>';
 const distinct=x=>[...new Set(x.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
 const sumKnown=(items,fn=x=>x)=>{let a=items.map(fn).filter(Je);return a.length?a.reduce((x,y)=>x+(+y),0):null};
@@ -2453,14 +2453,15 @@ function evidenceLookup(rows,annual){
       ["客户名称","国家"].some(f=>!get(x,f)||get(x,f)!==get(row,f)))return {why:"编号、主体、地区或年度未匹配",blocked:true};
    const reason=get(x,"经营事实与边界"),src=get(x,"调查来源"),date=get(x,"核验日期"),state=get(x,"核验结论");
    if(!reason||!src||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||date>new Date(Date.now()+8*3600000).toISOString().slice(0,10))return {why:"调查来源、事实或日期无效",blocked:true};
-   const brand=state==="品牌经营";
-   if((!brand&&state!=="已核实")||(!brand&&["待分国家","∅"].includes(get(x,"国家"))))return {why:reason,src,date};
+   const brand=["品牌经营","类型品牌·业态暂标"].includes(state);
+   const extra=state==="业务暂标",hasSales=extra||state==="类型已核·业态暂标"||state==="类型品牌·业态暂标";
+   if((!brand&&!hasSales&&state!=="已核实")||(!brand&&["待分国家","∅"].includes(get(x,"国家"))))return {why:reason,src,date};
    const parse=(col,dict)=>{
      const raw=get(x,col);if(noTag(raw))return [];
      const bits=[...new Set(raw.split(/[|｜\n]+/).map(s=>s.trim()).filter(Boolean))];
      return bits.every(s=>dict.includes(s))?bits:[];
    };
-   return {type:parse("核验类型",roles5),format:parse("核验业态",formats10),brand,why:reason,src,date};
+   return {type:parse("核验类型",roles5),format:parse("核验业态",formats10),brand,extra,hasSales,why:reason,src,date};
  }
 }
 function formatFromSales(raw){
@@ -2502,11 +2503,14 @@ function tagsFor(c){
  if(v&&v.t===c.type&&v.f===c.format&&v.id===c.identity)return v;
  const item=c.identity||{},place=formatFromSales(c.format),role=typeFromSales(c.type,c.format,place.tags);
  function dim(key,fromSales){
-   const proof=item[key]?.length>0,raw=c[key],tags=proof?item[key]:fromSales.tags;
+   const secondary=key==="format"?item.hasSales:item.extra;
+   const proof=!secondary&&item[key]?.length>0,raw=c[key];
+   const supplement=secondary&&item[key]?.length>0&&noTag(raw)&&!fromSales.tags.length;
+   const tags=proof||supplement?item[key]:fromSales.tags;
    const origin=proof?(item.brand?"品牌经营":"调查已核"):tags.length?"业务暂标":noTag(raw)?unsupported:rawOnly;
    const label=tags.length?tags.join(" ｜ "):origin===rawOnly?raw:unsupported;
-   const why=proof?item.why:((origin===unsupported?"缺可采用的标签":origin===rawOnly?"原标不能唯一对应标准分类":fromSales.note)+(item.blocked?" · "+item.why:""));
-   return {tags,label,why,origin,known:!!tags.length,verified:proof&&!item.brand,brand:proof&&item.brand};
+   const why=supplement?"业务档案补充，证据见下方":proof?item.why:((origin===unsupported?"缺可采用的标签":origin===rawOnly?"原标不能唯一对应标准分类":fromSales.note)+(item.blocked?" · "+item.why:""));
+   return {tags,label,why,origin,supplement:!!supplement,known:!!tags.length,verified:proof&&!item.brand,brand:proof&&item.brand};
  }
  v={t:c.type,f:c.format,id:c.identity,type:dim("type",role),format:dim("format",place)};tagCache.set(c,v);return v;
 }
@@ -2529,13 +2533,19 @@ function labelsFor(c,key,mode){
  return v.known?v.tags:[v.origin];
 }
 function hasLabels(c,s){
+ const t=tagsFor(c),nt=labelsFor(c,"type",s.groupType),nf=labelsFor(c,"format",s.groupType);
+ if(s.focus==="多类型"&&nt.length<2||s.focus==="多业态"&&nf.length<2||s.focus==="两项均多选"&&(nt.length<2||nf.length<2))return false;
+ if(s.focus==="含业务暂标"&&t.type.origin!=="业务暂标"&&t.format.origin!=="业务暂标")return false;
+ if(s.focus==="类型待补"&&t.type.known||s.focus==="业态待补"&&t.format.known)return false;
+ if(s.focus==="有原标未归类"&&t.type.origin!==rawOnly&&t.format.origin!==rawOnly)return false;
+
  const tests=['type','format'].map(key=>s.picks[key].map(v=>labelsFor(c,key,s.groupType).includes(v)));
  return tests.every(arr=>!arr.length||(s.match==="同时符合"?arr.every(Boolean):arr.some(Boolean)));
 }
 function tagBar(s,all,scope){
- const clear=dBtn("clearTags","","清空标签"),choices=['type','format'].flatMap(k=>s.picks[k].map(v=>dBtn("pick"+k,v,v+" ×","active")));
- return '<div class="dbar multiBar">'+dSelect("match",["任一符合","同时符合"],s.match,"同一维度",false)+
- (choices.length?choices.join('')+clear:'<span>点 ＋ 组合标签，类型与业态取交集。点名称下钻。</span>')+
+ const clear=dBtn("clearTags","","清空筛选"),choices=['type','format'].flatMap(k=>s.picks[k].map(v=>dBtn("pick"+k,v,v+" ×","active")));
+ return '<div class="dbar multiBar">'+dSelect("match",["任一符合","同时符合"],s.match,"同一维度",false)+dSelect("focus",["多类型","多业态","两项均多选",...(s.groupType==="仅调查已核"?[]:["含业务暂标","类型待补","业态待补","有原标未归类"])],s.focus,"查看")+
+ ((choices.length||s.focus)?choices.join('')+clear:'<span>点 ＋ 组合标签，类型与业态取交集。点名称下钻。</span>')+
  '<span class="spacer"></span>'+dBtn("roster","","查看 "+all.length+" / "+scope.length+" 户 · 去重目标 "+precise(sumKnown(all,c=>c.target))+" 万元","route")+'</div>';
 }
 function tagSummary(all,key){
@@ -2559,7 +2569,7 @@ function tagSummary(all,key){
  const cover=n=>all.length?100*n/all.length:0;
  const info='<div class="classMeter">'+[verified,brand,known-verified-brand].map(n=>'<i style="width:'+cover(n)+'%"></i>').join('')+'</div>';
  const note=all.length&&all.every(c=>c.identity?.blocked)?"调查表不可用或未匹配 · "+(strict?"无已核结论":"仅原账暂标"):'调查 '+verified+(strict?"":" · 品牌 "+brand+" · 业务 "+(known-verified-brand))+"　多标 "+multi+" 户";
- return pane((types?"客户类型":"客户业态")+"　"+known+" / "+all.length,note,info+body,'taxPanel');
+ return pane((types?"客户类型":"客户业态")+"　"+known+" / "+all.length,note,info+body+(types?'<div class="readTags"><b>如何看这些数字</b><div>分销商的业态可指下游覆盖。标签金额是相关客户的整笔金额，不能视作分渠道销售额。</div><div><i>调查</i> 有经营依据　<strong>品牌</strong> 具体买方待核　<em>业务</em> 暂按业务资料归类</div><div>点客户名后展开「标签依据与原账」，查看来源和日期。</div></div>':''),'taxPanel');
 }
 function structureDetail(rows){
  return wi(["客户 / 编号","负责人","大区","客户类型","客户业态","到户目标","已填净额","达成率"],rows.map(c=>[
@@ -2577,7 +2587,7 @@ function marketView(d){
  return bar+cards+pane(dBtn("clearDim","","← 返回")+'　'+Dn(state.value)+'　'+({roster:"筛选客户",type:"类型",format:"业态",country:"市场",region:"大区",old:"存量",new:"增量",kind:"客户属性"}[state.dim]),rows.length+" 户 · 顶部为筛选合计 · 点客户查标签依据及逐月明细",structureDetail(rows),'dlist')
  }
  const structures=(field,label)=>wi([label,"户数","已填","到户目标","净成交","增量客净额","可比增减"],cGroup(all,fn[field]).sort((a,b)=>a[0].localeCompare(b[0],"zh-CN")).map(([k,list])=>[dBtn(field,k,k),list.length,list.filter(hasPost).length,precise(sumKnown(list,c=>c.target)),precise(sumKnown(list,currentNet)),precise(sumKnown(list.filter(c=>c.kind==="增量"),currentNet)),precise(comparable(list).delta)]),['29%','8%','8%','15%','12%','15%','13%']);
- if(tagged)return bar+cards+'<div class="dgrid">'+tagSummary(all,"type")+tagSummary(all,"format")+'</div><div class="dnote multiFoot">万元 · 每个标签展示相关客户全额，行间有重叠，请勿加总。顶部按客户编号去重。'+(state.groupType==="仅调查已核"?'仅展示调查确认的标签，未核实另列。':'品牌仅指经营范围，<span class="tagLegend">业务暂标</span>沿用当年原账。')+(rn===2026?' 增减限同客两年实绩。':' 增减限同客同月有数。')+'</div>';
+ if(tagged)return bar+cards+'<div class="dgrid">'+tagSummary(all,"type")+tagSummary(all,"format")+'</div><div class="dnote multiFoot">万元 · 每个标签展示相关客户全额，行间有重叠，请勿加总。顶部按客户编号去重。'+(state.groupType==="仅调查已核"?'仅展示调查确认的标签，未核实另列。':'品牌仅指经营范围，<span class="tagLegend">业务暂标</span>来自当年原账或业务档案。')+(rn===2026?' 增减限同客两年实绩。':' 增减限同客同月有数。')+'</div>';
  let body=ni===0?'<div class="dgrid">'+pane("原账类型 · 未经核验","仅对照，不作为身份结论",structures("type","类型"))+pane("原账业态",all.some(c=>c.format)?"多业态以标签组合计一次":"业态未填，原账待补",structures("format","业态"))+'</div>':'';
  if(ni===1&&rn===2026){
   const rows=d.regions.filter(r=>!z||r.name===z).map(r=>{
@@ -2631,7 +2641,7 @@ function reviewEvents(el){
  if(k==='picktype'||k==='pickformat'){
    let key=k.slice(4),p=s.picks[key];s.picks[key]=p.includes(v)?p.filter(x=>x!==v):[...p,v];s.dim=s.value='';
  }
- if(k==='clearTags'){s.picks={type:[],format:[]};s.dim=s.value=''}
+ if(k==='clearTags'){s.focus='';s.picks={type:[],format:[]};s.dim=s.value=''}
  if(k==='roster'){s.dim=k;s.value=''}
  if(k==='profile'){let c=d.customers.find(r=>r.key===v);if(c)gA({src:c},false);return true}
  if(k==='coverage'||k==='feeDetail'){showExpenseInfo(d,k==='coverage'?null:v);return true}
@@ -2656,7 +2666,7 @@ document.addEventListener('click',ev=>{
 document.addEventListener('change',ev=>{
  const key=ev.target.dataset.field;if(!key)return;xl();
  if(key.startsWith('f.'))dashState.fee[key.slice(2)]=key==='f.month'?+ev.target.value:ev.target.value;
- else{if(key==="groupType")dashState.picks={type:[],format:[]};dashState[key]=ev.target.value;dashState.dim=dashState.value=""}
+ else{if(key==="groupType"){dashState.focus="";dashState.picks={type:[],format:[]}}dashState[key]=ev.target.value;dashState.dim=dashState.value=""}
  El()
 });
 document.addEventListener('focusin',ev=>{if(ev.target.matches('.dbar select,.dbar input'))xl()});
