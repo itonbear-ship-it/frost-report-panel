@@ -1533,7 +1533,7 @@ const meter=(()=>{
  let seq=0,active,ui,unit;
  function paint(){
    if(!ui?.open)return;
-   ui.querySelector("pre").textContent="本窗口 "+key+"　脚本请求 "+(info[3]?info[2]+"–"+info[3]+" ms":"未取得资源计时")+"　开始执行 "+boot+" ms\n时间从插件导航开始算，单位毫秒。并行阶段有重叠。\n"+
+   ui.querySelector("pre").textContent="本窗口 "+key+"　·　动态复核　脚本请求 "+(info[3]?info[2]+"–"+info[3]+" ms":"未取得资源计时")+"　开始执行 "+boot+" ms\n时间从插件导航开始算，单位毫秒。并行阶段有重叠。\n"+
     [...runs].reverse().map(x=>"第 "+x.no+" 轮 · "+x.reason+"　起点 "+x.start+"　"+(x.end?x.result+" "+(x.end-x.start)+" ms":"读取中")+"\n"+
     x.steps.map(([tag,a,b,err])=>tag.padEnd(12)+"　"+a+" → "+(b==null?"…":b+"　用时 "+(b-a))+(err?"　未完成":"")).join("\n")+"\n"+
     x.notes.map(([t,e])=>t+" "+e).join("　")).join("\n\n")
@@ -1649,7 +1649,51 @@ async function Ase(e,t,trace,fields) {
     ])
       Sn(f.has(p), "经营总表缺少可读字段「" + p + "」");
   }
-  return [...a.values()];
+  const output=[...a.values()];
+  // Keep access checks in this frame. Never send identifiers to the timing log.
+  Object.defineProperty(output,"visibleFields",{value:n.map(f=>f.id).sort()});
+  return output;
+}
+// Only a numeric reconciliation failure may retain a previously verified view.
+// Missing tables, changed row/column visibility, invalid IDs and read errors
+// still close it. No data persists across frames, users or reloads.
+class TotalsPending extends Error {
+  constructor(name,tables){
+    super(name+"尚未核对一致");
+    this.label=name;
+    this.tables=tables;
+  }
+}
+function checkTotals(ok,label,...tables){
+  if(!ok)throw new TotalsPending(label,tables);
+}
+function readableScope(info){
+  return JSON.stringify([info.y,Object.entries(info.ids).sort(([a],[b])=>a.localeCompare(b)),
+    Object.keys(info.snap).sort().map(k=>{
+      const rows=info.snap[k];
+      return [k,rows?.visibleFields,rows?.map(x=>x._rid).sort()];
+    })]);
+}
+function retryTables(problem){
+  if(problem.tables.length)return problem.tables;
+  const label=problem.label;
+  if(/^区域/.test(label))return ["区域进度","中心总览"];
+  if(/^业务员/.test(label))return ["业绩跟踪","中心总览"];
+  if(/^国家/.test(label))return ["国家进度","中心总览"];
+  if(/^财务/.test(label))return ["财务对照","财务月报","月度进度"];
+  if(/^历史/.test(label))return ["历史调节","中心总览"];
+  if(/^客户月度/.test(label))return ["经营总表","中心总览","月度进度"];
+  return ["中心总览","月度进度"];
+}
+let verifiedScope="",waitingLabel="",verifiedClock="",dirtyWhileHidden=false;
+function showPending(label){
+  waitingLabel=label;
+  const bar=Xt("asof");if(!bar)return;
+  if(!label){bar.removeAttribute("data-waiting");bar.removeAttribute("title");return}
+  if(!Sd||!Bo[rn])return;
+  bar.dataset.waiting="true";
+  bar.textContent=(xA>=3?"仍有差异 · ":"自动核对中 · ")+label+"　暂显 "+verifiedClock+" 已核数据";
+  bar.title="新数据通过校验后自动更新。持续不一致时请检查对应底表与可见范围。";
 }
 async function aA(e, t = () => {},trace) {
   let n = await meter.read(trace,"表目录",()=>e.getTableMetaList()),
@@ -1710,15 +1754,33 @@ async function aA(e, t = () => {},trace) {
       catch(err){end(true);throw err}
     };
     status("核对月度、客户与大区汇总…");
-    try{info.model=validate()}
-    catch(err){
-      const bad=Object.keys(o).filter(s=>s!==proofTable&&pendingFields(s,o[s],trace));
-      if(!bad.length)throw err;
-      meter.mark(trace,"只复核 "+bad.join("、"));
-      status("底表公式仍在计算 · 复核 "+bad.length+" 张表，保留已读进度");
-      await Promise.all(bad.map(s=>a(s,true)));
-      Sn(o.中心总览.length===1&&Number(Nn(o.中心总览[0].经营年度).match(/202[67]/)?.[0])===u,"经营年度在读取时变更");
-      info.model=validate();
+    // A numeric result can still belong to the previous edit. Re-read only
+    // the affected formulas first. Re-run every test before replacing the view.
+    info.scope=readableScope(info);
+    for(let pass=0;;pass++){
+      try{info.model=validate();break}
+      catch(err){
+        const bad=Object.keys(o).filter(s=>s!==proofTable&&pendingFields(s,o[s],trace));
+        const gap=err instanceof TotalsPending;
+        if(!gap&&!bad.length)throw err;
+        const sameAccess=!!verifiedScope&&verifiedScope===info.scope&&rn===u;
+        if(Sd&&!sameAccess)throw Error("可读范围已变化，正在重新核对底表");
+        if(pass>=1){
+          if(gap)err.sameAccess=sameAccess;
+          throw err;
+        }
+        const names=bad.length?bad:retryTables(err).filter(s=>Array.isArray(o[s]));
+        meter.mark(trace,(gap?err.label+" · ":"")+"只复核 "+names.join("、"));
+        if(gap&&sameAccess)showPending(err.label);
+        status("正在自动复核"+(gap?" · "+err.label:"")+" · 保留已读进度");
+        if(gap){
+          await new Promise(resolve=>setTimeout(resolve,650));
+          ensureCurrent(trace);
+        }
+        await Promise.all(names.map(s=>a(s,true)));
+        Sn(o.中心总览.length===1&&Number(Nn(o.中心总览[0].经营年度).match(/202[67]/)?.[0])===u,"经营年度在读取时变更");
+        Sn(info.scope===readableScope(info),"可读范围在复核期间发生变化");
+      }
     }
   }
   ensureCurrent(trace);
@@ -1771,10 +1833,7 @@ var Ba = (e) => Array.from({ length: 12 }, (t, n) => e(n + 1, n)),
   t0 = (e) => Number(e.月序 || Nn(e.月份).replace("月", "")),
   mr = (e, t) => (t ? e : null);
 function oo(e, t, n) {
-  Sn(
-    Math.abs((e ?? 0) - (t ?? 0)) < 5e-6,
-    n + "合计不符，请等待底表计算或核对可见范围",
-  );
+  checkTotals(Math.abs((e ?? 0) - (t ?? 0)) < 5e-6,n);
 }
 function lA(e, t) {
   let n = [...e].sort((r, o) => t0(r) - t0(o));
@@ -1847,6 +1906,24 @@ function uA({ y: e, snap: t, ids: n }) {
       ),
       "经营总表有金额未关联客户，请补客户名称",
     ));
+  if(!r){
+    // Posting a zero counts as a report. Clearing the final reported cell
+    // moves the cutoff back, even when every formula still returns a number.
+    let last=0;
+    for(const row of u){
+      const parts=Nn(row.账本明细).split("␟");
+      for(let m=12;m>last;m--){
+        if(!["","∅"].includes(parts[m+6].trim())){last=m;break}
+      }
+    }
+    checkTotals(last===a,"填报月份","经营总表","中心总览","月度进度");
+    if(!a){
+      const empty=rows=>rows.every(row=>!ho(row.累计净额));
+      checkTotals(empty(t.中心总览)&&empty(u)&&empty(t.区域进度)&&empty(t.业绩跟踪)&&
+        empty(t.国家进度)&&t.月度进度.every(row=>!ho(row.净成交额)),
+        "清空后的实绩","中心总览","区域进度","业绩跟踪","月度进度","国家进度");
+    }
+  }
   const signed=evidenceLookup(t.客户身份核验,e);
   let s = u.map(($) => {
       let M = Yt($, "年度目标"),
@@ -1863,9 +1940,9 @@ function uA({ y: e, snap: t, ids: n }) {
           let J = Yt($, Y + "月"),
             R = ho(T[7 + H]);
           return (
-            Sn(
+            checkTotals(
               J !== null && R !== null && Math.abs(J * 1e4 - R) < 0.01,
-              "经营总表与账本月实绩尚未同步",
+              "客户月实绩","经营总表","中心总览","月度进度",
             ),
             J
           );
@@ -1941,7 +2018,7 @@ function uA({ y: e, snap: t, ids: n }) {
         let R = Vs($, H);
         R != null &&
           J != null &&
-          Sn(Math.abs(R - J) < 0.005, N + "月" + H + "与底表不一致");
+          checkTotals(Math.abs(R - J) < 0.005, N + "月" + H,"月度进度","中心总览");
       }
       return {
         month: N,
@@ -2075,20 +2152,20 @@ function uA({ y: e, snap: t, ids: n }) {
   for (let $ of S) {
     let M = s.filter((N) => N.year === $.year);
     if (
-      (Sn($.base === M.length, "客户留存的首单年基数不一致"),
+      (checkTotals($.base === M.length, "客户留存基数","客户留存","经营总表"),
       a &&
-        Sn(
+        checkTotals(
           $.kept === M.filter((N) => N.actual > 0).length,
-          "客户留存的首单复购户数不一致",
+          "首单复购户数","客户留存","中心总览",
         ),
       $.activeBase != null)
     ) {
       let N = u.filter((P) => ho(P[$.year + "净额"]) > 0);
-      (Sn(N.length === $.activeBase, "客户留存的成交年份基数不一致"),
+      (checkTotals(N.length === $.activeBase, "成交年份基数","客户留存","经营总表"),
         a &&
-          Sn(
+          checkTotals(
             $.activeKept === N.filter((P) => ho(P.累计净额) > 0).length,
-            "客户留存的成交复购户数不一致",
+            "成交复购户数","客户留存","中心总览",
           ));
     }
   }
@@ -2105,9 +2182,9 @@ function uA({ y: e, snap: t, ids: n }) {
     ),
     oo(k, (Rn(h, ($) => $.actual) || 0) + (F.unphased || 0), "年度实绩"),
     Vs(o, "年度达成率") != null &&
-      Sn(
+      checkTotals(
         Math.abs(Vs(o, "年度达成率") - F.rate) < 0.005,
-        "年度达成率与底表不一致",
+        "年度达成率","中心总览",
       )),
     h.forEach(($, M) => {
       let N = r ? [v, x] : [v, w];
@@ -2160,7 +2237,7 @@ function uA({ y: e, snap: t, ids: n }) {
         );
         L != null &&
           A[T] != null &&
-          Sn(Math.abs(L - A[T]) < 0.005, "财务出货同比与同期数据不一致");
+          checkTotals(Math.abs(L - A[T]) < 0.005, "财务出货同比","财务对照","财务月报");
       }
     (A.recon &&
       (oo(
@@ -2188,10 +2265,22 @@ function uA({ y: e, snap: t, ids: n }) {
         Rn(w, (M) => M.actual),
         "国家可归属实绩",
       ),
-      Sn(
+      checkTotals(
         s.filter((M) => M.actual > 0).length === F.count,
-        "客户成交户数尚未同步，请稍后刷新",
+        "成交户数","中心总览","经营总表",
       ));
+  }
+  if(!r&&a){
+    // Offsetting customer changes can leave the global total unchanged.
+    // Compare every group to the current month's source ledger as well.
+    for(const [groups,label,table] of [[v,"区域实绩","区域进度"],[x,"业务员实绩","业绩跟踪"],[w,"国家可归属实绩","国家进度"]]){
+      for(const group of groups){
+        const net=Rn(group.monthly.a);
+        checkTotals((net==null||group.actual!=null)&&Math.abs((group.actual??0)-(net??0))<5e-6,
+          label,table,"中心总览");
+      }
+    }
+    checkTotals(k!=null&&h.every(m=>!m.posted||m.actual!=null),"已填月实绩","中心总览","月度进度");
   }
   if(r){
     for(const row of f){
@@ -5050,6 +5139,7 @@ function El() {
     if(nr===2&&ni===2)Xt("asof").textContent=rn+" 年费用 · "+(e.fees?"读取于 "+e.fees.time:"按需读取");
     if(nr!==2&&new Date().getFullYear()<rn)Xt("asof").textContent="预填待核 · "+Xt("asof").textContent;
   }
+  if(waitingLabel)showPending(waitingLabel);
   let t = Xt("view");
   (t.classList.remove("enter"), t.offsetWidth, t.classList.add("enter"), c0());
 }
@@ -5187,7 +5277,7 @@ function wA(e, t, n) {feeSerial++;feeWaiting=false;
 }
 function ox() {
   return (
-    !!Xt("monthDetails") || !!Xt("readStats")?.open || !!document.activeElement?.closest(".dbar") ||
+    !!Xt("monthDetails") || !!document.activeElement?.closest(".dbar input,.dbar select") ||
     ["msearch", "msort"].includes(document.activeElement?.id)
   );
 }
@@ -5199,7 +5289,7 @@ function ix(e) {
     (Xt("tip").style.display = "none"),
     (Xt("hint").textContent = e));
 }
-function Dp(e) {if(nr===2&&ni===2&&Bo[rn]?.fees){Xt("asof").textContent=rn+" 年费用 · 读取于 "+Bo[rn].fees.time;return;}
+function Dp(e) {if(waitingLabel){showPending(waitingLabel);return}if(nr===2&&ni===2&&Bo[rn]?.fees){Xt("asof").textContent=rn+" 年费用 · 读取于 "+Bo[rn].fees.time;return;}
   if (!Bo[rn]) return;
   let t = Bo[rn],
     n =
@@ -5287,12 +5377,17 @@ document.addEventListener("fullscreenerror", () => {
 });
 function armRefresh(){
   clearTimeout(pulse);
-  if(!panelClosed&&!document.hidden)pulse=setTimeout(()=>{if(!ax&&!document.hidden&&!panelClosed)d0(false,"定时")},30000);
+  // Reconciliation waits slow down after the initial retries, but do not
+  // stop listening or require an edit to get out of an old error.
+  if(!panelClosed&&!document.hidden)pulse=setTimeout(()=>{
+    if(!ax&&!document.hidden&&!panelClosed)d0(false,waitingLabel?"自动复核":"定时")
+  },xA>=5?60000:30000);
 }
 function $d(e = 1500,why="变更") {
   (clearTimeout(sx),
     (sx = setTimeout(() => {
-      document.hidden || d0(!1,why);
+      if(document.hidden){dirtyWhileHidden=true;return}
+      d0(!1,why);
     }, e)));
 }
 // Review imports can arrive as a long stream of single-row events.
@@ -5314,12 +5409,17 @@ function flushReview(){
  if(xA>0&&xA<=2)return;
  d0(false,"核验表变更");
 }
+function scheduleOnEdit(){
+  if(panelClosed)return;
+  dirtyWhileHidden=true;
+  if(!document.hidden)$d();
+}
 function nce(e, t, name) {
   if (cx.has(t)) return;
   let n = [];
   for (let r of ["onRecordAdd", "onRecordModify", "onRecordDelete"])
     try {
-      let o = e[r](name==="客户身份核验"?queueReview:() => $d());
+      let o = e[r](name==="客户身份核验"?queueReview:scheduleOnEdit);
       typeof o == "function" && n.push(o);
     } catch {}
   cx.set(t, n);
@@ -5331,11 +5431,12 @@ async function d0(e,why="手动") {
     return;
   }
   if (!e && ox()) {
-    $d(3e3);
+    $d(3e3,why);
     return;
   }
   if(panelClosed)return;
-  if((why==="返回"||why==="定时")&&performance.now()-lastVerified<12000){armRefresh();return}
+  if(!dirtyWhileHidden&&!waitingLabel&&(why==="返回"||why==="定时")&&performance.now()-lastVerified<12000){armRefresh();return}
+  dirtyWhileHidden=false;
   cancelReview();clearTimeout(sx);ax=true;readingTrace=meter.begin(why);const trace=readingTrace;
   clearTimeout(pulse);
   let show=()=>{
@@ -5389,35 +5490,43 @@ async function d0(e,why="手动") {
         r.snap.经营总表.length +
         " 行";
     if (!e && ox()) {
-      meter.finish(trace,"交互中");$d(3e3);
+      meter.finish(trace,"交互中");$d(3e3,why==="定时"?"变更":why);
       return;
     }
     if(Sd&&ux===u&&!e&&nr===2&&ni===2&&!feeWaiting)loadFees(Bo[rn]);
+    showPending("");
     const painted=meter.step(trace,"更新界面");(!Sd || ux !== u || e ? wA(r.y, o, s) : Dp("已核对 " + s),
       (xA = 0),
       EA(),
       (Sd = !0),
       (Od = r.ids),
-      (ux = u));painted();lastVerified=performance.now();meter.finish(trace,"成功");
+      (ux = u));painted();lastVerified=performance.now();verifiedScope=r.scope;verifiedClock=s.split(" ")[0];meter.finish(trace,"成功");
     requestAnimationFrame(()=>meter.mark(trace,"下一帧"));
   } catch (n) {
-    trace.cancelled=true;if(panelClosed)return;meter.finish(trace,String(n?.message||"").startsWith("服务未")?"超时":"读取或核验失败");((Sd = !1), (Od = {}), (ux = ""));
-    let r = String(n?.message || "");
-    (ix(
-      /^(经营|区域|年度|业务员|财务|中心|缺少|无法读取|统计月|具名|请从|客户|金额|历史|市场|月度|国家|服务|\d+月)/.test(
-        r,
-      )
-        ? r
-        : "飞书未返回完整数据，请确认当前为多维表格的自定义插件窗口。",
-    ),
-      EA(),
-      ++xA <= 2 && (lx=false,$d(2600,"重试")));
+    trace.cancelled=true;
+    if(panelClosed)return;
+    const pending=n instanceof TotalsPending;
+    const retain=pending&&n.sameAccess&&Sd&&Bo[rn];
+    const msg=String(n?.message||"");
+    xA++;
+    if(pending)meter.mark(trace,n.label+" · "+(retain?"保留上次已核数据":"等待首次完整核对"));
+    meter.finish(trace,pending?"待复核":msg.startsWith("服务未")?"超时":"读取或核验失败");
+    if(!retain){
+      Sd=false;Od={};ux="";verifiedScope="";verifiedClock="";
+      showPending("");
+      const safe=/^(经营|区域|年度|业务员|财务|中心|缺少|无法读取|统计月|具名|请从|客户|金额|历史|市场|月度|国家|服务|可读范围|\d+月)/.test(msg);
+      ix(pending?msg+(xA<3?"，正在自动复核…":"。将继续自动复核，请核对底表及可见范围。"):
+         safe?msg:"飞书未返回完整数据，请确认当前为多维表格的自定义插件窗口。");
+    }
+    if(pending)showPending(n.label);
+    EA();
+    if(xA<=2){lx=false;$d(pending&&xA===2?6500:2600,"重试")}
   } finally {
     clearTimeout(trace.pulse);
     ax=false;
     if(!panelClosed){
       if(lx){lx=false;$d(1500,"排队补读")}
-      if(!xA)armRefresh();
+      else if(!xA||(waitingLabel&&xA>2))armRefresh();
     }
   }
 }
@@ -5468,7 +5577,7 @@ else if(!document.documentElement.hasAttribute("data-reading-mounted")) {
     if(document.hidden){clearTimeout(pulse);return}
     if(ax||panelClosed)return;
     if(reviewDue!==null&&!xA){flushReview();return}
-    if(xA&&xA<=2){$d(300,"重试");return}
+    if(xA||waitingLabel||dirtyWhileHidden){$d(300,xA?"重试":"变更");return}
     if(!xA){
       if(performance.now()-lastVerified>=12000)$d(300,"返回");
       else armRefresh()
