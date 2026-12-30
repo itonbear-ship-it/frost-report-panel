@@ -2520,7 +2520,7 @@ const places=tagRules(formats10,[
 for(const [i,labels] of [
  [0,["家居生活方式","家具生活方式","礼品","礼品文创","文创","生活方式","生活用品","园艺","礼品批发","文具办公","综合礼品/零售","儿童房"]],
  [2,["美术","手作","手工材料"]],
- [3,["商超"]],
+ [3,["商超","百货商超","综合商超","大型商超"]],
  [5,["桌游益智","模型","专业Hobby","Hobby模型手工","拼装模型"]],
  [6,["玩具","玩具类","木质玩具","动漫IP收藏","文创玩具","玩具、角色、IP专门"]],
  [7,["潮玩"]],[8,["百货"]]
@@ -2542,15 +2542,16 @@ function evidenceLookup(rows,annual){
       ["客户名称","国家"].some(f=>!get(x,f)||get(x,f)!==get(row,f)))return {why:"编号、主体、地区或年度未匹配",blocked:true};
    const reason=get(x,"经营事实与边界"),src=get(x,"调查来源"),date=get(x,"核验日期"),state=get(x,"核验结论");
    if(!reason||!src||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||date>new Date(Date.now()+8*3600000).toISOString().slice(0,10))return {why:"调查来源、事实或日期无效",blocked:true};
-   const brand=["品牌经营","类型品牌·业态暂标"].includes(state);
-   const extra=state==="业务暂标",hasSales=extra||state==="类型已核·业态暂标"||state==="类型品牌·业态暂标";
-   if((!brand&&!hasSales&&state!=="已核实")||(!brand&&["待分国家","∅"].includes(get(x,"国家"))))return {why:reason,src,date};
+   const brand=["品牌经营","类型品牌·业态暂标","类型暂标·业态品牌"].includes(state);
+   const mapped=["经营暂标","类型暂标·业态品牌"].includes(state);
+   const extra=state==="业务暂标"||mapped,hasSales=state==="业务暂标"||state==="经营暂标"||state==="类型已核·业态暂标"||state==="类型品牌·业态暂标";
+   if((!brand&&!hasSales&&state!=="已核实")||(!brand&&!mapped&&["待分国家","∅"].includes(get(x,"国家"))))return {why:reason,src,date};
    const parse=(col,dict)=>{
      const raw=get(x,col);if(noTag(raw))return [];
      const bits=[...new Set(raw.split(/[|｜\n]+/).map(s=>s.trim()).filter(Boolean))];
      return bits.every(s=>dict.includes(s))?bits:[];
    };
-   return {type:parse("核验类型",roles5),format:parse("核验业态",formats10),brand,extra,hasSales,why:reason,src,date};
+   return {type:parse("核验类型",roles5),format:parse("核验业态",formats10),brand,extra,hasSales,mapped,why:reason,src,date};
  }
 }
 function formatFromSales(raw){
@@ -2572,18 +2573,18 @@ function typeFromSales(raw,format,placesUsed){
  if(/综合连锁/.test(s))id.add(1);
  if(/垂直型?连锁/.test(s))id.add(2);
  if(/连锁/.test(s)&&!id.has(1)&&!id.has(2)){
-   if(placesUsed.includes(formats10[3])&&/大型综合零售|商超/.test(format)){
+   if(placesUsed.includes(formats10[3])||/百货商超|综合超市|综合零售|大卖场/.test(format)){
      id.add(1);notes.push("原账连锁与综合零售合并判断")
-   }else if(placesUsed.length===1&&[1,2,5,6,9].some(i=>formats10[i]===placesUsed[0])){
-     id.add(2);notes.push("按连锁和专业渠道暂归，经营范围待核")
-   }else notes.push("连锁范围不明，保留原标");
+   }else{
+     id.add(2);notes.push(placesUsed.length?"按连锁与专业品类暂归，门店范围待核":"按业务连锁标记暂归垂直型，门店及选品待核")
+   }
  }
  if(/电商平台及垂直电商/.test(format)&&noTag(s)){id.add(3);notes.push("据原账电商渠道暂归")}
  if(/电商/.test(s)&&!/电商分销/.test(s))id.add(3);
  if(/独立零售|(?:^|[,、+|/])零售(?!连锁)/.test(s)){
    id.add(3);if(!s.includes("独立"))notes.push("普通零售暂归本类，独立性待核");
  }
- if(/贸易商/.test(s)&&!id.has(4))notes.push("未注明转口，保留贸易商原标");
+ if(/贸易商/.test(s)&&!id.size){id.add(4);notes.push("原标仅为贸易商，五类中暂归贸易渠道。未核实转口交易、货权或流向") }
  return {tags:[...id].sort().map(i=>roles5[i]),note:notes.join(" · ")||"按原账描述归并"};
 }
 const tagCache=new WeakMap();
@@ -2594,11 +2595,11 @@ function tagsFor(c){
  function dim(key,fromSales){
    const secondary=key==="format"?item.hasSales:item.extra;
    const proof=!secondary&&item[key]?.length>0,raw=c[key];
-   const supplement=secondary&&item[key]?.length>0&&noTag(raw)&&!fromSales.tags.length;
+   const supplement=secondary&&item[key]?.length>0&&(item.mapped||(noTag(raw)&&!fromSales.tags.length));
    const tags=proof||supplement?item[key]:fromSales.tags;
    const origin=proof?(item.brand?"品牌经营":"调查已核"):tags.length?"业务暂标":noTag(raw)?unsupported:rawOnly;
    const label=tags.length?tags.join(" ｜ "):origin===rawOnly?raw:unsupported;
-   const why=supplement?"业务档案补充，证据见下方":proof?item.why:((origin===unsupported?"缺可采用的标签":origin===rawOnly?"原标不能唯一对应标准分类":fromSales.note)+(item.blocked?" · "+item.why:""));
+   const why=supplement?(item.mapped?"经营暂归，判断依据见下方":"业务档案补充，证据见下方"):proof?item.why:((origin===unsupported?"缺可采用的标签":origin===rawOnly?"原标不能唯一对应标准分类":fromSales.note)+(item.blocked?" · "+item.why:""));
    return {tags,label,why,origin,supplement:!!supplement,known:!!tags.length,verified:proof&&!item.brand,brand:proof&&item.brand};
  }
  v={t:c.type,f:c.format,id:c.identity,type:dim("type",role),format:dim("format",place)};tagCache.set(c,v);return v;
@@ -2658,7 +2659,7 @@ function tagSummary(all,key){
  const cover=n=>all.length?100*n/all.length:0;
  const info='<div class="classMeter">'+[verified,brand,known-verified-brand].map(n=>'<i style="width:'+cover(n)+'%"></i>').join('')+'</div>';
  const note=all.length&&all.every(c=>c.identity?.blocked)?"调查表不可用或未匹配 · "+(strict?"无已核结论":"仅原账暂标"):'调查 '+verified+(strict?"":" · 品牌 "+brand+" · 业务 "+(known-verified-brand))+"　多标 "+multi+" 户";
- return pane((types?"客户类型":"客户业态")+"　"+known+" / "+all.length,note,info+body+(types?'<div class="readTags"><b>如何看这些数字</b><div>分销商的业态可指下游覆盖。标签金额是相关客户的整笔金额，不能视作分渠道销售额。</div><div><i>调查</i> 有经营依据　<strong>品牌</strong> 具体买方待核　<em>业务</em> 暂按业务资料归类</div><div>点客户名后展开「标签依据与原账」，查看来源和日期。</div></div>':''),'taxPanel');
+ return pane((types?"客户类型":"客户业态")+"　"+known+" / "+all.length,note,info+body+(types?'<div class="readTags"><b>如何看这些数字</b><div>分销商的业态可指下游覆盖。标签金额是相关客户的整笔金额，不能视作分渠道销售额。</div><div><i>调查</i> 有经营依据　<strong>品牌</strong> 具体买方待核　<em>业务</em> 含待核判断</div><div>连锁按综合或专业品类暂分。仅标贸易商时暂入转口类，交易流向待核。点客户名展开「标签依据与原账」。</div></div>':''),'taxPanel');
 }
 function structureDetail(rows){
  return wi(["客户 / 编号","负责人","大区","客户类型","客户业态","到户目标","已填净额","达成率"],rows.map(c=>[
@@ -2676,7 +2677,7 @@ function marketView(d){
  return bar+cards+pane(dBtn("clearDim","","← 返回")+'　'+Dn(state.value)+'　'+({roster:"筛选客户",type:"类型",format:"业态",country:"市场",region:"大区",old:"存量",new:"增量",kind:"客户属性"}[state.dim]),rows.length+" 户 · 顶部为筛选合计 · 点客户查标签依据及逐月明细",structureDetail(rows),'dlist')
  }
  const structures=(field,label)=>wi([label,"户数","已填","到户目标","净成交","增量客净额","可比增减"],cGroup(all,fn[field]).sort((a,b)=>a[0].localeCompare(b[0],"zh-CN")).map(([k,list])=>[dBtn(field,k,k),list.length,list.filter(hasPost).length,precise(sumKnown(list,c=>c.target)),precise(sumKnown(list,currentNet)),precise(sumKnown(list.filter(c=>c.kind==="增量"),currentNet)),precise(comparable(list).delta)]),['29%','8%','8%','15%','12%','15%','13%']);
- if(tagged)return bar+cards+'<div class="dgrid">'+tagSummary(all,"type")+tagSummary(all,"format")+'</div><div class="dnote multiFoot">万元 · 每个标签展示相关客户全额，行间有重叠，请勿加总。顶部按客户编号去重。'+(state.groupType==="仅调查已核"?'仅展示调查确认的标签，未核实另列。':'品牌仅指经营范围，<span class="tagLegend">业务暂标</span>来自当年原账或业务档案。')+(rn===2026?' 增减限同客两年实绩。':' 增减限同客同月有数。')+'</div>';
+ if(tagged)return bar+cards+'<div class="dgrid">'+tagSummary(all,"type")+tagSummary(all,"format")+'</div><div class="dnote multiFoot">万元 · 每个标签展示相关客户全额，行间有重叠，请勿加总。顶部按客户编号去重。'+(state.groupType==="仅调查已核"?'仅展示调查确认的标签，未核实另列。':'品牌仅指经营范围，<span class="tagLegend">业务暂标</span>含原账、业务档案及经营判断。')+(rn===2026?' 增减限同客两年实绩。':' 增减限同客同月有数。')+'</div>';
  let body=ni===0?'<div class="dgrid">'+pane("原账类型 · 未经核验","仅对照，不作为身份结论",structures("type","类型"))+pane("原账业态",all.some(c=>c.format)?"多业态以标签组合计一次":"业态未填，原账待补",structures("format","业态"))+'</div>':'';
  if(ni===1&&rn===2026){
   const rows=d.regions.filter(r=>!z||r.name===z).map(r=>{
