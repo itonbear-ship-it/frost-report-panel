@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow,nosnippet"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="./dashboard.js?rev=books12" defer></script><meta name="color-scheme" content="dark">
+<html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow,nosnippet"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><script src="./dashboard.js?rev=calendar13" defer></script><meta name="color-scheme" content="dark">
 <title>B2B业务中心 · 飞书插件</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;background:#020c1a;color:#f0faff;font:16px/1.35 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}body{overflow:hidden}
@@ -421,6 +421,14 @@ footer [data-timing]{color:#80dffa;font-size:13px;border:0;background:none;paddi
 
 .readTags{padding:11px 13px 9px;margin-top:12px;color:#b0c6db;font-size:15px;line-height:1.5;background:#14263770;border-radius:7px}.readTags b{font-size:16px;color:#e1effa}.readTags div{margin-top:5px}.readTags i,.readTags strong,.readTags em{font-style:normal;font-weight:600}.readTags i{color:#64e1d5}.readTags strong{color:#8abaff}.readTags em{color:#efc27f}.taxPanel table tbody tr td{padding:2px 4px!important}.tagRow button.pickTag{height:23px;width:23px}.taxPanel table .tagRow button.dlink{font-size:15px}.multiBar .dlink{white-space:normal}.multiBar select:focus{outline:1px solid #77dbe5}
 
+</style><style>.shipTotals{display:grid;grid-template-columns:1.4fr .8fr 1fr 1fr;gap:14px}
+.shipTotals>div{background:linear-gradient(115deg,#203543,#172630);padding:13px 20px;border-radius:12px;border:1px solid #87dfff28}
+.shipTotals small{display:block;color:#b8d0df;font-size:16px}.shipTotals b{color:#84e8e5;font-size:28px;line-height:1.5;font-variant-numeric:tabular-nums}.shipTotals>div:last-child b{color:#ffc890}
+.shipGrid{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}.shipGrid table :is(td,th):nth-child(3){text-align:right}
+.shipMonths th:first-child{width:15%}.shipMonths th:nth-child(3){width:29%}.shipClients th:first-child{width:44%}.shipClients th:nth-child(3){width:24%}
+.shipTrack{height:7px;background:#87deff14;border-radius:5px}.shipTrack i{display:block;height:100%;background:linear-gradient(90deg,#398ff1,#68eeea);border-radius:5px}
+.shipClients td:first-child button{white-space:normal;line-height:1.4;text-align:left;overflow-wrap:anywhere}
+.mobile .shipTotals{grid-template-columns:1fr 1fr}.mobile .shipGrid .dscroll{max-height:480px}.mobile .shipGrid table{min-width:570px}
 </style></head>
 <body><section id="gate" aria-live="polite"><div><small>B2B业务中心</small><h2>月度达成</h2><p id="hint">正在读取飞书底表，核对中心及各大区合计…</p><button data-sync>重新读取</button> <button type="button" data-timing>读取详情</button></div></section><div id="shell" hidden><div id="stage">
 <canvas id="dust" width="1600" height="900"></canvas><div class="laser"></div>

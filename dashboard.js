@@ -2009,21 +2009,21 @@ function uA({ y: e, snap: t, ids: n }) {
         T = r ? N <= a : N <= a && !!P,
         L = mr(Yt($, "净成交额"), T),
         W = Yt($, "月目标"),
-        q = mr(Yt($, "上年净额"), !r && N >= 9),
+        q = mr(Yt($, "上年净额"), !r),
         V =
-          (r && (N === 1 || N === 9)) ||
+          (r && (N === 1 || (N === 9 && Yt(o,"未拆额")>0))) ||
           (!r && M > 0 && !s.some((H) => H.posted[M - 1]))
             ? null
             : M > 0
               ? Yt(p[M - 1], "净成交额")
-              : Yt($, "前月净额"),
+              : (Yt(p[11],"上年净额") ?? Yt($, "前月净额")),
         U = e0(L, V),
         Y = e0(L, q);
       T && V != null && M > 0 && oo(V, Yt($, "前月净额"), N + "月环比基数");
       for (let [H, J] of [
         ["月达成率", Lu(L, W)],
         ["同比", Y],
-        ["环比", U],
+        ["环比", M===0&&!r&&Yt(p[11],"上年净额")!=null&&Yt(p[11],"上年净额")!==Yt($,"前月净额")?e0(L,Yt($,"前月净额")):U],
       ]) {
         let R = Vs($, H);
         R != null &&
@@ -2126,7 +2126,7 @@ function uA({ y: e, snap: t, ids: n }) {
       month: a,
       prior: Yt(o, r ? "上年总览" : "上年实绩"),
       rate: Lu(k, y),
-      yoy: mr(Vs(o, r ? "年度同比" : "累计同比"), a),
+      yoy: !r&&a&&h.slice(0,a).every(m=>Je(m.prior)) ? e0(k,Rn(h.slice(0,a),m=>m.prior)) : mr(Vs(o, r ? "年度同比" : "累计同比"), a),
       gap: Yt(o, "目标缺口"),
       planned: Rn(h, ($) => $.target),
       ytdTarget: C,
@@ -2140,6 +2140,10 @@ function uA({ y: e, snap: t, ids: n }) {
       named: Yt(o, "客户可归属") ?? Rn(s, ($) => $.actual),
       lastDec: r ? null : h[0].prev,
     };
+  if(!r && h.every(m=>Je(m.prior))) {
+    oo(F.prior,Rn(h,m=>m.prior),"上年分月与全年实绩");
+    if(a&&Vs(o,"累计同比")!=null&&F.yoy!=null)checkTotals(Math.abs(Vs(o,"累计同比")-F.yoy)<.005,"上年累计同比","月度进度","中心总览");
+  }
   (Sn(v.length === 4 && x.length && w.length && y > 0, "中心或大区数据不完整"),
     oo(
       y,
@@ -2734,10 +2738,34 @@ function feePage(d){
  if(!d.fees){if(!feeWaiting)loadFees(d);return '<div class="dzero">正在核对本人手工账、客户关联与费用明细…</div>'}
  return feeView(d)
 }
+function shipmentBook(data){
+ const state=dashState,year=rn===2026?rn:rn-1;
+ const cohort=data.customers.filter(c=>c.region==="中国").map(c=>({c,v:rn===2026?c.monthly.a:c.monthly.p})).filter(row=>row.v.some(Je));
+ if(!cohort.length)return '<div class="dzero">本期未读取到中国区逐月出货记录。未填金额不记零。</div>';
+ const owners=distinct(cohort.map(row=>row.c.owner));
+ const scoped=cohort.filter(row=>!state.shipOwner||state.shipOwner===row.c.owner);
+ const shown=scoped.filter(row=>!state.shipKey||state.shipKey===row.c.key);
+ const m=Number(state.shipMonth)||0, period=m?m+' 月':'全年',values=row=>m?[row.v[m-1]]:row.v;
+ const cents=xs=>{let a=xs.filter(Je);return a.length?a.reduce((s,v)=>s+Math.round(v*1e6),0):null};
+ const money=z=>z===null?'未填':(z/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const bar='<div class="dbar">'+badge(year+' 年 · 中国',true)+dSelect('shipMonth',Ba(i=>[i,i+' 月']),m||'','月份')+dSelect('shipOwner',owners,state.shipOwner,'负责人')+dSelect('shipKey',scoped.map(({c})=>[c.key,c.name]),state.shipKey,'客户')+dBtn('clearShipping','','重置')+'<span class="spacer"></span><span>销售（回款）按业务确认同时计出货和实绩 · 与财务渠道额分列</span></div>';
+ const items=shown.flatMap(values),filled=items.filter(Je).length,blank=items.length-filled;
+ const summary='<div class="shipTotals"><div><small>'+period+'出货金额 · 元</small><b>'+money(cents(items))+'</b></div><div><small>客户数</small><b>'+shown.length+' 户</b></div><div><small>已填月格 / 应有月格</small><b>'+filled+' / '+items.length+'</b></div><div><small>未填待核 · 不计入合计</small><b>'+blank+' 格</b></div></div>';
+ const series=Ba((n,j)=>{let a=shown.map(row=>row.v[j]);return {n,v:cents(a),gap:a.filter(x=>!Je(x)).length}});
+ const max=Math.max(...series.map(z=>Math.abs(z.v||0)),1);
+ const monthRows=series.map(z=>[dBtn('shipPick',z.n,z.n+' 月',m===z.n?'active':''),'<div class="shipTrack"><i style="width:'+100*Math.abs(z.v||0)/max+'%"></i></div>',money(z.v),z.gap?badge(z.gap+' 格未填',false):shown.length?'齐全':'—']);
+ const rows=shown.map(({c,v})=>{
+   let list=values({v}),unfilled=list.filter(x=>!Je(x)).length;
+   return [dBtn('profile',c.key,c.name,'route'),dBtn('shipPerson',c.owner,c.owner),money(cents(list)),m?(!Je(list[0])?'源空白':list[0]===0?'已填零':'已填'):unfilled?'缺 '+v.map((x,i)=>!Je(x)?i+1:'').filter(Boolean).join('、')+' 月':'12 个月'];
+ });
+ return bar+summary+'<div class="dgrid shipGrid">'+pane('逐月出货','点月份筛选客户 · 元',wi(['月份','金额分布','金额','完整性'],monthRows),'shipMonths')+pane('客户出货 · '+period,'点客户查看原账和各月金额',rows.length?wi(['客户','负责人','金额（元）','填报状态'],rows):'<div class="dzero">当前条件没有对应记录</div>','shipClients')+'</div><div class="dnote">金额按已填项汇总。手账未提供件数和单价。'+(rn===2027?'此页展示上年出货，本年实绩单独填报。':'同一笔出货只进入经营实绩一次。')+'</div>';
+}
+
 function reviewContent(d){
  {
   if(nr===0&&(dashState.zone||dashState.rep))return annualDrill(d);
   if(nr===1)return marketView(d);
+  if(nr===2&&ni===3)return shipmentBook(d);
   if(nr===2&&ni===2)return feePage(d)
  }
  return ni?Zse(d):[Tse,_se,Bse,Lse][nr](d);
@@ -2757,6 +2785,9 @@ function reviewEvents(el){
  if(k==='rep'){s.rep=v;s.search=""}
  if(k==='market'||k==='clearDim'){if(k==='market')s.market=v;s.dim=s.value=""}
  if(["type","format","old","new","country","region"].includes(k)){s.dim=k;s.value=v}
+ if(k==='shipPick')s.shipMonth=s.shipMonth===v?'':v;
+ if(k==='shipPerson'){s.shipKey='';s.shipOwner=s.shipOwner===v?'':v}
+ if(k==='clearShipping')s.shipOwner=s.shipMonth=s.shipKey='';
  if(k==="feeType")s.fee.type=v;
  if(k==="feeCust")s.fee.customer=v;
  if(k==="clearFee")for(let key in s.fee)s.fee[key]=key==="month"?0:"";
@@ -2773,6 +2804,7 @@ document.addEventListener('click',ev=>{
 },true);
 document.addEventListener('change',ev=>{
  const key=ev.target.dataset.field;if(!key)return;xl();
+ if(key==='shipOwner')dashState.shipKey='';
  if(key.startsWith('f.'))dashState.fee[key.slice(2)]=key==='f.month'?+ev.target.value:ev.target.value;
  else{if(key==="groupType"){dashState.focus="";dashState.picks={type:[],format:[]}}dashState[key]=ev.target.value;dashState.dim=dashState.value=""}
  El()
@@ -3682,7 +3714,7 @@ function Lse(e) {
   let t = Mp(),
     n = e.months[t - 1],
     r = Je(n.actual),
-    o = rn === 2026 && t <= 8,
+    o = rn === 2026 && e.center.unphased>0 && t <= 8,
     a = bl(e.customers.map((E) => E.monthly.t[t - 1])) || 0,
     u =
       rn === 2027
@@ -3730,8 +3762,8 @@ function Lse(e) {
         "%",
         r
           ? "同比　" + ko(n.yoy) + "　　环比　" + ko(n.mom)
-          : t <= 8
-            ? "上年中国区未分月，中心同比留空"
+          : !Je(n.prior)
+            ? "缺少可比基数，中心同比留空"
             : "同比、环比待填报",
       ],
       [
@@ -3739,7 +3771,7 @@ function Lse(e) {
         Je(d) ? Math.abs(d) : null,
         "万元",
         o
-          ? "中国 1–8 月未拆至月份"
+          ? "仍有未分月金额"
           : r
             ? Je(n.prev)
               ? (t === 1 ? "上年 12 月　" : "上月净成交　") +
@@ -4010,8 +4042,8 @@ function s0() {
       : '<div class="blank" style="height:320px">没有匹配项，可更换关键词或取消筛选。</div>'),
     (Xt("mnote").textContent = [
       rn === 2027
-        ? "点月份看当月团队。1–8 月上年中国区未分月，中心同比留空。"
-        : "点月份看当月团队。中国区 1–8 月合并额不分摊，百分比仅按已拆金额。",
+        ? "点月份看当月团队。同比按上年同月实绩计算，未报留空。"
+        : "点月份看当月团队。中国区按手账逐月归集，未填和已填零分开显示。",
       "点大区看业务员。同比按可归属客户的上年同月金额计算。",
       rn === 2027
         ? "点业务员看其客户。待交接单列，未分配的市场任务不计个人目标。"
@@ -4070,7 +4102,7 @@ function gA(e, t = Ht === 5) {
                   f.includes(r.owner.split("（")[0]),
               )
             : r.owner
-      ] || n.links.经营总表,
+      ] || (!t&&rn===2026&&r.region==="中国"&&n.links["中国区待分"]) || n.links.经营总表,
     u = n.months.map((f, p) => rx(r, p + 1)),
     s = wi(
       t
@@ -4219,7 +4251,7 @@ document.addEventListener(
 var vA = [
     ["全年总览", "区域差额", "团队贡献"],
     ["客户结构","存量与增量","全球市场变化","市场大盘与竞品"],
-    ["出货概览","量价与同比","费用支持"],
+    ["出货概览","量价与同比","费用支持","中国区出货"],
     ["当月明细", "逐月对照"],
   ],
   ni = 0,
@@ -4253,12 +4285,12 @@ function Vse(e) {
         (e.finance.recon || "—") +
         " 月"
       : "财务独立出表　\xB7　上年同期供参考",
-    (rn === 2026 ? "中国区 1–8 月未分月" : "同比按当前客户归属") +
+    (rn === 2026 ? "中国区按逐户手账归集" : "同比按当前客户归属") +
       "　\xB7　金额单位 万元",
   ][nr];
   return (
     '<div class="reportTabs">' +
-    (nr===1?["客户结构","存量与增量","全球市场变化","市场大盘与竞品"]:nr===2?["出货概览","量价与同比","费用支持"]:vA[nr])
+    (nr===1?["客户结构","存量与增量","全球市场变化","市场大盘与竞品"]:nr===2?["出货概览","量价与同比","费用支持","中国区出货"]:vA[nr])
       .map(
         (n, r) =>
           '<button data-subview="' +
@@ -4271,7 +4303,7 @@ function Vse(e) {
       )
       .join("") +
     '</div><div class="reportStamp">' +
-    (nr===2?(ni===2?"费用按原币展示 · 金额单位为元或原币基本单位":"出货按财务已报月份统计"):t) +
+    (nr===2?(ni===2?"费用按原币展示 · 金额单位为元或原币基本单位":ni===3?"中国区手账 · 人民币元":"财务渠道按已报月份统计 · 中国区手账另列"):t) +
     "</div>"
   );
 }
@@ -4471,7 +4503,7 @@ function Use(e) {
       Gt(p.prev),
       ko(p.mom),
       Je(p.actual)
-        ? rn === 2026 && p.month < 9
+        ? rn === 2026 && e.center.unphased>0 && p.month < 9
           ? "不含中国"
           : "已填报"
         : "未填报",
@@ -4499,8 +4531,8 @@ function Use(e) {
       ),
       Jn,
       rn === 2026
-        ? "2025 年无完整分月实绩。9 月起纳入中国区，9 月环比留空。1–8 月合并额只进入全年指标。"
-        : "上年中国区 1–8 月仅有合并数，中心 1–8 月不计算同比。未报与真实填零分开显示。",
+        ? "中国区取逐户手账。环比按相邻月份实绩计算，2025 年无完整分月对照。"
+        : "上年基数按同月汇总，1 月环比取上年 12 月。未报与真实填零分开显示。",
     ),
   );
 }
@@ -5137,14 +5169,14 @@ function El() {
     Xt("view").classList.toggle("monthly", nr === 3 && !ni),
     Xt("view").classList.toggle("analytical", !!ni),
     (l0.length = 0),
-    (Xt("view").classList.toggle("review",(nr===1||nr===2&&ni===2||nr===0&&!!(dashState.zone||dashState.rep)))),
+    (Xt("view").classList.toggle("review",(nr===1||nr===2&&ni>=2||nr===0&&!!(dashState.zone||dashState.rep)))),
     (Xt("view").innerHTML=reviewContent(e)),
     nr === 3 && !ni && s0(),
     (Xt("tip").style.display = "none"),
     (Xt("asof").textContent =
-      `${rn} 年　\xB7　${nr === 2 ? (e.finance.month ? "财务截至 " + e.finance.month + " 月" : "财务尚未出表") : e.center.month ? "业务截至 " + e.center.month + " 月" : "业务尚未填报"}　　更新于 ${Bo.updated || ""}`),
+      `${rn} 年　\xB7　${nr===2&&ni===3?"中国区手账 · "+(rn===2026?rn:rn-1)+" 年":nr === 2 ? (e.finance.month ? "财务截至 " + e.finance.month + " 月" : "财务尚未出表") : e.center.month ? "业务截至 " + e.center.month + " 月" : "业务尚未填报"}　　更新于 ${Bo.updated || ""}`),
     (Xt("notice").textContent = ni
-      ? vA[nr][ni] + "　\xB7　金额单位 万元"
+      ? vA[nr][ni] + (nr===2&&ni===3?"　·　金额单位 元":nr===2&&ni===2?"　·　原币":"　·　金额单位 万元")
       : nr === 3
         ? "万元 \xB7 月份卡显示达成率，未报月显示目标"
         : nr === 2
