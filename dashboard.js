@@ -2414,7 +2414,7 @@ function classifyExpense(type){
 function drillButton(scope,value,label){return dBtn(scope,value,label,'route')}
 function bookTable(rows){
  return wi(["客户","负责人","大区","国家 / 地区","类型","业态","拆解目标","已填净额","达成率"],rows.map(c=>[
- dBtn('profile',c.key,c.name),Dn(c.owner),Dn(c.region),Dn(c.country||"待补"),tagCell(c,"type"),tagCell(c,"format"),precise(c.target),precise(currentNet(c)),Vn(rr(currentNet(c),c.target))]),["20%","10%","7%","10%","13%","14%","9%","9%","8%"]);
+ dBtn('profile',c.key,c.name),Dn(c.owner),Dn(c.region),Dn(c.country||"待补"),tagCell(c,"type"),tagCell(c,"format"),Je(c.target)?precise(c.target):"未列",precise(currentNet(c)),Vn(rr(currentNet(c),c.target))]),["20%","10%","7%","10%","13%","14%","9%","9%","8%"]);
 }
 function annualDrill(d){
  let {zone,rep,search}=dashState,q=d.customers.filter(c=>(!zone||c.region===zone)&&(!rep||c.owner===rep)),m=d.pool.filter(x=>!zone||x.region===zone),posted=q.filter(hasPost);
@@ -2619,7 +2619,7 @@ function tagsFor(c){
    const proof=!secondary&&item[key]?.length>0,raw=c[key];
    const supplement=secondary&&item[key]?.length>0&&(item.mapped||(noTag(raw)&&!fromSales.tags.length));
    const tags=proof||supplement?item[key]:fromSales.tags;
-   const origin=proof?(item.brand?"品牌经营":"调查已核"):tags.length?"业务暂标":noTag(raw)?unsupported:rawOnly;
+   const origin=proof?(item.brand?"品牌经营":"调查已核"):tags.length?(item.mapped&&supplement?"经营暂标":"业务暂标"):noTag(raw)?unsupported:rawOnly;
    const label=tags.length?tags.join(" ｜ "):origin===rawOnly?raw:unsupported;
    const why=supplement?(item.mapped?"经营暂归，判断依据见下方":"业务档案补充，证据见下方"):proof?item.why:((origin===unsupported?"缺可采用的标签":origin===rawOnly?"原标不能唯一对应标准分类":fromSales.note)+(item.blocked?" · "+item.why:""));
    return {tags,label,why,origin,supplement:!!supplement,known:!!tags.length,verified:proof&&!item.brand,brand:proof&&item.brand};
@@ -2680,12 +2680,12 @@ function tagSummary(all,key){
  }),["31%","7%","7%","14%","12%","15%","14%"]);
  const cover=n=>all.length?100*n/all.length:0;
  const info='<div class="classMeter">'+[verified,brand,known-verified-brand].map(n=>'<i style="width:'+cover(n)+'%"></i>').join('')+'</div>';
- const note=all.length&&all.every(c=>c.identity?.blocked)?"调查表不可用或未匹配 · "+(strict?"无已核结论":"仅原账暂标"):'调查 '+verified+(strict?"":" · 品牌 "+brand+" · 业务 "+(known-verified-brand))+"　多标 "+multi+" 户";
- return pane((types?"客户类型":"客户业态")+"　"+known+" / "+all.length,note,info+body+(types?'<div class="readTags"><b>如何看这些数字</b><div>分销商的业态可指下游覆盖。标签金额是相关客户的整笔金额，不能视作分渠道销售额。</div><div><i>调查</i> 有经营依据　<strong>品牌</strong> 具体买方待核　<em>业务</em> 含待核判断</div><div>连锁按综合或专业品类暂分。仅标贸易商时暂入转口类，交易流向待核。点客户名展开「标签依据与原账」。</div></div>':''),'taxPanel');
+ const note=all.length&&all.every(c=>c.identity?.blocked)?"调查表不可用或未匹配 · "+(strict?"无已核结论":"仅原账暂标"):'调查 '+verified+(strict?"":" · 品牌 "+brand+" · 暂标 "+(known-verified-brand))+"　多标 "+multi+" 户";
+ return pane((types?"客户类型":"客户业态")+"　"+known+" / "+all.length,note,info+body+(types?'<div class="readTags"><b>如何看这些数字</b><div>分销商的业态可指下游覆盖。标签金额是相关客户的整笔金额，不能视作分渠道销售额。</div><div><i>调查</i> 有经营依据　<strong>品牌</strong> 具体买方待核　<em>暂标</em> 含业务标签及经营判断</div><div>连锁按综合或专业品类暂分。仅标贸易商时暂入转口类，交易流向待核。点客户名展开「标签依据与原账」。</div></div>':''),'taxPanel');
 }
 function structureDetail(rows){
  return wi(["客户 / 编号","负责人","大区","客户类型","客户业态","到户目标","已填净额","达成率"],rows.map(c=>[
-  dBtn("profile",c.key,c.name)+'<small class="rawTag">'+Dn(c.key)+'</small>',Dn(c.owner),Dn(c.region),tagCell(c,"type"),tagCell(c,"format"),precise(c.target),precise(currentNet(c)),Vn(rr(currentNet(c),c.target))]),["17%","9%","6%","18%","23%","10%","9%","8%"])
+  dBtn("profile",c.key,c.name)+'<small class="rawTag">'+Dn(c.key)+'</small>',Dn(c.owner),Dn(c.region),tagCell(c,"type"),tagCell(c,"format"),Je(c.target)?precise(c.target):"未列",precise(currentNet(c)),Vn(rr(currentNet(c),c.target))]),["17%","9%","6%","18%","23%","10%","9%","8%"])
 }
 function marketView(d){
  const state=dashState,z=state.market,scope=d.customers.filter(c=>!z||c.region===z),tagged=ni===0&&state.groupType!=="原账对照",all=tagged?scope.filter(c=>hasLabels(c,state)):scope,pool=d.pool.filter(c=>!z||c.region===z);
@@ -2693,10 +2693,12 @@ function marketView(d){
  if(ni===3)return bar+contextView(z);
  const total=sumKnown(all,currentNet),growth=comparable(all),newRows=all.filter(c=>c.kind==="增量"),oldRows=all.filter(c=>c.kind==="存量");
  const cards=Cl([["已填客户净额",total,"万元","截至 "+(d.center.month||"—")+" 月 · 不含未填"],["存量客户净额",sumKnown(oldRows,currentNet),"万元",oldRows.length+" 户存量档案"],["增量客户净额",sumKnown(newRows,currentNet),"万元",newRows.length+" 户增量档案"],["可比净增减",growth.delta,"万元",growth.n+" / "+growth.submitted+(rn===2026?" 户有两年实绩":" 个已报客户月有同期数")]]);
- const fn={type:c=>tagged?tagsFor(c).type.label:c.type||'未分类',format:c=>tagged?tagsFor(c).format.label:c.format||'未分类',country:c=>c.country||'待分国家',region:c=>c.region,kind:c=>c.kind||'待核',new:c=>c.region,old:c=>c.region};
+ const fn={type:c=>tagged?tagsFor(c).type.label:c.type||'未分类',format:c=>tagged?tagsFor(c).format.label:c.format||'未分类',country:c=>c.country||'待分国家',region:c=>c.region,kind:c=>c.kind||'待核',new:c=>c.region,old:c=>c.region,assignedOld:c=>c.region,openOld:c=>c.region};
  if(state.dim){
- let rows=all.filter(c=>state.dim==="roster"||(tagged&&["type","format"].includes(state.dim)?labelsFor(c,state.dim,state.groupType).includes(state.value):fn[state.dim](c)===state.value)&&(state.dim!=='new'||c.kind==='增量')&&(state.dim!=='old'||c.kind==='存量'));
- return bar+cards+pane(dBtn("clearDim","","← 返回")+'　'+Dn(state.value)+'　'+({roster:"筛选客户",type:"类型",format:"业态",country:"市场",region:"大区",old:"存量",new:"增量",kind:"客户属性"}[state.dim]),rows.length+" 户 · 顶部为筛选合计 · 点客户查标签依据及逐月明细",structureDetail(rows),'dlist')
+ let rows=all.filter(c=>state.dim==="roster"||(tagged&&["type","format"].includes(state.dim)?labelsFor(c,state.dim,state.groupType).includes(state.value):fn[state.dim](c)===state.value)&&(state.dim!=='new'||c.kind==='增量')&&(state.dim!=='old'||c.kind==='存量')
+   &&(state.dim!=='assignedOld'||(c.kind==='存量'&&Je(c.target)))
+   &&(state.dim!=='openOld'||(c.kind==='存量'&&!Je(c.target))));
+ return bar+cards+pane(dBtn("clearDim","","← 返回")+'　'+Dn(state.value)+'　'+({roster:"筛选客户",type:"类型",format:"业态",country:"市场",region:"大区",old:"存量",new:"增量",assignedOld:"存量已到户",openOld:"存量未列到户目标",kind:"客户属性"}[state.dim]),rows.length+" 户 · 顶部为筛选合计 · 点客户查标签依据及逐月明细",structureDetail(rows),'dlist')
  }
  const structures=(field,label)=>wi([label,"户数","已填","到户目标","净成交","增量客净额","可比增减"],cGroup(all,fn[field]).sort((a,b)=>a[0].localeCompare(b[0],"zh-CN")).map(([k,list])=>[dBtn(field,k,k),list.length,list.filter(hasPost).length,precise(sumKnown(list,c=>c.target)),precise(sumKnown(list,currentNet)),precise(sumKnown(list.filter(c=>c.kind==="增量"),currentNet)),precise(comparable(list).delta)]),['29%','8%','8%','15%','12%','15%','13%']);
  if(tagged)return bar+cards+'<div class="dgrid">'+tagSummary(all,"type")+tagSummary(all,"format")+'</div><div class="dnote multiFoot">万元 · 每个标签展示相关客户全额，行间有重叠，请勿加总。顶部按客户编号去重。'+(state.groupType==="仅调查已核"?'仅展示调查确认的标签，未核实另列。':'品牌仅指经营范围，<span class="tagLegend">业务暂标</span>含原账、业务档案及经营判断。')+(rn===2026?' 增减限同客两年实绩。':' 增减限同客同月有数。')+'</div>';
@@ -2710,8 +2712,19 @@ function marketView(d){
   body='<div class="dstack">'+pane("分大区看存量与增量","历史口径 · 点户数查看原有客户",wi(["大区","存量","存量净额","增量","增量净额","属性待核","具名净额","实绩调节","区域实绩"],rows))+pane("历史调节明细","未拆部分已包含在年度金额中，不分摊到户",wi(["大区","历史负责人","属性","目标调节","实绩调节","其中未拆目标","其中未拆实绩"],d.adjust.filter(a=>!z||a.region===z).map(a=>[Dn(a.region),Dn(a.owner),Dn(a.kind||'待核'),precise(a.target),precise(a.actual),precise(a.noTarget),precise(a.noMonth)])))+'</div>';
  }
  if(ni===1&&rn===2027){
+  const coverage=d.regions.filter(r=>!z||r.name===z).map(r=>{
+    const old=all.filter(c=>c.region===r.name&&c.kind==="存量");
+    const live=old.filter(c=>Je(c.target)),unassigned=old.length-live.length;
+    const grouped=pool.filter(j=>j.region===r.name&&j.kind==="存量");
+    const amounts=a=>sumKnown(a,c=>c.target);
+    const count=(key,n)=>n?dBtn(key,r.name,n+" 户"):"0 户";
+    return [dBtn("old",r.name,r.name),count("assignedOld",live.length),count("openOld",unassigned),
+      precise(amounts(live)),precise(amounts(grouped)),precise(sumKnown([amounts(live),amounts(grouped)]))];
+  });
+  const split=pane("存量目标拆解 · 万元","点户数查客户。市场汇总未分给个人，未列到户目标的客户不按零考核。",wi(
+    ["大区","已到户","未列到户目标","到户存量目标","存量市场汇总","存量目标合计"],coverage));
   let rows=d.regions.filter(r=>!z||r.name===z).map(r=>{let list=all.filter(c=>c.region===r.name),old=list.filter(c=>c.kind==="存量"),fresh=list.filter(c=>c.kind==="增量"),jobs=pool.filter(j=>j.region===r.name);return [dBtn('region',r.name,r.name),dBtn("old",r.name,old.length+" 户"),precise(sumKnown(old,currentNet)),dBtn("new",r.name,fresh.length+" 户"),precise(sumKnown(fresh,currentNet)),list.length-old.length-fresh.length,precise(Sr(list,'target')),precise(Sr(jobs.filter(j=>j.kind==='增量'),'target')),precise(Sr(jobs.filter(j=>j.kind!=='增量'),'target')),precise(comparable(list).delta)]});
-  body='<div class="dstack">'+pane("分大区看存量与增量","已转交客户仍计存量（老客户） · 点户数查客户",wi(["大区","存量","存量净额","增量","增量净额","属性待核","到户目标","开发任务","其他市场任务","可比增减"],rows))+pane("未分摊到客户的市场任务","点市场查逐月任务 · 不计入个人业绩",wi(["大区","市场","属性","全年任务","截至统计月目标"],pool.map(j=>[Dn(j.region),dBtn("job",d.pool.indexOf(j),j.name),Dn(j.kind),Je(j.target)?precise(j.target):"未填",precise(sumKnown(j.t.slice(0,d.center.month)))])))+'</div>';
+  body='<div class="dstack">'+split+pane("分大区看存量与增量","已转交计存量。下表包含上方存量目标，金额勿重复加总。",wi(["大区","存量","存量净额","增量","增量净额","属性待核","全部到户目标","开发任务","非开发市场任务","可比增减"],rows))+pane("未分摊到客户的市场任务","点市场查逐月任务 · 不计入个人业绩",wi(["大区","市场","属性","全年任务","截至统计月目标"],pool.map(j=>[Dn(j.region),dBtn("job",d.pool.indexOf(j),j.name),Dn(j.kind),Je(j.target)?precise(j.target):"未填",precise(sumKnown(j.t.slice(0,d.center.month)))])))+'</div>';
  }
  if(ni===2){
   let groups=cGroup(all,fn.country).map(([k,rows])=>{
@@ -2784,7 +2797,7 @@ function reviewEvents(el){
  if(k==='zone'||k==='back'){if(k==='zone'||v==='all')s.zone=k==='zone'?v:"";s.rep=s.search=""}
  if(k==='rep'){s.rep=v;s.search=""}
  if(k==='market'||k==='clearDim'){if(k==='market')s.market=v;s.dim=s.value=""}
- if(["type","format","old","new","country","region"].includes(k)){s.dim=k;s.value=v}
+ if(["type","format","old","new","country","region","assignedOld","openOld"].includes(k)){s.dim=k;s.value=v}
  if(k==='shipPick')s.shipMonth=s.shipMonth===v?'':v;
  if(k==='shipPerson'){s.shipKey='';s.shipOwner=s.shipOwner===v?'':v}
  if(k==='clearShipping')s.shipOwner=s.shipMonth=s.shipKey='';
