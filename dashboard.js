@@ -2011,7 +2011,7 @@ function uA({ y: e, snap: t, ids: n }) {
         W = Yt($, "月目标"),
         q = mr(Yt($, "上年净额"), !r),
         V =
-          (r && (N === 1 || (N === 9 && Yt(o,"未拆额")>0))) ||
+          (r && N === 1) ||
           (!r && M > 0 && !s.some((H) => H.posted[M - 1]))
             ? null
             : M > 0
@@ -2019,11 +2019,11 @@ function uA({ y: e, snap: t, ids: n }) {
               : (Yt(p[11],"上年净额") ?? Yt($, "前月净额")),
         U = e0(L, V),
         Y = e0(L, q);
-      T && V != null && M > 0 && oo(V, Yt($, "前月净额"), N + "月环比基数");
+      T && V != null && oo(V, Yt($, "前月净额"), N + "月环比基数");
       for (let [H, J] of [
         ["月达成率", Lu(L, W)],
         ["同比", Y],
-        ["环比", M===0&&!r&&Yt(p[11],"上年净额")!=null&&Yt(p[11],"上年净额")!==Yt($,"前月净额")?e0(L,Yt($,"前月净额")):U],
+        ["环比", U],
       ]) {
         let R = Vs($, H);
         R != null &&
@@ -3297,7 +3297,7 @@ function Tse(e) {
         rn===2027?"拆解目标达成率":"年度达成率",
         t.rate,
         "%",
-        n ? "成交客户　" + bi(t.count) + " 户" : "按年度下达目标计算",
+        n ? "成交客户　" + bi(t.count) + " 户" : rn===2027 ? "按实际拆解目标计算" : "按年度下达目标计算",
       ],
       [
         rn===2027?(n?"距拆解目标":"下达与拆解差额"):n?"年度目标缺口":"待拆分目标",
@@ -3780,7 +3780,7 @@ function Lse(e) {
               : "上月无可比数据"
             : t === 1
               ? "上年 12 月　" + Pt(n.prev) + " 万元"
-              : "年度下达　" + Pt(e.center.target) + " 万元",
+              : "年度下达　" + Pt(e.center.assigned ?? e.center.target) + " 万元",
       ],
     ]),
     x = e.regions.map((E) => rx(E, t)),
@@ -4471,12 +4471,17 @@ function Use(e) {
   let t = e.months,
     n = t.filter((p) => Je(p.actual)),
     r = Sr(t, "target"),
+    assigned = rn === 2027 ? e.center.assigned : e.center.target,
+    remaining = ri(assigned, r),
+    targetNote = remaining == null ? "下达目标待核" :
+      (remaining < -0.0000005 ? "超出下达　" : "下达待拆　") +
+      (Math.abs(remaining * 10 - Math.round(remaining * 10)) < 1e-6 ? Pt(Math.abs(remaining)) : precise(Math.abs(remaining))) + " 万元",
     o = Us(n, (p) => p.actual),
     a = Us(n, (p) => p.target),
     u = Ed(t.map((p) => p.actual)),
     s = Ed(t.map((p) => p.target)),
     d = Cl([
-      ["全年已拆目标", r, "万元", "下达待拆　" + Pt(ri(e.center.target, r))],
+      ["全年已拆目标", r, "万元", targetNote],
       ["已报月净成交", o, "万元", "已报月份　" + n.length + " / 12"],
       ["已报月达成率", rr(o, a), "%", "已报月目标　" + Pt(a)],
       [
