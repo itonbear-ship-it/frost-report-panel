@@ -2647,6 +2647,7 @@ function labelsFor(c,key,mode){
 function hasLabels(c,s){
  const t=tagsFor(c),nt=labelsFor(c,"type",s.groupType),nf=labelsFor(c,"format",s.groupType);
  if(s.focus==="多类型"&&nt.length<2||s.focus==="多业态"&&nf.length<2||s.focus==="两项均多选"&&(nt.length<2||nf.length<2))return false;
+ if(s.focus==="含经营暂标"&&t.type.origin!=="经营暂标"&&t.format.origin!=="经营暂标")return false;
  if(s.focus==="含业务暂标"&&t.type.origin!=="业务暂标"&&t.format.origin!=="业务暂标")return false;
  if(s.focus==="类型待补"&&t.type.known||s.focus==="业态待补"&&t.format.known)return false;
  if(s.focus==="有原标未归类"&&t.type.origin!==rawOnly&&t.format.origin!==rawOnly)return false;
@@ -2656,7 +2657,7 @@ function hasLabels(c,s){
 }
 function tagBar(s,all,scope){
  const clear=dBtn("clearTags","","清空筛选"),choices=['type','format'].flatMap(k=>s.picks[k].map(v=>dBtn("pick"+k,v,v+" ×","active")));
- return '<div class="dbar multiBar">'+dSelect("match",["任一符合","同时符合"],s.match,"同一维度",false)+dSelect("focus",["多类型","多业态","两项均多选",...(s.groupType==="仅调查已核"?[]:["含业务暂标","类型待补","业态待补","有原标未归类"])],s.focus,"查看")+
+ return '<div class="dbar multiBar">'+dSelect("match",["任一符合","同时符合"],s.match,"同一维度",false)+dSelect("focus",["多类型","多业态","两项均多选",...(s.groupType==="仅调查已核"?[]:["含业务暂标","含经营暂标","类型待补","业态待补","有原标未归类"])],s.focus,"查看")+
  ((choices.length||s.focus)?choices.join('')+clear:'<span>点 ＋ 组合标签，类型与业态取交集。点名称下钻。</span>')+
  '<span class="spacer"></span>'+dBtn("roster","","查看 "+all.length+" / "+scope.length+" 户 · 去重目标 "+precise(sumKnown(all,c=>c.target))+" 万元","route")+'</div>';
 }
@@ -2701,7 +2702,7 @@ function marketView(d){
  return bar+cards+pane(dBtn("clearDim","","← 返回")+'　'+Dn(state.value)+'　'+({roster:"筛选客户",type:"类型",format:"业态",country:"市场",region:"大区",old:"存量",new:"增量",assignedOld:"存量已到户",openOld:"存量未列到户目标",kind:"客户属性"}[state.dim]),rows.length+" 户 · 顶部为筛选合计 · 点客户查标签依据及逐月明细",structureDetail(rows),'dlist')
  }
  const structures=(field,label)=>wi([label,"户数","已填","到户目标","净成交","增量客净额","可比增减"],cGroup(all,fn[field]).sort((a,b)=>a[0].localeCompare(b[0],"zh-CN")).map(([k,list])=>[dBtn(field,k,k),list.length,list.filter(hasPost).length,precise(sumKnown(list,c=>c.target)),precise(sumKnown(list,currentNet)),precise(sumKnown(list.filter(c=>c.kind==="增量"),currentNet)),precise(comparable(list).delta)]),['29%','8%','8%','15%','12%','15%','13%']);
- if(tagged)return bar+cards+'<div class="dgrid">'+tagSummary(all,"type")+tagSummary(all,"format")+'</div><div class="dnote multiFoot">万元 · 每个标签展示相关客户全额，行间有重叠，请勿加总。顶部按客户编号去重。'+(state.groupType==="仅调查已核"?'仅展示调查确认的标签，未核实另列。':'品牌仅指经营范围，<span class="tagLegend">业务暂标</span>含原账、业务档案及经营判断。')+(rn===2026?' 增减限同客两年实绩。':' 增减限同客同月有数。')+'</div>';
+ if(tagged)return bar+cards+'<div class="dgrid">'+tagSummary(all,"type")+tagSummary(all,"format")+'</div><div class="dnote multiFoot">万元 · 每个标签展示相关客户全额，行间有重叠，请勿加总。顶部按客户编号去重。'+(state.groupType==="仅调查已核"?'仅展示调查确认的标签，未核实另列。':'品牌仅指经营范围，<span class="tagLegend">业务暂标</span>据原账及业务档案，经营暂标含采购品类判断。')+(rn===2026?' 增减限同客两年实绩。':' 增减限同客同月有数。')+'</div>';
  let body=ni===0?'<div class="dgrid">'+pane("原账类型 · 未经核验","仅对照，不作为身份结论",structures("type","类型"))+pane("原账业态",all.some(c=>c.format)?"多业态以标签组合计一次":"业态未填，原账待补",structures("format","业态"))+'</div>':'';
  if(ni===1&&rn===2026){
   const rows=d.regions.filter(r=>!z||r.name===z).map(r=>{
@@ -2724,7 +2725,7 @@ function marketView(d){
   const split=pane("存量目标拆解 · 万元","点户数查客户。市场汇总未分给个人，未列到户目标的客户不按零考核。",wi(
     ["大区","已到户","未列到户目标","到户存量目标","存量市场汇总","存量目标合计"],coverage));
   let rows=d.regions.filter(r=>!z||r.name===z).map(r=>{let list=all.filter(c=>c.region===r.name),old=list.filter(c=>c.kind==="存量"),fresh=list.filter(c=>c.kind==="增量"),jobs=pool.filter(j=>j.region===r.name);return [dBtn('region',r.name,r.name),dBtn("old",r.name,old.length+" 户"),precise(sumKnown(old,currentNet)),dBtn("new",r.name,fresh.length+" 户"),precise(sumKnown(fresh,currentNet)),list.length-old.length-fresh.length,precise(Sr(list,'target')),precise(Sr(jobs.filter(j=>j.kind==='增量'),'target')),precise(Sr(jobs.filter(j=>j.kind!=='增量'),'target')),precise(comparable(list).delta)]});
-  body='<div class="dstack">'+split+pane("分大区看存量与增量","已转交计存量。下表包含上方存量目标，金额勿重复加总。",wi(["大区","存量","存量净额","增量","增量净额","属性待核","全部到户目标","开发任务","非开发市场任务","可比增减"],rows))+pane("未分摊到客户的市场任务","点市场查逐月任务 · 不计入个人业绩",wi(["大区","市场","属性","全年任务","截至统计月目标"],pool.map(j=>[Dn(j.region),dBtn("job",d.pool.indexOf(j),j.name),Dn(j.kind),Je(j.target)?precise(j.target):"未填",precise(sumKnown(j.t.slice(0,d.center.month)))])))+'</div>';
+  body='<div class="dstack planStack'+(z?" focused":"")+'">'+split+pane("分大区看存量与增量","已转交计存量。下表包含上方存量目标，金额勿重复加总。",wi(["大区","存量","存量净额","增量","增量净额","属性待核","全部到户目标","开发任务","非开发市场任务","可比增减"],rows))+pane("未分摊到客户的市场任务","点市场查逐月任务 · 不计入个人业绩",wi(["大区","市场","属性","全年任务","截至统计月目标"],pool.map(j=>[Dn(j.region),dBtn("job",d.pool.indexOf(j),j.name),Dn(j.kind),Je(j.target)?precise(j.target):"未填",precise(sumKnown(j.t.slice(0,d.center.month)))])))+'</div>';
  }
  if(ni===2){
   let groups=cGroup(all,fn.country).map(([k,rows])=>{
