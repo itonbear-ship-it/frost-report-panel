@@ -3017,13 +3017,23 @@ function Rse(e, t, n, r, o = 0) {
     "</svg>"
   );
 }
+function planPlaces(value) {
+ if (rn!==2027 || !Je(value)) return 1;
+ const exact=Math.abs(Number(value)).toFixed(4).replace(/0+$/,"");
+ return Math.max(1,exact.length-exact.indexOf(".")-1);
+}
+function targetAmount(value){return Pt(value,planPlaces(value))}
+function metricPlaces(label,value,unit) {
+ if (["户","个","个月","月","个国家"].includes(unit)) return 0;
+ return unit==="万元"&&/到户拆解|中心目标|全年已拆解|全年已拆目标/.test(label)?planPlaces(value):1;
+}
 function Cl(e) {
   return (
     '<div class="band">' +
     e
       .map(
         ([t, n, r, o, a], u) =>
-          `<div class="metric" style="--ink:${Wu[u]}"><div class="label">${t}</div><div class="num ${r === "%" && t.includes("同比") ? "market" : ""} ${t === "距月目标" && Je(n) && n > 0 ? "shortfall" : t === "超出月目标" ? "overTarget" : ""}" ${Je(n) ? `data-value="${+n}" data-places="${["户", "个", "个月", "月", "个国家"].includes(r) ? 0 : 1}"` : ""}><span>${r === "%" && t.includes("同比") && Je(n) ? kd(n, !1) : Je(n) ? Pt(n, ["户", "个", "个月", "月", "个国家"].includes(r) ? 0 : 1) : "—"}</span><small>${r}</small></div><div class="hint">${o}</div>${Rse(a, Wu[u], t, r, nr === 3 ? Mp() : 0)}</div>`,
+          `<div class="metric" style="--ink:${Wu[u]}"><div class="label">${t}</div><div class="num ${r === "%" && t.includes("同比") ? "market" : ""} ${t === "距月目标" && Je(n) && n > 0 ? "shortfall" : t === "超出月目标" ? "overTarget" : ""}" ${Je(n) ? `data-value="${+n}" data-places="${metricPlaces(t,n,r)}"` : ""}><span>${r === "%" && t.includes("同比") && Je(n) ? kd(n, !1) : Je(n) ? Pt(n, metricPlaces(t,n,r)) : "—"}</span><small>${r}</small></div><div class="hint">${o}</div>${Rse(a, Wu[u], t, r, nr === 3 ? Mp() : 0)}</div>`,
       )
       .join("") +
     "</div>"
@@ -3341,7 +3351,7 @@ function Tse(e) {
         e.regions
           .map(
             (k, C) =>
-              `<div class="regionHit"><div class="flex"><b style="width:88px">${drillButton("zone",k.name,k.name)}</b><span>${Pt(k.target)}　<span class="subtle">/</span>　${Pt(k.actual)}</span><span style="width:125px;text-align:right">${qs(Vn(n ? k.rate : rr(k.target, t.target)), Wu[C])}</span></div>${ex(n ? k.rate : rr(k.target, t.target), Wu[C])}</div>`,
+              `<div class="regionHit"><div class="flex"><b style="width:88px">${drillButton("zone",k.name,k.name)}</b><span>${targetAmount(k.target)}　<span class="subtle">/</span>　${Pt(k.actual)}</span><span style="width:125px;text-align:right">${qs(Vn(n ? k.rate : rr(k.target, t.target)), Wu[C])}</span></div>${ex(n ? k.rate : rr(k.target, t.target), Wu[C])}</div>`,
           )
           .join("") +
         "</div>",
@@ -3363,7 +3373,7 @@ function Tse(e) {
                     .slice(k, k + 5)
                     .map((C, F) => [
                       drillButton("rep",C.name,C.name),
-                      Pt(C.target),
+                      targetAmount(C.target),
                       Pt(C.actual),
                       qs(Vn(C.rate), C.rate >= 100 ? Jn : Zl),
                     ]),
@@ -3384,7 +3394,7 @@ function Tse(e) {
     y = lr(
       n ? "存量与增量贡献" : "目标分解",
       "万元",
-      `<div class="opt"><div class="split">${[x, w].map((k, C) => `<div><div class="hint">${(n ? ["存量客户", "增量客户"] : ["客户任务", "市场任务"])[C]}</div><div class="big">${qs(Pt(k), [Jn, qr][C])}</div></div>`).join("")}</div><div><div class="rail" style="height:14px">${Op(rr(x, S), Jn) + Op(rr(w, S), qr)}</div><div class="flex spaced"><span>${Vn(rr(x, S))}</span><span>${Vn(rr(w, S))}</span></div></div><div class="flex"><span class="hint">${n ? "可归属客户净额" : "上年全年实绩"}</span><b>${Pt(n ? t.named : t.prior)}</b><span class="hint">${n ? (Je(t.adjust) && t.adjust !== 0 ? "历史调节" : "累计达成率") : "目标增长"}</span><b>${n ? (Je(t.adjust) && t.adjust !== 0 ? Pt(t.adjust) : Vn(t.ytdRate)) : Vn(Yl(t.target, t.prior))}</b></div></div>`,
+      `<div class="opt"><div class="split">${[x, w].map((k, C) => `<div><div class="hint">${(n ? ["存量客户", "增量客户"] : ["客户任务", "市场任务"])[C]}</div><div class="big">${qs(n ? Pt(k) : targetAmount(k), [Jn, qr][C])}</div></div>`).join("")}</div><div><div class="rail" style="height:14px">${Op(rr(x, S), Jn) + Op(rr(w, S), qr)}</div><div class="flex spaced"><span>${Vn(rr(x, S))}</span><span>${Vn(rr(w, S))}</span></div></div><div class="flex"><span class="hint">${n ? "可归属客户净额" : "上年全年实绩"}</span><b>${Pt(n ? t.named : t.prior)}</b><span class="hint">${n ? (Je(t.adjust) && t.adjust !== 0 ? "历史调节" : "累计达成率") : "目标增长"}</span><b>${n ? (Je(t.adjust) && t.adjust !== 0 ? Pt(t.adjust) : Vn(t.ytdRate)) : Vn(Yl(t.target, t.prior))}</b></div></div>`,
       wl,
     );
   return p + Xs(h, g) + Xs(v, y);
@@ -3511,7 +3521,7 @@ function _se(e) {
             `<span title="${Dn(y.name)}">${Fp(k + 1, y.name)}</span>`,
             Dn(y.owner),
             Pt(y.prior),
-            Pt(n ? y.actual : y.target),
+            n ? Pt(y.actual) : targetAmount(y.target),
             n && r ? kd(ri(y.actual, y.prior), !1, !1) : Dn(y.level || "—"),
           ]),
         ["38%", "17%", "16%", "16%", "13%"],
@@ -3537,7 +3547,7 @@ function _se(e) {
           .slice(0, 5)
           .map((y, k) => [
             Fp(k + 1, y.name),
-            Pt(y.target),
+            targetAmount(y.target),
             Pt(y.actual),
             Pt(y.new),
             bi(y.count),
@@ -3747,7 +3757,7 @@ function Lse(e) {
       e.months
         .map((E) => {
           let $ = Je(E.actual);
-          return `<button class="${E.month === t ? "on " : ""}${$ ? "reported" : ""}" data-month="${E.month}" aria-pressed="${E.month === t}" data-tip="${E.month} 月中心目标　${Pt(E.target)} 万元&#10;净成交　${$ ? Pt(E.actual) + " 万元" : "待填报"}&#10;达成率　${Vn(E.rate)}"><span class="mname">${E.month} 月</span><b style="color:${$ ? (E.rate >= 100 ? Jn : Zl) : E.month === t ? Jn : "#c7e5ff"}">${$ ? Vn(E.rate) : Pt(E.target)}</b><span class="mbar"><i style="width:${i0($ ? E.rate : rr(E.target, h))}%;${$ ? "background:" + (E.rate >= 100 ? Jn : Zl) : ""}"></i></span></button>`;
+          return `<button class="${E.month === t ? "on " : ""}${$ ? "reported" : ""}" data-month="${E.month}" aria-pressed="${E.month === t}" data-tip="${E.month} 月中心目标　${targetAmount(E.target)} 万元&#10;净成交　${$ ? Pt(E.actual) + " 万元" : "待填报"}&#10;达成率　${Vn(E.rate)}"><span class="mname">${E.month} 月</span><b style="color:${$ ? (E.rate >= 100 ? Jn : Zl) : E.month === t ? Jn : "#c7e5ff"}">${$ ? Vn(E.rate) : targetAmount(E.target)}</b><span class="mbar"><i style="width:${i0($ ? E.rate : rr(E.target, h))}%;${$ ? "background:" + (E.rate >= 100 ? Jn : Zl) : ""}"></i></span></button>`;
         })
         .join("") +
       "</div>",
@@ -3804,7 +3814,7 @@ function Lse(e) {
       x
         .map(
           (E, $) =>
-            `<button class="area ${Tn ? (Tn === E.name ? "chosen" : "off") : ""}" data-area="${Dn(E.name)}" data-tip="查看${Dn(E.name)}团队&#10;同比　${Vn(E.yoy)}　环比　${Vn(E.mom)}&#10;实际减目标　${Pt(E.diff)} 万元"><span class="flex"><b>${Dn(E.name)}<span class="arr">›</span></b><span>${Gt(E.t)}</span><span>${Gt(E.a)}</span><span>${Je(E.rate) ? qs(Vn(E.rate), Wu[$]) : nx}</span></span>${ex(r ? E.rate : rr(E.t, n.target), Wu[$])}</button>`,
+            `<button class="area ${Tn ? (Tn === E.name ? "chosen" : "off") : ""}" data-area="${Dn(E.name)}" data-tip="查看${Dn(E.name)}团队&#10;同比　${Vn(E.yoy)}　环比　${Vn(E.mom)}&#10;实际减目标　${Pt(E.diff)} 万元"><span class="flex"><b>${Dn(E.name)}<span class="arr">›</span></b><span>${rn===2027?targetAmount(E.t):Gt(E.t)}</span><span>${Gt(E.a)}</span><span>${Je(E.rate) ? qs(Vn(E.rate), Wu[$]) : nx}</span></span>${ex(r ? E.rate : rr(E.t, n.target), Wu[$])}</button>`,
         )
         .join("") +
         `<div class="mMeta"><span>${r ? "进度条表示达成率" : "未报时，色条表示目标占比"}</span><button style="color:var(--a)" data-area="">${Tn ? "返回全部大区" : "点大区查看团队"} ↗</button></div>`,
@@ -3816,7 +3826,7 @@ function Lse(e) {
     C = lr(
       "本月目标构成",
       "万元",
-      `<div class="spinSummary"><div class="wheel" style="background:conic-gradient(${Jn} 0% ${y}%,${qr} ${y}% 100%)"><div><small>已到客户</small>${Vn(rr(a, n.target))}</div></div><div class="wLegend"><span class="flex"><button data-dim="4" class="key" style="--key:${Jn}">客户目标 ›</button><b>${Pt(a)}</b></span><span class="flex"><button data-dim="${rn === 2027 ? "5" : "0"}" class="key" style="--key:${qr}">${k} ›</button><b>${Pt(rn === 2027 ? u : S)}</b></span><span class="flex"><span class="hint">本月有目标客户</span><b>${e.customers.filter((E) => E.monthly.t[t - 1] > 0).length} 户</b></span></div></div><div class="mMeta">${rn === 2027 ? "市场任务单列，不计入个人与客户目标。" : "区域、个人含历史调节，客户按具名金额。"}</div>`,
+      `<div class="spinSummary"><div class="wheel" style="background:conic-gradient(${Jn} 0% ${y}%,${qr} ${y}% 100%)"><div><small>已到客户</small>${Vn(rr(a, n.target))}</div></div><div class="wLegend"><span class="flex"><button data-dim="4" class="key" style="--key:${Jn}">客户目标 ›</button><b>${targetAmount(a)}</b></span><span class="flex"><button data-dim="${rn === 2027 ? "5" : "0"}" class="key" style="--key:${qr}">${k} ›</button><b>${targetAmount(rn === 2027 ? u : S)}</b></span><span class="flex"><span class="hint">本月有目标客户</span><b>${e.customers.filter((E) => E.monthly.t[t - 1] > 0).length} 户</b></span></div></div><div class="mMeta">${rn === 2027 ? "市场任务单列，不计入个人与客户目标。" : "区域、个人含历史调节，客户按具名金额。"}</div>`,
       Jn,
     ),
     F = cA
@@ -4019,7 +4029,7 @@ function s0() {
         $,
         Dn(k.region),
         Dn(k.country),
-        Gt(k.t),
+        rn===2027?targetAmount(k.t):Gt(k.t),
         Vn(k.weight),
         Gt(k.total),
       ];
@@ -4029,7 +4039,7 @@ function s0() {
       ...(w
         ? [`<span class="hint" title="${Dn(M)}">${Dn(M || "—")}</span>`]
         : []),
-      Gt(k.t),
+      rn===2027?targetAmount(k.t):Gt(k.t),
       ...(S ? [Gt(k.p)] : []),
       `<span class="mCell">${Gt(k.a)}</span>`,
       u0(k.rate),
